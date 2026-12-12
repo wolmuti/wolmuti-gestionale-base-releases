@@ -1,0 +1,18 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { getCompany } from "./lib/repo";
+import { EMPTY_COMPANY, type Company } from "./lib/types";
+
+const Ctx = createContext<{ company: Company; reload: () => void }>({ company: EMPTY_COMPANY, reload: () => {} });
+
+export function CompanyProvider({ children }: { children: ReactNode }) {
+  const [company, setCompany] = useState<Company>(EMPTY_COMPANY);
+  const reload = () => void getCompany().then(setCompany).catch(console.error);
+  useEffect(reload, []);
+  useEffect(() => {
+    document.documentElement.style.setProperty("--primary", company.colore || "#1f6feb");
+    document.title = company.denominazione ? `${company.denominazione} - Gestionale` : "Gestionale Base";
+  }, [company]);
+  return <Ctx.Provider value={{ company, reload }}>{children}</Ctx.Provider>;
+}
+
+export const useCompany = () => useContext(Ctx);

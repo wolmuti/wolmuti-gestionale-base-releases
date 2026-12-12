@@ -1,0 +1,11 @@
+# Sito "Software gratuiti" su Cloudflare Pages (sito statico + Functions + database D1).
+name = "software-gratuiti"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "statistiche"
+# Sostituire con l'id stampato da: npx wrangler d1 create statistiche
+database_id = "INSERIRE-ID-DATABASE"
+migrations_dir = "migrations"

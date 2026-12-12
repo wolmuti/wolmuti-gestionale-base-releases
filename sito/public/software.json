@@ -1,0 +1,32 @@
+{
+  "software": [
+    {
+      "id": "gestionale-base",
+      "nome": "Gestionale Base",
+      "descrizione": "Gestionale per micro imprese italiane: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete.",
+      "versione": "0.3.0",
+      "data": "2026-12-11",
+      "immagine": "img/gestionale-dashboard.png",
+      "file": [
+        {
+          "os": "windows",
+          "etichetta": "Windows 10/11 (64 bit) – installer",
+          "nome": "GestionaleBase_0.3.0_x64-setup.exe"
+        },
+        {
+          "os": "windows",
+          "etichetta": "Windows – installer in archivio .zip, con istruzioni",
+          "nome": "GestionaleBase_0.3.0_Windows.zip"
+        },
+        {
+          "os": "linux",
+          "etichetta": "Linux – pacchetto .deb (Ubuntu, Debian, Mint)",
+          "nome": "GestionaleBase_0.3.0_amd64.deb"
+        }
+      ],
+      "prossimamente": [
+        "macOS"
+      ]
+    }
+  ]
+}

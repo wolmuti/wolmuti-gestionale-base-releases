@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Gli installer non stanno nel repository: si scaricano dalla release GitHub
+# (workflow "Installer") e si copiano qui prima di "npx wrangler pages deploy".
+public/files/**/*.exe
+public/files/**/*.msi
+public/files/**/*.zip
+public/files/**/*.deb
+public/files/**/*.rpm
+public/files/**/*.AppImage
+public/files/**/*.dmg
