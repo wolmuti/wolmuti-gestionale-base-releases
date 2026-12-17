@@ -120,7 +120,7 @@ const WORDS = __WORDS__;
 document.getElementById('xmlcode').innerHTML = __XML__;
 // sentences = groups split after words ending with . ? ! (or long)
 const SENT = []; { let cur = [];
-  WORDS.forEach((w, i) => { cur.push(i); if (/[.?!]$/.test(w[0]) || (cur.length >= 6 && /[,:]$/.test(w[0])) || cur.length >= 12) { SENT.push(cur); cur = []; } });
+  WORDS.forEach((w, i) => { cur.push(i); if (/[.?!]$/.test(w[0]) || (cur.length >= 6 && /[,:]$/.test(w[0])) || (cur.length >= 5 && /:$/.test(w[0])) || cur.length >= 15) { SENT.push(cur); cur = []; } });
   if (cur.length) SENT.push(cur); }
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
