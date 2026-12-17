@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+video/sorgenti/frames/
+video/sorgenti/comp.built.html
+video/sorgenti/test_*.png
