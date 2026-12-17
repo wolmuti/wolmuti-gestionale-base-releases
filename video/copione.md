@@ -1,7 +1,8 @@
 # Video "Gestionale Base" – copione (bozza)
 
-Presentatore: **Wolmuti**, il prof (cartone 3D, ~40 anni, occhiali tondi, giacca blu).
-Formato: 16:9, circa 75 secondi. Voce maschile, tono amichevole e sicuro.
+Presentatore: **Wolmuti**, il prof B (cartone 3D, ~40 anni, occhiali tondi di tartaruga, capelli brizzolati, giacca blu).
+Voce: ElevenLabs "CoachD" (educatore, italiano), modello eleven_v4 — file `voce-take1.mp3` e `voce-take2.mp3` (~51 s).
+Formato: 16:9, circa 55 secondi (durata reale della voce). Voce maschile, tono amichevole e sicuro.
 
 | # | Tempo | Posa avatar | A schermo | Voce (Wolmuti) |
 |---|-------|-------------|-----------|----------------|
