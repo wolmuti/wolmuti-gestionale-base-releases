@@ -1,0 +1,83 @@
+1
+00:00:00,080 --> 00:00:05,260
+Fatture elettroniche, magazzino, scadenze… e niente abbonamento?
+
+2
+00:00:05,280 --> 00:00:06,620
+Sì, si può.
+
+3
+00:00:06,640 --> 00:00:08,300
+Ciao, sono Wolmuti!
+
+4
+00:00:08,320 --> 00:00:12,700
+Ti presento Gestionale Base: il gestionale gratuito per le piccole imprese,
+
+5
+00:00:12,720 --> 00:00:14,940
+su Windows, Mac e Linux.
+
+6
+00:00:14,960 --> 00:00:17,620
+Inserisci clienti, fornitori e articoli:
+
+7
+00:00:17,640 --> 00:00:20,167
+partita IVA e codice fiscale li controlla lui,
+
+8
+00:00:20,187 --> 00:00:22,220
+e il magazzino si aggiorna da solo.
+
+9
+00:00:22,240 --> 00:00:25,767
+Dal preventivo al DDT alla fattura… con un clic.
+
+10
+00:00:25,787 --> 00:00:27,060
+Niente da ricopiare.
+
+11
+00:00:27,080 --> 00:00:28,500
+E la fattura elettronica?
+
+12
+00:00:28,520 --> 00:00:31,300
+Ti prepara l'XML pronto per lo SDI,
+
+13
+00:00:31,320 --> 00:00:34,993
+già controllato, più il PDF di cortesia con il tuo logo.
+
+14
+00:00:35,013 --> 00:00:38,180
+Nella dashboard vedi fatturato, crediti e scadenze:
+
+15
+00:00:38,200 --> 00:00:40,180
+chi deve pagarti, e quando.
+
+16
+00:00:40,200 --> 00:00:42,020
+I dati restano sul tuo computer,
+
+17
+00:00:42,040 --> 00:00:44,260
+con backup automatici ogni giorno.
+
+18
+00:00:44,280 --> 00:00:45,660
+E puoi usarlo anche in rete,
+
+19
+00:00:45,680 --> 00:00:47,140
+da più postazioni.
+
+20
+00:00:47,160 --> 00:00:49,580
+Scaricalo gratis su wolmuti.com.
+
+21
+00:00:49,600 --> 00:00:51,020
+Ci vediamo dentro!
