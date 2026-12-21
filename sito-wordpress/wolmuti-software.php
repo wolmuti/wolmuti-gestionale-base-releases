@@ -377,7 +377,8 @@ function wolmuti_sw_cache_dir() {
 
 /** Scarica il file da GitHub nella cache (una sola volta per versione). */
 function wolmuti_sw_cached_file($c, $f) {
-	$dir = wolmuti_sw_cache_dir() . '/' . sanitize_file_name($c['tag']);
+	// 'rev' (facoltativo) nel file della configurazione forza un nuovo download dopo aver sostituito il file con lo stesso nome.
+	$dir = wolmuti_sw_cache_dir() . '/' . sanitize_file_name($c['tag'] . (empty($f['rev']) ? '' : '-r' . $f['rev']));
 	wp_mkdir_p($dir);
 	$path = $dir . '/' . $f['nome'];
 	if (is_file($path) && filesize($path) > 0) {
