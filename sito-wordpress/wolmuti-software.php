@@ -380,16 +380,22 @@ function wolmuti_sw_cached_file($c, $f) {
 	if (is_file($path) && filesize($path) > 0) {
 		return $path;
 	}
-	$url = 'https://github.com/' . $c['repo'] . '/releases/download/' . rawurlencode($c['tag']) . '/' . rawurlencode($f['nome']);
-	$tmp = $path . '.part' . wp_generate_password(6, false);
+	// Prima la release GitHub, poi la cartella <tag>/ nel ramo main del repository dei rilasci.
+	$urls = [
+		'https://github.com/' . $c['repo'] . '/releases/download/' . rawurlencode($c['tag']) . '/' . rawurlencode($f['nome']),
+		'https://raw.githubusercontent.com/' . $c['repo'] . '/main/' . rawurlencode($c['tag']) . '/' . rawurlencode($f['nome']),
+	];
 	@set_time_limit(600);
-	$res = wp_remote_get($url, ['timeout' => 600, 'stream' => true, 'filename' => $tmp, 'redirection' => 5, 'user-agent' => 'wolmuti.com']);
-	if (is_wp_error($res) || wp_remote_retrieve_response_code($res) !== 200 || !is_file($tmp) || filesize($tmp) === 0) {
+	foreach ($urls as $url) {
+		$tmp = $path . '.part' . wp_generate_password(6, false);
+		$res = wp_remote_get($url, ['timeout' => 600, 'stream' => true, 'filename' => $tmp, 'redirection' => 5, 'user-agent' => 'wolmuti.com']);
+		if (!is_wp_error($res) && wp_remote_retrieve_response_code($res) === 200 && is_file($tmp) && filesize($tmp) > 0) {
+			rename($tmp, $path);
+			return $path;
+		}
 		@unlink($tmp);
-		return null;
 	}
-	rename($tmp, $path);
-	return $path;
+	return null;
 }
 
 add_action('template_redirect', function () {
