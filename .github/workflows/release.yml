@@ -1,7 +1,7 @@
 # Crea gli installer BETA per Windows x64, Linux e macOS, e per ogni sistema anche uno zip con istruzioni ITA/ENG.
 # Avvio: tab "Actions" su GitHub > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.3.0).
-# - Avvio manuale: i file si scaricano dalla pagina dell'esecuzione, sezione "Artifacts".
-# - Tag v*: i file vengono anche allegati a una release in bozza, da pubblicare a mano.
+# I file vengono allegati a una release in bozza (tag indicato, oppure v<versione>), da pubblicare a mano,
+# e copiati per 3 giorni negli "Artifacts" dell'esecuzione se c'è spazio.
 # Nessuna firma del codice durante la beta (Windows SmartScreen e macOS Gatekeeper mostreranno un avviso):
 # la firma arriverà con la versione ufficiale.
 name: Installer
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag della release da creare in bozza (es. v0.4.0-beta.1); vuoto = solo Artifacts"
+        description: "Tag della release da creare in bozza (es. v0.4.0-beta.1); vuoto = v<versione del programma>"
         required: false
         default: ""
   push:
@@ -72,6 +72,12 @@ jobs:
           set -euo pipefail
           VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
           BASE=GestionaleBase_${VERSION}
+          # Tag della release: quello indicato all'avvio, quello del push, oppure v<versione>
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then TAG="$GITHUB_REF_NAME"; else TAG="v${VERSION}"; fi
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
           mkdir -p out pack
           if [ "$RUNNER_OS" = "macOS" ]; then
             B=src-tauri/target/universal-apple-darwin/release/bundle
@@ -154,20 +160,23 @@ jobs:
           esac
           ls -la out
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GestionaleBase-${{ matrix.name }}
-          path: out/*
-          if-no-files-found: error
-
-      - name: Allega alla release (tag v* oppure avvio manuale con tag)
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+      - name: Allega alla release in bozza
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          tag_name: ${{ inputs.tag || github.ref_name }}
+          tag_name: ${{ env.TAG }}
           target_commitish: ${{ github.sha }}
-          name: Gestionale Base ${{ inputs.tag || github.ref_name }} (BETA)
+          name: Gestionale Base ${{ env.TAG }} (BETA)
           body: Versione BETA by wolmuti. Installer per ogni sistema più uno zip con installer e istruzioni ITA/ENG.
           prerelease: true
           files: out/*
+
+      # Copia di comodo tra gli Artifacts: se lo spazio Artifacts dell'account è pieno non blocca nulla,
+      # perché i file sono già nella release in bozza.
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: GestionaleBase-${{ matrix.name }}
+          path: out/*
+          retention-days: 3
+          if-no-files-found: error
