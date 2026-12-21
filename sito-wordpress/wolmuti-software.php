@@ -488,8 +488,8 @@ add_shortcode('wolmuti_download', function ($atts) {
 		</style>
 		<h2><?php echo esc_html($nome); ?> <span class="wd-beta">BETA</span> <small><?php echo esc_html($L('versione', 'version') . ' ' . $c['versione'] . ' · by wolmuti'); ?></small></h2>
 		<p><?php echo esc_html($L(
-			'Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete. In italiano e inglese.',
-			'Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use. In Italian and English.'
+			'Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano e inglese.',
+			'Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian and English.'
 		)); ?></p>
 		<div class="wd-note">
 			<strong>BETA.</strong>
