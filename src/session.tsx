@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ErrorBox, errMsg } from "./components/ui";
-import { lang, setLang, t, type Lang } from "./i18n";
+import { appName, lang, setLang, t, type Lang } from "./i18n";
 import licenzaIt from "../legal/LICENZA-IT.txt?raw";
 import licenseEn from "../legal/LICENSE-EN.txt?raw";
 import * as api from "./lib/session";
@@ -47,7 +47,7 @@ function Centered({ children, title, wide }: { children: ReactNode; title?: stri
     <div className="auth-wrap">
       <div className={`auth-box ${wide ? "wide-box" : ""}`}>
         <div className="auth-logo">
-          Gestionale Base <span className="beta">BETA</span> <span className="auth-by">by wolmuti</span>
+          {appName()} <span className="beta">BETA</span> <span className="auth-by">by wolmuti</span>
           <LangSwitch />
         </div>
         {title && <h1>{title}</h1>}
@@ -86,7 +86,7 @@ function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void })
     }
   };
   return (
-    <Centered wide title={t("Benvenuto nella beta di Gestionale Base", "Welcome to the Gestionale Base beta")}>
+    <Centered wide title={t("Benvenuto nella beta di Gestionale Base", "Welcome to the Basic Business Manager beta")}>
       <ErrorBox error={error} />
       <p style={{ marginTop: 0 }}>
         {t(

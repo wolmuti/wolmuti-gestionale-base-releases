@@ -1,5 +1,7 @@
 # Gestionale Base (BETA) · by wolmuti
 
+In inglese: **Basic Business Manager** (stesso programma; nome mostrato nell'interfaccia, nell'installer e nei materiali in inglese).
+
 Gestionale desktop per micro imprese italiane, in versione **BETA** gratuita. Funziona su **Windows, macOS e Linux**, salva i dati in locale (SQLite) e non richiede abbonamenti.
 
 ## Funzioni

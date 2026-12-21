@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { HashRouter, Link, NavLink, Route, Routes } from "react-router-dom";
 import { CompanyProvider, useCompany } from "./company";
-import { t } from "./i18n";
+import { appName, t } from "./i18n";
 import { autoBackup, isTauri } from "./lib/native";
 import { checkUpdate, type UpdateInfo } from "./lib/session";
 import { isNewer } from "./lib/version";
@@ -24,7 +24,7 @@ function Sidebar() {
     <aside className="sidebar">
       <div className="brand">
         {company.logo && <img src={company.logo} alt="" />}
-        <span>{company.denominazione || "Gestionale Base"}</span>
+        <span>{company.denominazione || appName()}</span>
       </div>
       <nav>
         <NavLink to="/" end>Dashboard</NavLink>
@@ -56,7 +56,7 @@ function Sidebar() {
         <button onClick={logout}>{t("Esci", "Log out")}</button>
       </div>
       <div className="by-wolmuti">
-        Gestionale Base <span className="beta">BETA</span>
+        {appName()} <span className="beta">BETA</span>
         <br />
         v{status.version} · by <strong>wolmuti</strong>
       </div>

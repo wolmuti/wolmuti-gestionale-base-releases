@@ -1,8 +1,8 @@
-GESTIONALE BASE (BETA) by wolmuti
+BASIC BUSINESS MANAGER (BETA) by wolmuti
 END USER LICENSE AND BETA TERMS
 Terms version: 1 - December 2026
 
-By installing, launching or using Gestionale Base (the "Software") you accept these terms. If you do not accept them, do not install or use the Software.
+By installing, launching or using Basic Business Manager, distributed in Italian as "Gestionale Base" (the "Software") you accept these terms. If you do not accept them, do not install or use the Software.
 
 1. OWNER
 The Software is developed and distributed by wolmuti ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.

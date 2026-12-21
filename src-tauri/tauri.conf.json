@@ -47,7 +47,8 @@
           "Italian"
         ],
         "displayLanguageSelector": false,
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "template": "nsis/installer.nsi"
       }
     },
     "macOS": {

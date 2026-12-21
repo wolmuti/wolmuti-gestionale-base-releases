@@ -32,6 +32,11 @@ export const lang = () => current;
 /** Testo nella lingua attiva: t("Salva", "Save"). */
 export const t = (it: string, en: string) => (current === "it" ? it : en);
 
+/** Nome del programma: "Gestionale Base" in italiano, "Basic Business Manager" in inglese. */
+export const appName = () => t("Gestionale Base", "Basic Business Manager");
+
+if (typeof document !== "undefined") document.title = `${appName()} BETA · by wolmuti`;
+
 /** Imposta la lingua (null = segui il sistema) e ricarica l'interfaccia. */
 export function setLang(l: Lang | null) {
   if (l) localStorage.setItem(KEY, l);

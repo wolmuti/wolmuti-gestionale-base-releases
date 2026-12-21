@@ -120,8 +120,8 @@ jobs:
               ;;
           esac
           cat > pack/LEGGIMI-README.txt <<EOF
-          Gestionale Base ${VERSION} - BETA - by wolmuti
-          ==============================================
+          Gestionale Base / Basic Business Manager ${VERSION} - BETA - by wolmuti
+          =======================================================================
 
           ITALIANO
           Questa e una versione BETA gratuita: puo contenere errori. E fornita senza garanzie
@@ -139,6 +139,8 @@ jobs:
           Assistenza: menu "Assistenza e feedback" oppure support@wolmuti.com - wolmuti.com
 
           ENGLISH
+          Basic Business Manager is the English name of Gestionale Base (the installed
+          program and its files keep the name "Gestionale Base").
           This is a free BETA version: it may contain bugs. It is provided without warranty
           and wolmuti accepts no liability for problems or damage to your computer or data,
           within the limits of the law (see LICENZA-LICENSE.txt). Make regular backups.

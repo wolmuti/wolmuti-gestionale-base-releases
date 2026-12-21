@@ -167,7 +167,7 @@ async fn test_server(url: String) -> CmdResult<String> {
     let url = normalize_url(&url);
     let v = remote_call(&http_client(), &url, None, reqwest::Method::GET, "/api/ping", None).await?;
     if v.get("app").and_then(|a| a.as_str()) != Some("gestionale-base") {
-        return Err(crate::i18n::tr("All'indirizzo indicato non risponde un server Gestionale Base.", "No Gestionale Base server answers at this address."));
+        return Err(crate::i18n::tr("All'indirizzo indicato non risponde un server Gestionale Base.", "No Basic Business Manager server answers at this address."));
     }
     Ok(url)
 }
@@ -302,10 +302,18 @@ async fn set_install_stats(app: AppHandle, state: State<'_, AppState>, enabled: 
 
 // ---------- Lingua, log, assistenza, aggiornamenti ----------
 
+/// Titolo della finestra nella lingua attiva ("Basic Business Manager" è il nome inglese di Gestionale Base).
+fn set_window_title(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.set_title(&i18n::tr("Gestionale Base BETA · by wolmuti", "Basic Business Manager BETA · by wolmuti"));
+    }
+}
+
 #[tauri::command]
 async fn set_language(app: AppHandle, state: State<'_, AppState>, lang: String) -> CmdResult<()> {
     let lang = if lang == "it" || lang == "en" { lang } else { String::new() };
     i18n::set(if lang.is_empty() { i18n::system_lang() } else { &lang });
+    set_window_title(&app);
     let mut c = state.config.lock().await;
     if c.lang != lang {
         c.lang = lang;
@@ -640,6 +648,7 @@ pub fn run() {
             }
             let cfg = AppConfig::load(&config_dir(&handle)?);
             i18n::set(if cfg.lang.is_empty() { i18n::system_lang() } else { &cfg.lang });
+            set_window_title(&handle);
             let (backend, server_error) = tauri::async_runtime::block_on(open_backend(&handle, &cfg))
                 .unwrap_or_else(|e| (Backend::None, Some(e)));
             app.manage(AppState {

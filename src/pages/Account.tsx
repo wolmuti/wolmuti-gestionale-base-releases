@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ErrorBox, Notice, confirmAsk, errMsg, useLoad } from "../components/ui";
 import { configure, changePassword, deleteUser, listUsers, saveUser, setInstallStats, setLanguage, setTelemetry, type User } from "../lib/session";
 import { INSTALL_STATS_INFO, TELEMETRY_INFO, licenseText, useSession } from "../session";
-import { savedLang, setLang, systemLang, t, type Lang } from "../i18n";
+import { appName, savedLang, setLang, systemLang, t, type Lang } from "../i18n";
 
 export function PasswordPanel() {
   const [f, setF] = useState({ old: "", nuova: "", conferma: "" });
@@ -235,7 +235,7 @@ export function AboutPanel() {
   return (
     <div className="panel">
       <h2 style={{ marginTop: 0 }}>
-        {t("Informazioni", "About")} · Gestionale Base <span className="beta">BETA</span>
+        {t("Informazioni", "About")} · {appName()} <span className="beta">BETA</span>
       </h2>
       <p style={{ marginTop: 0 }}>
         {t("Versione", "Version")} <strong>{status.version}</strong> · by <strong>wolmuti</strong> · © 2026 wolmuti ·{" "}
