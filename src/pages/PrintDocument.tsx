@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
+import { t } from "../i18n";
 import { useCompany } from "../company";
 import { ErrorBox, useLoad } from "../components/ui";
 import { MODALITA_PAGAMENTO, NATURE, TIPI_DOCUMENTO } from "../lib/codes";
@@ -18,12 +19,12 @@ export default function PrintDocument() {
   const { company: c } = useCompany();
   const [data, , error] = useLoad(async () => {
     const d = await getDocument(id);
-    if (!d) throw new Error("Documento non trovato");
+    if (!d) throw new Error(t("Documento non trovato", "Document not found"));
     return { d, p: (await getParty(d.party_id))! };
   }, [id]);
   if (!data) return <ErrorBox error={error} />;
   const { d, p } = data;
-  const t = computeTotals(d.lines);
+  const tot = computeTotals(d.lines);
   const isDdt = d.tipo === "ddt";
   const forfettario = c.regime_fiscale === "RF19";
   const nomeAzienda = c.denominazione || `${c.nome} ${c.cognome}`;
@@ -31,9 +32,9 @@ export default function PrintDocument() {
   return (
     <>
       <div className="toolbar no-print">
-        <button onClick={() => nav(-1)}>← Indietro</button>
-        <button className="primary" onClick={printWindow}>Stampa o salva PDF</button>
-        <span className="muted">Per creare un PDF scegli "Salva come PDF" nella finestra di stampa.</span>
+        <button onClick={() => nav(-1)}>{t("← Indietro", "← Back")}</button>
+        <button className="primary" onClick={printWindow}>{t("Stampa o salva PDF", "Print or save PDF")}</button>
+        <span className="muted">{t('Per creare un PDF scegli "Salva come PDF" nella finestra di stampa.', 'To create a PDF choose "Save as PDF" in the print window.')}</span>
       </div>
       <div className="print-page">
         <div className="print-head">
@@ -49,12 +50,12 @@ export default function PrintDocument() {
           </div>
         </div>
 
-        <div className="print-title">{TIPI_DOCUMENTO[d.tipo].label} n. {d.numero}/{d.anno} del {dataIt(d.data)}</div>
-        {d.tipo === "fattura" && <div style={{ fontSize: 9, color: "#666" }}>Copia di cortesia. L'originale è la fattura elettronica trasmessa tramite SDI.</div>}
+        <div className="print-title">{TIPI_DOCUMENTO[d.tipo].label} {t("n.", "no.")} {d.numero}/{d.anno} {t("del", "of")} {dataIt(d.data)}</div>
+        {d.tipo === "fattura" && <div style={{ fontSize: 9, color: "#666" }}>{t("Copia di cortesia. L'originale è la fattura elettronica trasmessa tramite SDI.", "Courtesy copy. The original is the e-invoice sent through SDI.")}</div>}
 
         <div className="print-boxes">
           <div>
-            <div className="lbl">{isDdt ? "Destinatario" : "Spett.le"}</div>
+            <div className="lbl">{isDdt ? t("Destinatario", "Recipient") : t("Spett.le", "To")}</div>
             <strong>{partyName(p)}</strong><br />
             {p.indirizzo}<br />
             {p.cap} {p.comune} {p.provincia && `(${p.provincia})`} {p.nazione !== "IT" && p.nazione}<br />
@@ -63,26 +64,26 @@ export default function PrintDocument() {
           </div>
           {isDdt ? (
             <div>
-              <div className="lbl">Trasporto</div>
-              Causale: {d.trasporto_causale}<br />
-              Colli: {d.trasporto_colli || "-"} · Aspetto: {d.trasporto_aspetto || "-"}<br />
-              Porto: {d.trasporto_porto || "-"} · Trasporto a cura del mittente
+              <div className="lbl">{t("Trasporto", "Transport")}</div>
+              {t("Causale", "Reason")}: {d.trasporto_causale}<br />
+              {t("Colli", "Packages")}: {d.trasporto_colli || "-"} · {t("Aspetto", "Appearance")}: {d.trasporto_aspetto || "-"}<br />
+              {t("Porto", "Carriage")}: {d.trasporto_porto || "-"} · {t("Trasporto a cura del mittente", "Transport by sender")}
             </div>
           ) : d.tipo === "fattura" ? (
             <div>
-              <div className="lbl">Pagamento</div>
-              {MODALITA_PAGAMENTO[d.modalita_pagamento]} · scadenza {dataIt(d.scadenza)}<br />
+              <div className="lbl">{t("Pagamento", "Payment")}</div>
+              {MODALITA_PAGAMENTO[d.modalita_pagamento]} · {t("scadenza", "due")} {dataIt(d.scadenza)}<br />
               {c.iban && <>IBAN {c.iban}{c.banca && ` (${c.banca})`}</>}
             </div>
           ) : null}
         </div>
-        {d.causale && <p><strong>Oggetto:</strong> {d.causale}</p>}
+        {d.causale && <p><strong>{t("Oggetto", "Subject")}:</strong> {d.causale}</p>}
 
         <table>
           <thead>
             <tr>
-              <th>Codice</th><th>Descrizione</th><th className="num">Q.tà</th><th>UM</th>
-              {!isDdt && <><th className="num">Prezzo</th><th className="num">Sc.%</th><th className="num">IVA</th><th className="num">Importo</th></>}
+              <th>{t("Codice", "Code")}</th><th>{t("Descrizione", "Description")}</th><th className="num">{t("Q.tà", "Qty")}</th><th>{t("UM", "Unit")}</th>
+              {!isDdt && <><th className="num">{t("Prezzo", "Price")}</th><th className="num">{t("Sc.%", "Disc.%")}</th><th className="num">{t("IVA", "VAT")}</th><th className="num">{t("Importo", "Amount")}</th></>}
             </tr>
           </thead>
           <tbody>
@@ -98,23 +99,23 @@ export default function PrintDocument() {
         {!isDdt && (
           <table className="totals" style={{ marginTop: 12 }}>
             <tbody>
-              {t.groups.map((g) => (
+              {tot.groups.map((g) => (
                 <tr key={`${g.aliquota}${g.natura}`}>
-                  <td>{g.aliquota ? `Imponibile IVA ${g.aliquota}%` : `${g.natura} ${NATURE[g.natura] ?? ""}`}</td>
+                  <td>{g.aliquota ? t(`Imponibile IVA ${g.aliquota}%`, `Net amount VAT ${g.aliquota}%`) : `${g.natura} ${NATURE[g.natura] ?? ""}`}</td>
                   <td className="num">{euro(g.imponibile)}</td>
                 </tr>
               ))}
-              <tr><td>IVA</td><td className="num">{euro(t.iva)}</td></tr>
-              {!!d.bollo_virtuale && <tr><td>Imposta di bollo assolta in modo virtuale</td><td className="num">{euro(2)}</td></tr>}
-              <tr className="grand"><td>Totale documento</td><td className="num">{euro(t.totale)}</td></tr>
+              <tr><td>{t("IVA", "VAT")}</td><td className="num">{euro(tot.iva)}</td></tr>
+              {!!d.bollo_virtuale && <tr><td>{t("Imposta di bollo assolta in modo virtuale", "Stamp duty paid virtually")}</td><td className="num">{euro(2)}</td></tr>}
+              <tr className="grand"><td>{t("Totale documento", "Document total")}</td><td className="num">{euro(tot.totale)}</td></tr>
             </tbody>
           </table>
         )}
 
         {isDdt && (
           <div className="print-boxes" style={{ marginTop: 40 }}>
-            <div style={{ height: 50 }}><div className="lbl">Firma conducente</div></div>
-            <div style={{ height: 50 }}><div className="lbl">Firma destinatario</div></div>
+            <div style={{ height: 50 }}><div className="lbl">{t("Firma conducente", "Driver signature")}</div></div>
+            <div style={{ height: 50 }}><div className="lbl">{t("Firma destinatario", "Recipient signature")}</div></div>
           </div>
         )}
 

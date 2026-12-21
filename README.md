@@ -1,6 +1,6 @@
-# Gestionale Base
+# Gestionale Base (BETA) · by wolmuti
 
-Gestionale desktop per micro imprese italiane. Funziona su **Windows, macOS e Linux**, salva i dati in locale (SQLite) e non richiede abbonamenti.
+Gestionale desktop per micro imprese italiane, in versione **BETA** gratuita. Funziona su **Windows, macOS e Linux**, salva i dati in locale (SQLite) e non richiede abbonamenti.
 
 ## Funzioni
 
@@ -14,7 +14,11 @@ Gestionale desktop per micro imprese italiane. Funziona su **Windows, macOS e Li
 - **Backup** automatico giornaliero (ultimi 15), backup manuale e ripristino.
 - **Utenti e accesso**: login con password (salvate con hash Argon2), ruoli amministratore e operatore.
 - **Uso in rete (server/client)**: un PC fa da server e conserva i dati, le altre postazioni si collegano in rete locale (porta 8765). Si sceglie al primo avvio.
-- **Statistiche anonime facoltative**: al primo avvio il programma chiede se inviare, al massimo una volta al giorno, un codice casuale, versione, sistema operativo e modalità d'uso. Senza un "Sì" non invia nulla; si cambia in Impostazioni (disattivando si chiede anche la cancellazione dei dati inviati). Codice in `src-tauri/src/telemetry.rs`, indirizzo del servizio impostabile in compilazione con `TELEMETRY_URL`.
+- **Italiano e inglese**: lingua automatica (italiano se il sistema è in italiano, inglese altrove), cambiabile in Impostazioni › Lingua. Testi in `t("italiano", "english")` (`src/i18n.ts`, `src-tauri/src/i18n.rs`).
+- **Licenza e condizioni beta** (`legal/`): mostrate nell'installer Windows e accettate al primo avvio su tutti i sistemi (con approvazione specifica artt. 1341-1342 c.c.). Se cambiano, aumentare `EULA_VERSION` in `src-tauri/src/lib.rs`.
+- **Statistiche**: a ogni installazione o aggiornamento un evento anonimo (versione, sistema, architettura, lingua, paese impostato sul PC; nessun identificativo), disattivabile in Impostazioni › Statistiche. Statistiche d'uso giornaliere solo con consenso (opt-in). Codice in `src-tauri/src/telemetry.rs`.
+- **Assistenza e feedback**: menu dedicato per inviare problemi, opinioni e idee a support@wolmuti.com, con il registro degli errori (log) se l'utente lo sceglie. In alternativa email o file. Codice in `src-tauri/src/support.rs` e `src/pages/Support.tsx`.
+- **Avviso nuove versioni** dal sito wolmuti.com.
 - **Esportazione CSV** (compatibile con Excel) di anagrafiche, articoli e documenti.
 
 ## Invio allo SDI
@@ -41,14 +45,14 @@ Il workflow **Installer** (`.github/workflows/release.yml`) crea gli installer p
 
 | Sistema | File |
 |---|---|
-| Windows x64 | `_x64-setup.exe`, `_x64.msi`, `_Windows.zip` |
+| Windows x64 | `_x64-setup.exe` (italiano/inglese automatico), `_Windows.zip` |
 | Linux | `_amd64.deb`, `_x86_64.rpm`, `_amd64.AppImage`, `_Linux.zip` |
 | macOS (Apple Silicon e Intel) | `_universal.dmg`, `_macOS.zip` |
 
 - **Avvio manuale**: tab *Actions* › *Installer* › *Run workflow*; i file sono in fondo alla pagina dell'esecuzione, sezione *Artifacts*.
-- **Nuova versione**: aggiorna la versione in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`, poi crea un tag `vX.Y.Z`: i file vengono allegati a una release in bozza.
+- **Nuova versione**: aggiorna la versione in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`, poi crea un tag `vX.Y.Z` (beta: `vX.Y.Z-beta.N`): i file vengono allegati a una release in bozza. I file pubblici vanno nel repository `wolmuti/gestionale-base-releases` e si scaricano da wolmuti.com.
 
-Gli installer non sono ancora firmati: Windows SmartScreen e macOS mostrano un avviso al primo avvio.
+Durante la beta gli installer non sono firmati: Windows SmartScreen e macOS mostrano un avviso al primo avvio. La firma arriverà con la versione ufficiale.
 
 ## Struttura
 
@@ -56,6 +60,7 @@ Gli installer non sono ancora firmati: Windows SmartScreen e macOS mostrano un a
 - `src/pages/` schermate dell'app.
 - `src-tauri/` parte nativa (Rust): database e migrazioni (`migrations/`), utenti, server HTTP per la rete locale, file, stampa, backup.
 - `tests/` test automatici.
-- `sito/` sito "Software gratuiti" (Cloudflare Pages) con le pagine di download e le statistiche anonime: vedi `sito/LEGGIMI.md`.
+- `legal/` licenza e condizioni beta (italiano, inglese, file unico per l'installer).
+- `sito-wordpress/wolmuti-software.php` modulo per wolmuti.com (WordPress, installato con Code Snippets): API per statistiche, segnalazioni e versione, download `/scarica/<file>` con i file presi da GitHub Releases, pannello *Bacheca › Software wolmuti* (statistiche, segnalazioni, CSV, impostazioni).
 
 I dati sono nel file `gestionale.db` nella cartella di configurazione dell'app; i backup automatici nella cartella dati dell'app, sottocartella `backup`.

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ErrorBox, Notice, confirmAsk, errMsg, useLoad } from "../components/ui";
-import { configure, changePassword, deleteUser, listUsers, saveUser, setTelemetry, type User } from "../lib/session";
-import { TELEMETRY_INFO, useSession } from "../session";
+import { configure, changePassword, deleteUser, listUsers, saveUser, setInstallStats, setLanguage, setTelemetry, type User } from "../lib/session";
+import { INSTALL_STATS_INFO, TELEMETRY_INFO, licenseText, useSession } from "../session";
+import { savedLang, setLang, systemLang, t, type Lang } from "../i18n";
 
 export function PasswordPanel() {
   const [f, setF] = useState({ old: "", nuova: "", conferma: "" });
@@ -9,26 +10,26 @@ export function PasswordPanel() {
   const [ok, setOk] = useState("");
   const submit = async () => {
     setOk("");
-    if (f.nuova !== f.conferma) return setError("Le due password non coincidono.");
+    if (f.nuova !== f.conferma) return setError(t("Le due password non coincidono.", "The two passwords do not match."));
     try {
       await changePassword(f.old, f.nuova);
       setF({ old: "", nuova: "", conferma: "" });
       setError("");
-      setOk("Password cambiata.");
+      setOk(t("Password cambiata.", "Password changed."));
     } catch (e) {
       setError(errMsg(e));
     }
   };
   return (
     <div className="panel">
-      <h2 style={{ marginTop: 0 }}>Cambia la tua password</h2>
+      <h2 style={{ marginTop: 0 }}>{t("Cambia la tua password", "Change your password")}</h2>
       <ErrorBox error={error} />
       <Notice>{ok}</Notice>
       <div className="grid">
-        <label className="field">Password attuale<input type="password" value={f.old} onChange={(e) => setF({ ...f, old: e.target.value })} /></label>
-        <label className="field">Nuova password (min. 8)<input type="password" value={f.nuova} onChange={(e) => setF({ ...f, nuova: e.target.value })} /></label>
-        <label className="field">Ripeti nuova password<input type="password" value={f.conferma} onChange={(e) => setF({ ...f, conferma: e.target.value })} /></label>
-        <div style={{ display: "flex", alignItems: "flex-end" }}><button onClick={submit} disabled={!f.old || !f.nuova}>Cambia password</button></div>
+        <label className="field">{t("Password attuale", "Current password")}<input type="password" value={f.old} onChange={(e) => setF({ ...f, old: e.target.value })} /></label>
+        <label className="field">{t("Nuova password (min. 8)", "New password (min. 8)")}<input type="password" value={f.nuova} onChange={(e) => setF({ ...f, nuova: e.target.value })} /></label>
+        <label className="field">{t("Ripeti nuova password", "Repeat new password")}<input type="password" value={f.conferma} onChange={(e) => setF({ ...f, conferma: e.target.value })} /></label>
+        <div style={{ display: "flex", alignItems: "flex-end" }}><button onClick={submit} disabled={!f.old || !f.nuova}>{t("Cambia password", "Change password")}</button></div>
       </div>
     </div>
   );
@@ -57,52 +58,55 @@ export function UsersPanel() {
   return (
     <div className="panel">
       <div className="toolbar">
-        <h2 style={{ margin: 0 }}>Utenti</h2>
+        <h2 style={{ margin: 0 }}>{t("Utenti", "Users")}</h2>
         <div className="spacer" />
-        <button onClick={() => setEdit({ username: "", nome: "", ruolo: "operatore", attivo: true, password: "" })}>+ Nuovo utente</button>
+        <button onClick={() => setEdit({ username: "", nome: "", ruolo: "operatore", attivo: true, password: "" })}>{t("+ Nuovo utente", "+ New user")}</button>
       </div>
       <p className="muted" style={{ marginTop: 0 }}>
-        Gli <strong>amministratori</strong> gestiscono impostazioni, utenti e backup. Gli <strong>operatori</strong> lavorano su anagrafiche, magazzino e documenti.
+        {t(
+          "Gli amministratori gestiscono impostazioni, utenti e backup. Gli operatori lavorano su anagrafiche, magazzino e documenti.",
+          "Administrators manage settings, users and backups. Operators work on contacts, warehouse and documents.",
+        )}
       </p>
       <ErrorBox error={error || loadErr} />
       {edit && (
         <div className="panel" style={{ background: "#fafbfc" }}>
           <div className="grid">
-            <label className="field">Nome utente<input value={edit.username} onChange={(e) => setEdit({ ...edit, username: e.target.value })} /></label>
-            <label className="field">Nome e cognome<input value={edit.nome} onChange={(e) => setEdit({ ...edit, nome: e.target.value })} /></label>
-            <label className="field">Ruolo
+            <label className="field">{t("Nome utente", "Username")}<input value={edit.username} onChange={(e) => setEdit({ ...edit, username: e.target.value })} /></label>
+            <label className="field">{t("Nome e cognome", "Full name")}<input value={edit.nome} onChange={(e) => setEdit({ ...edit, nome: e.target.value })} /></label>
+            <label className="field">{t("Ruolo", "Role")}
               <select value={edit.ruolo} onChange={(e) => setEdit({ ...edit, ruolo: e.target.value as User["ruolo"] })}>
-                <option value="operatore">Operatore</option>
-                <option value="amministratore">Amministratore</option>
+                <option value="operatore">{t("Operatore", "Operator")}</option>
+                <option value="amministratore">{t("Amministratore", "Administrator")}</option>
               </select>
             </label>
-            <label className="field">{edit.id ? "Nuova password (vuoto = invariata)" : "Password (min. 8)"}
+            <label className="field">{edit.id ? t("Nuova password (vuoto = invariata)", "New password (empty = unchanged)") : t("Password (min. 8)", "Password (min. 8)")}
               <input type="password" value={edit.password ?? ""} onChange={(e) => setEdit({ ...edit, password: e.target.value })} />
             </label>
-            <label className="check"><input type="checkbox" checked={!!edit.attivo} onChange={(e) => setEdit({ ...edit, attivo: e.target.checked })} /> Attivo</label>
+            <label className="check"><input type="checkbox" checked={!!edit.attivo} onChange={(e) => setEdit({ ...edit, attivo: e.target.checked })} /> {t("Attivo", "Active")}</label>
           </div>
           <div className="toolbar" style={{ marginTop: 12, marginBottom: 0 }}>
-            <button className="primary" onClick={save}>Salva utente</button>
-            <button onClick={() => setEdit(null)}>Annulla</button>
+            <button className="primary" onClick={save}>{t("Salva utente", "Save user")}</button>
+            <button onClick={() => setEdit(null)}>{t("Annulla", "Cancel")}</button>
           </div>
         </div>
       )}
       <table>
-        <thead><tr><th>Utente</th><th>Nome</th><th>Ruolo</th><th>Ultimo accesso</th><th /></tr></thead>
+        <thead><tr><th>{t("Utente", "User")}</th><th>{t("Nome", "Name")}</th><th>{t("Ruolo", "Role")}</th><th>{t("Ultimo accesso", "Last login")}</th><th /></tr></thead>
         <tbody>
           {users?.map((u) => (
             <tr key={u.id}>
-              <td><strong>{u.username}</strong> {!u.attivo && <span className="badge danger">disattivato</span>}</td>
+              <td><strong>{u.username}</strong> {!u.attivo && <span className="badge danger">{t("disattivato", "disabled")}</span>}</td>
               <td>{u.nome}</td>
-              <td>{u.ruolo}</td>
+              <td>{u.ruolo === "amministratore" ? t("amministratore", "administrator") : t("operatore", "operator")}</td>
               <td className="muted">{u.ultimo_accesso}</td>
               <td className="num">
-                <button className="small" onClick={() => setEdit({ ...u, password: "" })}>Modifica</button>{" "}
+                <button className="small" onClick={() => setEdit({ ...u, password: "" })}>{t("Modifica", "Edit")}</button>{" "}
                 {u.id !== me.id && (
                   <button className="small danger" onClick={async () => {
-                    if (!(await confirmAsk(`Eliminare l'utente ${u.username}?`))) return;
+                    if (!(await confirmAsk(t(`Eliminare l'utente ${u.username}?`, `Delete user ${u.username}?`)))) return;
                     try { await deleteUser(u.id); reload(); } catch (e) { setError(errMsg(e)); }
-                  }}>Elimina</button>
+                  }}>{t("Elimina", "Delete")}</button>
                 )}
               </td>
             </tr>
@@ -117,11 +121,11 @@ export function NetworkPanel() {
   const { status } = useSession();
   const [error, setError] = useState("");
   const [newUrl, setNewUrl] = useState(status.server_url);
-  const labels = { locale: "Uso su un solo computer", server: "Server per più postazioni", client: "Postazione collegata a un server" };
+  const labels = { locale: t("Uso su un solo computer", "Single computer"), server: t("Server per più postazioni", "Server for several workstations"), client: t("Postazione collegata a un server", "Workstation connected to a server") };
 
   const change = async (mode: "locale" | "server" | "client") => {
     const url = mode === "client" ? newUrl : "";
-    if (!(await confirmAsk(`Confermi? L'app verrà riavviata.`))) return;
+    if (!(await confirmAsk(t("Confermi? L'app verrà riavviata.", "Confirm? The app will restart.")))) return;
     try {
       await configure(mode, url, status.port);
     } catch (e) {
@@ -131,40 +135,40 @@ export function NetworkPanel() {
 
   return (
     <div className="panel">
-      <h2 style={{ marginTop: 0 }}>Rete</h2>
+      <h2 style={{ marginTop: 0 }}>{t("Rete", "Network")}</h2>
       <ErrorBox error={error || status.server_error || ""} />
-      <p>Modalità attuale: <strong>{status.mode ? labels[status.mode] : "-"}</strong></p>
+      <p>{t("Modalità attuale", "Current mode")}: <strong>{status.mode ? labels[status.mode] : "-"}</strong></p>
       {status.mode === "server" && (
         <div className="notice">
-          Sugli altri computer installa il gestionale, scegli <strong>Postazione collegata a un server</strong> e inserisci:{" "}
-          <strong>{status.lan_addresses.length ? status.lan_addresses.map((ip) => `${ip}:${status.port}`).join("  oppure  ") : `indirizzo di questo PC, porta ${status.port}`}</strong>.
+          {t("Sugli altri computer installa il gestionale, scegli «Postazione collegata a un server» e inserisci:", "On the other computers install the program, choose «Workstation connected to a server» and enter:")}{" "}
+          <strong>{status.lan_addresses.length ? status.lan_addresses.map((ip) => `${ip}:${status.port}`).join(t("  oppure  ", "  or  ")) : t(`indirizzo di questo PC, porta ${status.port}`, `this PC's address, port ${status.port}`)}</strong>.
           <br />
-          Al primo avvio Windows può chiedere di consentire l'accesso alla rete: rispondi <strong>Consenti</strong> (reti private).
+          {t("Al primo avvio Windows può chiedere di consentire l'accesso alla rete: rispondi Consenti (reti private).", "On first start Windows may ask to allow network access: answer Allow (private networks).")}
         </div>
       )}
       {status.mode === "client" && <p>Server: <strong>{status.server_url}</strong></p>}
       <div className="toolbar">
-        {status.mode !== "locale" && status.mode !== "client" && <button onClick={() => change("locale")}>Passa a uso su un solo computer</button>}
-        {status.mode === "locale" && <button onClick={() => change("server")}>Trasforma questo PC in server</button>}
+        {status.mode !== "locale" && status.mode !== "client" && <button onClick={() => change("locale")}>{t("Passa a uso su un solo computer", "Switch to single computer")}</button>}
+        {status.mode === "locale" && <button onClick={() => change("server")}>{t("Trasforma questo PC in server", "Turn this PC into a server")}</button>}
         {status.mode === "client" && (
           <>
-            <input style={{ maxWidth: 240 }} value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder="es. 192.168.1.10" />
-            <button onClick={() => change("client")} disabled={!newUrl.trim()}>Cambia indirizzo del server</button>
+            <input style={{ maxWidth: 240 }} value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder={t("es. 192.168.1.10", "e.g. 192.168.1.10")} />
+            <button onClick={() => change("client")} disabled={!newUrl.trim()}>{t("Cambia indirizzo del server", "Change server address")}</button>
           </>
         )}
       </div>
-      {status.mode === "client" && <p className="muted">Il passaggio da postazione a server va fatto reinstallando, per non creare due archivi separati.</p>}
+      {status.mode === "client" && <p className="muted">{t("Il passaggio da postazione a server va fatto reinstallando, per non creare due archivi separati.", "Switching from workstation to server requires reinstalling, to avoid two separate archives.")}</p>}
     </div>
   );
 }
 
-/** Attiva o disattiva le statistiche anonime (solo amministratori). */
+/** Statistiche: evento anonimo di installazione e, facoltative, statistiche d'uso giornaliere (solo amministratori). */
 export function TelemetryPanel() {
   const { status, refresh } = useSession();
   const [error, setError] = useState("");
-  const toggle = async () => {
+  const run = (fn: () => Promise<unknown>) => async () => {
     try {
-      await setTelemetry(!status.telemetry);
+      await fn();
       refresh();
     } catch (e) {
       setError(errMsg(e));
@@ -172,16 +176,79 @@ export function TelemetryPanel() {
   };
   return (
     <div className="panel">
-      <h2 style={{ marginTop: 0 }}>Statistiche anonime</h2>
+      <h2 style={{ marginTop: 0 }}>{t("Statistiche", "Statistics")}</h2>
       <ErrorBox error={error} />
-      <p>
-        Stato: <strong>{status.telemetry ? "attive" : "disattivate"}</strong>.{" "}
-        {status.telemetry ? "Grazie! Ci aiuti a capire su quanti computer viene usato il gestionale." : "Non viene inviato nulla."}
+      <p style={{ marginTop: 0 }}>
+        <strong>{t("Installazioni e aggiornamenti", "Installations and updates")}:</strong>{" "}
+        {status.install_stats ? t("attive", "on") : t("disattivate", "off")}.
       </p>
-      <p className="muted" style={{ fontSize: 13 }}>{TELEMETRY_INFO} Disattivandole chiediamo anche la cancellazione dei dati già inviati da questo computer.</p>
+      <p className="muted" style={{ fontSize: 13 }}>{INSTALL_STATS_INFO()}</p>
       <div className="toolbar">
-        <button onClick={toggle}>{status.telemetry ? "Disattiva statistiche" : "Attiva statistiche anonime"}</button>
+        <button onClick={run(() => setInstallStats(!status.install_stats))}>
+          {status.install_stats ? t("Disattiva", "Turn off") : t("Attiva", "Turn on")}
+        </button>
       </div>
+      <p>
+        <strong>{t("Statistiche d'uso giornaliere", "Daily usage statistics")}:</strong>{" "}
+        {status.telemetry ? t("attive. Grazie!", "on. Thank you!") : t("disattivate (non viene inviato nulla).", "off (nothing is sent).")}
+      </p>
+      <p className="muted" style={{ fontSize: 13 }}>
+        {TELEMETRY_INFO()}{" "}
+        {t("Disattivandole chiediamo anche la cancellazione dei dati già inviati da questo computer.", "Turning them off also asks us to delete the data already sent from this computer.")}
+      </p>
+      <div className="toolbar" style={{ marginBottom: 0 }}>
+        <button onClick={run(() => setTelemetry(!status.telemetry))}>
+          {status.telemetry ? t("Disattiva statistiche d'uso", "Turn off usage statistics") : t("Attiva statistiche d'uso", "Turn on usage statistics")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Lingua dell'interfaccia: automatica (italiano sui PC in italiano, inglese altrove) o scelta. */
+export function LanguagePanel() {
+  const current = savedLang() ?? "auto";
+  const choose = async (v: string) => {
+    const l = v === "auto" ? null : (v as Lang);
+    await setLanguage(l ?? "").catch(() => {});
+    setLang(l);
+  };
+  return (
+    <div className="panel">
+      <h2 style={{ marginTop: 0 }}>{t("Lingua", "Language")}</h2>
+      <label className="field" style={{ maxWidth: 320 }}>
+        {t("Lingua del programma", "Program language")}
+        <select value={current} onChange={(e) => choose(e.target.value)}>
+          <option value="auto">{t("Automatica", "Automatic")} ({systemLang() === "it" ? "Italiano" : "English"})</option>
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </div>
+  );
+}
+
+/** Informazioni sul programma, beta, firma, licenza. */
+export function AboutPanel() {
+  const { status } = useSession();
+  const [show, setShow] = useState(false);
+  return (
+    <div className="panel">
+      <h2 style={{ marginTop: 0 }}>
+        {t("Informazioni", "About")} · Gestionale Base <span className="beta">BETA</span>
+      </h2>
+      <p style={{ marginTop: 0 }}>
+        {t("Versione", "Version")} <strong>{status.version}</strong> · by <strong>wolmuti</strong> · © 2026 wolmuti ·{" "}
+        <a href="https://wolmuti.com" target="_blank" rel="noreferrer">wolmuti.com</a> · {status.support_email}
+      </p>
+      <p className="muted" style={{ fontSize: 13 }}>
+        {t(
+          "Versione BETA gratuita, fornita senza garanzie: wolmuti non è responsabile di problemi o danni al computer o ai dati, nei limiti previsti dalla legge. Il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale.",
+          "Free BETA version provided without warranty: wolmuti is not liable for problems or damage to your computer or data, within the limits set by law. The program is not digitally signed yet: signing will come with the official release.",
+        )}
+      </p>
+      <button onClick={() => setShow(!show)}>{show ? t("Nascondi licenza", "Hide license") : t("Leggi licenza e condizioni beta", "Read license and beta terms")}</button>
+      {show && <div className="eula" style={{ marginTop: 10, maxHeight: 400 }}>{licenseText()}</div>}
     </div>
   );
 }

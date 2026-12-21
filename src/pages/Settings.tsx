@@ -6,10 +6,11 @@ import { backupManual, isTauri, openBackupDir, pickImageDataUrl, restoreFromFile
 import { saveCompany } from "../lib/repo";
 import type { Company } from "../lib/types";
 import { useSession } from "../session";
-import { NetworkPanel, PasswordPanel, TelemetryPanel, UsersPanel } from "./Account";
+import { AboutPanel, LanguagePanel, NetworkPanel, PasswordPanel, TelemetryPanel, UsersPanel } from "./Account";
+import { t } from "../i18n";
 import { isValidCodiceFiscale, isValidPartitaIva } from "../lib/validators";
 
-const COLORI = ["#1f6feb", "#0f766e", "#7c3aed", "#c2410c", "#be123c", "#334155", "#15803d", "#a16207"];
+const COLORI = ["#0f766e", "#1f6feb", "#7c3aed", "#c2410c", "#be123c", "#334155", "#15803d", "#a16207"];
 
 export default function Settings() {
   const { company, reload } = useCompany();
@@ -22,14 +23,14 @@ export default function Settings() {
 
   const save = async () => {
     const errs = [];
-    if (c.piva && !isValidPartitaIva(c.piva)) errs.push("Partita IVA non valida.");
-    if (c.cf && !isValidCodiceFiscale(c.cf)) errs.push("Codice fiscale non valido.");
+    if (c.piva && !isValidPartitaIva(c.piva)) errs.push(t("Partita IVA non valida.", "Invalid VAT number."));
+    if (c.cf && !isValidCodiceFiscale(c.cf)) errs.push(t("Codice fiscale non valido.", "Invalid tax code."));
     if (errs.length) return setError(errs.join("\n"));
     try {
       await saveCompany({ ...c, cf: c.cf.toUpperCase(), provincia: c.provincia.toUpperCase() });
       reload();
       setError("");
-      setNotice("Impostazioni salvate.");
+      setNotice(t("Impostazioni salvate.", "Settings saved."));
     } catch (e) {
       setError(errMsg(e));
     }
@@ -47,56 +48,58 @@ export default function Settings() {
   if (user.ruolo !== "amministratore")
     return (
       <>
-        <h1>Il mio account</h1>
-        <p className="muted">Utente <strong>{user.username}</strong> ({user.ruolo}). Le impostazioni dell'azienda le modifica un amministratore.</p>
+        <h1>{t("Il mio account", "My account")}</h1>
+        <p className="muted">{t("Utente", "User")} <strong>{user.username}</strong>. {t("Le impostazioni dell'azienda le modifica un amministratore.", "Company settings are changed by an administrator.")}</p>
         <PasswordPanel />
+        <LanguagePanel />
+        <AboutPanel />
       </>
     );
 
   return (
     <>
-      <h1>Impostazioni</h1>
+      <h1>{t("Impostazioni", "Settings")}</h1>
       <ErrorBox error={error} />
       <Notice>{notice}</Notice>
 
       <div className="panel">
-        <h2 style={{ marginTop: 0 }}>Dati aziendali</h2>
-        <p className="muted" style={{ marginTop: 0 }}>Questi dati compaiono su documenti stampati e nella fattura elettronica.</p>
+        <h2 style={{ marginTop: 0 }}>{t("Dati aziendali", "Company details")}</h2>
+        <p className="muted" style={{ marginTop: 0 }}>{t("Questi dati compaiono su documenti stampati e nella fattura elettronica.", "These details appear on printed documents and in the e-invoice.")}</p>
         <div className="grid">
-          <Field className="span2" label="Ragione sociale" value={c.denominazione} onChange={set("denominazione")} />
-          <Field label="Nome (ditta individuale senza ragione sociale)" value={c.nome} onChange={set("nome")} />
-          <Field label="Cognome" value={c.cognome} onChange={set("cognome")} />
-          <Field label="Partita IVA" value={c.piva} onChange={set("piva")} invalid={!!c.piva && !isValidPartitaIva(c.piva)} />
-          <Field label="Codice fiscale" value={c.cf} onChange={set("cf")} invalid={!!c.cf && !isValidCodiceFiscale(c.cf)} />
-          <Select className="span2" label="Regime fiscale" value={c.regime_fiscale} onChange={set("regime_fiscale")}
+          <Field className="span2" label={t("Ragione sociale", "Company name")} value={c.denominazione} onChange={set("denominazione")} />
+          <Field label={t("Nome (ditta individuale senza ragione sociale)", "First name (sole trader without company name)")} value={c.nome} onChange={set("nome")} />
+          <Field label={t("Cognome", "Last name")} value={c.cognome} onChange={set("cognome")} />
+          <Field label={t("Partita IVA", "VAT number")} value={c.piva} onChange={set("piva")} invalid={!!c.piva && !isValidPartitaIva(c.piva)} />
+          <Field label={t("Codice fiscale", "Tax code")} value={c.cf} onChange={set("cf")} invalid={!!c.cf && !isValidCodiceFiscale(c.cf)} />
+          <Select className="span2" label={t("Regime fiscale", "Tax regime")} value={c.regime_fiscale} onChange={set("regime_fiscale")}
             options={Object.fromEntries(Object.entries(REGIMI_FISCALI).map(([k, v]) => [k, `${k} - ${v}`]))} />
-          <Field className="span2" label="Indirizzo" value={c.indirizzo} onChange={set("indirizzo")} />
-          <Field label="CAP" value={c.cap} onChange={set("cap")} maxLength={5} />
-          <Field label="Comune" value={c.comune} onChange={set("comune")} />
-          <Field label="Provincia (sigla)" value={c.provincia} onChange={set("provincia")} maxLength={2} />
-          <Field label="REA: ufficio (sigla provincia)" value={c.rea_ufficio} onChange={set("rea_ufficio")} maxLength={2} />
-          <Field label="REA: numero" value={c.rea_numero} onChange={set("rea_numero")} />
-          <Field label="Telefono" value={c.telefono} onChange={set("telefono")} />
+          <Field className="span2" label={t("Indirizzo", "Address")} value={c.indirizzo} onChange={set("indirizzo")} />
+          <Field label={t("CAP", "Postcode")} value={c.cap} onChange={set("cap")} maxLength={5} />
+          <Field label={t("Comune", "Town")} value={c.comune} onChange={set("comune")} />
+          <Field label={t("Provincia (sigla)", "Province (code)")} value={c.provincia} onChange={set("provincia")} maxLength={2} />
+          <Field label={t("REA: ufficio (sigla provincia)", "REA: office (province code)")} value={c.rea_ufficio} onChange={set("rea_ufficio")} maxLength={2} />
+          <Field label={t("REA: numero", "REA: number")} value={c.rea_numero} onChange={set("rea_numero")} />
+          <Field label={t("Telefono", "Phone")} value={c.telefono} onChange={set("telefono")} />
           <Field label="Email" value={c.email} onChange={set("email")} />
           <Field label="PEC" value={c.pec} onChange={set("pec")} />
           <Field className="span2" label="IBAN" value={c.iban} onChange={set("iban")} />
-          <Field label="Banca" value={c.banca} onChange={set("banca")} />
-          <label className="field span4">Note a piè di pagina (es. condizioni di vendita)<textarea rows={3} value={c.note_piede} onChange={(e) => set("note_piede")(e.target.value)} /></label>
+          <Field label={t("Banca", "Bank")} value={c.banca} onChange={set("banca")} />
+          <label className="field span4">{t("Note a piè di pagina (es. condizioni di vendita)", "Footer notes (e.g. terms of sale)")}<textarea rows={3} value={c.note_piede} onChange={(e) => set("note_piede")(e.target.value)} /></label>
         </div>
       </div>
 
       <div className="panel">
-        <h2 style={{ marginTop: 0 }}>Logo e colori</h2>
+        <h2 style={{ marginTop: 0 }}>{t("Logo e colori", "Logo and colours")}</h2>
         <div style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
           <div>
-            {c.logo ? <img className="logo-preview" src={c.logo} alt="logo" /> : <div className="logo-preview muted">Nessun logo</div>}
+            {c.logo ? <img className="logo-preview" src={c.logo} alt="logo" /> : <div className="logo-preview muted">{t("Nessun logo", "No logo")}</div>}
             <div className="toolbar" style={{ marginTop: 8 }}>
-              <button disabled={!isTauri()} onClick={run(async () => { const l = await pickImageDataUrl(); if (l) setC({ ...c, logo: l }); })}>Scegli logo…</button>
-              {c.logo && <button className="danger" onClick={() => setC({ ...c, logo: "" })}>Rimuovi</button>}
+              <button disabled={!isTauri()} onClick={run(async () => { const l = await pickImageDataUrl(); if (l) setC({ ...c, logo: l }); })}>{t("Scegli logo…", "Choose logo…")}</button>
+              {c.logo && <button className="danger" onClick={() => setC({ ...c, logo: "" })}>{t("Rimuovi", "Remove")}</button>}
             </div>
           </div>
           <div>
-            <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>Colore principale</div>
+            <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>{t("Colore principale", "Main colour")}</div>
             <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
               {COLORI.map((col) => (
                 <button key={col} title={col} onClick={() => setC({ ...c, colore: col })}
@@ -107,27 +110,31 @@ export default function Settings() {
           </div>
         </div>
       </div>
-      <div className="toolbar"><button className="primary" onClick={save}>Salva impostazioni</button></div>
+      <div className="toolbar"><button className="primary" onClick={save}>{t("Salva impostazioni", "Save settings")}</button></div>
 
       <UsersPanel />
       <NetworkPanel />
       <PasswordPanel />
+      <LanguagePanel />
       <TelemetryPanel />
 
       {status.mode !== "client" && <div className="panel">
         <h2 style={{ marginTop: 0 }}>Backup</h2>
         <p className="muted" style={{ marginTop: 0 }}>
-          Ogni giorno, all'apertura, viene fatto un backup automatico (si conservano gli ultimi 15). Ti consigliamo di copiare
-          periodicamente un backup anche su una chiavetta o un servizio cloud.
+          {t(
+            "Ogni giorno, all'apertura, viene fatto un backup automatico (si conservano gli ultimi 15). Ti consigliamo di copiare periodicamente un backup anche su una chiavetta o un servizio cloud.",
+            "Every day, on startup, an automatic backup is made (the last 15 are kept). We recommend regularly copying a backup to a USB stick or cloud service too.",
+          )}
         </p>
         <div className="toolbar">
-          <button onClick={run(async () => { const p = await backupManual(); if (p) setNotice(`Backup salvato in ${p}`); })} disabled={!isTauri()}>Crea backup ora…</button>
-          <button onClick={run(openBackupDir)} disabled={!isTauri()}>Apri cartella backup automatici</button>
+          <button onClick={run(async () => { const p = await backupManual(); if (p) setNotice(t(`Backup salvato in ${p}`, `Backup saved to ${p}`)); })} disabled={!isTauri()}>{t("Crea backup ora…", "Back up now…")}</button>
+          <button onClick={run(openBackupDir)} disabled={!isTauri()}>{t("Apri cartella backup automatici", "Open automatic backups folder")}</button>
           <button className="danger" disabled={!isTauri()} onClick={run(async () => {
-            if (await confirmAsk("Il ripristino sostituisce TUTTI i dati attuali con quelli del backup. Continuare?")) await restoreFromFile();
-          })}>Ripristina da backup…</button>
+            if (await confirmAsk(t("Il ripristino sostituisce TUTTI i dati attuali con quelli del backup. Continuare?", "Restoring replaces ALL current data with the backup. Continue?"))) await restoreFromFile();
+          })}>{t("Ripristina da backup…", "Restore from backup…")}</button>
         </div>
       </div>}
+      <AboutPanel />
     </>
   );
 }

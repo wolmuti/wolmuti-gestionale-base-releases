@@ -36,7 +36,7 @@ pub async fn open(path: &Path) -> Result<SqlitePool, String> {
         .max_connections(1) // una sola connessione: scritture serializzate e niente conflitti tra utenti
         .connect_with(opts)
         .await
-        .map_err(|e| format!("Impossibile aprire il database: {e}"))?;
+        .map_err(|e| crate::i18n::tr(&format!("Impossibile aprire il database: {e}"), &format!("Cannot open the database: {e}")))?;
     migrate(&pool).await?;
     Ok(pool)
 }
@@ -135,7 +135,7 @@ pub fn guard_sql(sql: &str) -> Result<(), String> {
                 before && after
             })
         {
-            return Err("Operazione non consentita.".into());
+            return Err(crate::i18n::tr("Operazione non consentita.", "Operation not allowed."));
         }
     }
     Ok(())

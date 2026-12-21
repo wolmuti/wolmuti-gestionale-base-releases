@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import { t } from "../i18n";
 import { useCompany } from "../company";
 import { ErrorBox, useLoad } from "../components/ui";
 import { euro, qty } from "../lib/format";
 import { dashboardStats } from "../lib/repo";
 
-const MESI = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
+const MESI = t("Gen Feb Mar Apr Mag Giu Lug Ago Set Ott Nov Dic", "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(" ");
 
 export default function Dashboard() {
   const { company } = useCompany();
@@ -19,21 +20,22 @@ export default function Dashboard() {
       <ErrorBox error={error} />
       {!company.piva && (
         <div className="notice">
-          Benvenuto! Inizia inserendo i dati della tua azienda e il logo in <Link to="/impostazioni">Impostazioni</Link>.
+          {t("Benvenuto! Inizia inserendo i dati della tua azienda e il logo in", "Welcome! Start by entering your company details and logo in")}{" "}
+          <Link to="/impostazioni">{t("Impostazioni", "Settings")}</Link>.
         </div>
       )}
       {s && (
         <>
           <div className="cards">
-            <div className="card"><div className="label">Fatturato {anno} (imponibile)</div><div className="value">{euro(s.fatturatoAnno)}</div></div>
-            <div className="card"><div className="label">Fatturato del mese</div><div className="value">{euro(s.fatturatoMese)}</div></div>
-            <div className="card"><div className="label">Da incassare</div><div className="value">{euro(s.daIncassare)}</div></div>
-            <div className="card"><div className="label">Incassi scaduti</div><div className="value" style={{ color: s.scaduti ? "var(--danger)" : undefined }}>{euro(s.scaduti)}</div></div>
-            <div className="card"><div className="label">Da pagare ai fornitori</div><div className="value">{euro(s.daPagare)}</div></div>
-            <div className="card"><div className="label">Preventivi aperti</div><div className="value">{s.preventiviAperti}</div></div>
+            <div className="card"><div className="label">{t(`Fatturato ${anno} (imponibile)`, `Turnover ${anno} (net)`)}</div><div className="value">{euro(s.fatturatoAnno)}</div></div>
+            <div className="card"><div className="label">{t("Fatturato del mese", "Turnover this month")}</div><div className="value">{euro(s.fatturatoMese)}</div></div>
+            <div className="card"><div className="label">{t("Da incassare", "To collect")}</div><div className="value">{euro(s.daIncassare)}</div></div>
+            <div className="card"><div className="label">{t("Incassi scaduti", "Overdue receivables")}</div><div className="value" style={{ color: s.scaduti ? "var(--danger)" : undefined }}>{euro(s.scaduti)}</div></div>
+            <div className="card"><div className="label">{t("Da pagare ai fornitori", "To pay suppliers")}</div><div className="value">{euro(s.daPagare)}</div></div>
+            <div className="card"><div className="label">{t("Preventivi aperti", "Open quotes")}</div><div className="value">{s.preventiviAperti}</div></div>
           </div>
           <div className="panel">
-            <h2 style={{ marginTop: 0 }}>Fatturato mensile {anno}</h2>
+            <h2 style={{ marginTop: 0 }}>{t("Fatturato mensile", "Monthly turnover")} {anno}</h2>
             <div className="bars">
               {perMese.map((x) => (
                 <div className="bar" key={x.m} title={euro(x.v)}>
@@ -44,12 +46,12 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="panel">
-            <h2 style={{ marginTop: 0 }}>Articoli sotto scorta</h2>
+            <h2 style={{ marginTop: 0 }}>{t("Articoli sotto scorta", "Items below minimum stock")}</h2>
             {s.sottoscorta.length === 0 ? (
-              <div className="muted">Nessun articolo sotto la scorta minima.</div>
+              <div className="muted">{t("Nessun articolo sotto la scorta minima.", "No items below minimum stock.")}</div>
             ) : (
               <table>
-                <thead><tr><th>Codice</th><th>Descrizione</th><th className="num">Giacenza</th><th className="num">Scorta minima</th></tr></thead>
+                <thead><tr><th>{t("Codice", "Code")}</th><th>{t("Descrizione", "Description")}</th><th className="num">{t("Giacenza", "Stock")}</th><th className="num">{t("Scorta minima", "Minimum stock")}</th></tr></thead>
                 <tbody>
                   {s.sottoscorta.map((i) => (
                     <tr key={i.id}><td>{i.codice}</td><td>{i.descrizione}</td><td className="num">{qty(i.giacenza ?? 0)}</td><td className="num">{qty(i.scorta_minima)}</td></tr>

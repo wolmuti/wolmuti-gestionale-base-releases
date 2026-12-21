@@ -1,18 +1,19 @@
 import { buildFatturaXml, checkInvoice, xmlFileName } from "./fatturapa";
+import { t } from "../i18n";
 import { getCompany, getDocument, getParty, nextProgressivoInvio, setSdiStato } from "./repo";
 
 export class InvoiceCheckError extends Error {
   constructor(public errors: string[]) {
-    super("La fattura non può essere generata:\n• " + errors.join("\n• "));
+    super(t("La fattura non può essere generata:", "The invoice cannot be generated:") + "\n• " + errors.join("\n• "));
   }
 }
 
 /** Prepara l'XML FatturaPA di un documento. Lancia InvoiceCheckError se mancano dati. */
 export async function prepareXml(docId: number): Promise<{ fileName: string; xml: string }> {
   const d = await getDocument(docId);
-  if (!d) throw new Error("Documento non trovato");
+  if (!d) throw new Error(t("Documento non trovato", "Document not found"));
   const [company, party] = await Promise.all([getCompany(), getParty(d.party_id)]);
-  if (!party) throw new Error("Cliente non trovato");
+  if (!party) throw new Error(t("Cliente non trovato", "Customer not found"));
   const errors = checkInvoice(d, company, party);
   if (errors.length) throw new InvoiceCheckError(errors);
   const ddt = [];

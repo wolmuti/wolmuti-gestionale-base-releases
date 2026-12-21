@@ -1,0 +1,50 @@
+GESTIONALE BASE (BETA) by wolmuti
+LICENZA D'USO E CONDIZIONI DELLA VERSIONE BETA
+Versione delle condizioni: 1 - dicembre 2026
+
+Installando, avviando o usando Gestionale Base (il "Software") accetti queste condizioni. Se non le accetti, non installare e non usare il Software.
+
+1. TITOLARE
+Il Software è sviluppato e distribuito da wolmuti ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.
+
+2. LICENZA GRATUITA
+wolmuti ti concede una licenza gratuita, non esclusiva, non trasferibile e revocabile per installare e usare il Software, anche per la tua attività professionale o d'impresa. Non puoi vendere, noleggiare o distribuire il Software come prodotto tuo, né rimuovere i riferimenti a wolmuti. Tutti i diritti non concessi espressamente restano di wolmuti.
+
+3. VERSIONE BETA
+Il Software è una versione BETA, cioè una versione di prova ancora in sviluppo. Può contenere errori, funzionare in modo diverso dal previsto, rallentare o bloccare il computer, produrre dati o documenti errati e causare la perdita o il danneggiamento di dati. Usalo con prudenza, controlla sempre i risultati e conserva copie di sicurezza (backup) dei tuoi dati anche su un supporto esterno.
+
+4. NESSUNA GARANZIA
+Il Software è fornito gratuitamente "così com'è" e "come disponibile". Nei limiti massimi consentiti dalla legge, wolmuti non fornisce alcuna garanzia, espressa o implicita, tra cui garanzie di funzionamento senza errori o interruzioni, di idoneità a uno scopo particolare, di compatibilità con il tuo computer o con altri programmi, di conformità dei documenti prodotti alle norme fiscali o di legge vigenti.
+
+5. LIMITAZIONE DI RESPONSABILITÀ
+Nei limiti massimi consentiti dalla legge, wolmuti, i suoi titolari, collaboratori e fornitori non sono responsabili per alcun danno, diretto o indiretto, derivante dall'installazione, dall'uso o dall'impossibilità di usare il Software, compresi a titolo di esempio: danni al computer, al sistema operativo o ad altri programmi; perdita, alterazione o divulgazione di dati; fatture, documenti o file XML errati, scartati o inviati in ritardo; sanzioni, interessi o accertamenti fiscali; mancato guadagno, interruzione dell'attività o danni d'immagine. Restano salvi i casi di dolo o colpa grave e ogni altro caso in cui la responsabilità non può essere esclusa o limitata per legge, compresi i diritti inderogabili riconosciuti ai consumatori.
+
+6. RESPONSABILITÀ DELL'UTENTE
+Sei tu il responsabile dei dati che inserisci, dei documenti che emetti e del loro invio. Il Software non sostituisce il commercialista o il consulente fiscale: verifica la correttezza di fatture, note di credito, aliquote, nature IVA, imposta di bollo e di ogni file inviato al Sistema di Interscambio (SDI) o ad altri soggetti. L'invio allo SDI è a tuo carico, tramite il portale dell'Agenzia delle Entrate o un intermediario da te scelto. Sei responsabile anche della sicurezza del tuo computer, delle password degli utenti e dei backup.
+
+7. DATI DEL GESTIONALE
+I dati della tua azienda (clienti, fornitori, articoli, documenti) restano sul tuo computer o sul server della tua rete locale. wolmuti non li riceve e non li conserva, salvo ciò che tu decidi di inviarci volontariamente con una segnalazione (punto 9).
+
+8. FIRMA DIGITALE DEL PROGRAMMA
+In questa fase beta il programma di installazione e l'eseguibile NON sono ancora firmati digitalmente. Per questo Windows (SmartScreen) e macOS (Gatekeeper) possono mostrare un avviso come "editore sconosciuto": è normale per i programmi non firmati. L'eseguibile verrà firmato digitalmente con l'uscita della versione ufficiale. Scarica il Software solo dal sito wolmuti.com: wolmuti non risponde di copie ottenute da altre fonti o modificate da terzi.
+
+9. STATISTICHE INTERNE E SEGNALAZIONI
+a) Ogni volta che il Software viene installato o aggiornato, al primo avvio invia a wolmuti un messaggio anonimo usato solo per le nostre statistiche interne (quante installazioni e su quali sistemi). Il messaggio contiene: nome e versione del programma, versione precedente in caso di aggiornamento, sistema operativo (Windows, macOS o Linux), architettura del processore e lingua. Il paese è quello indicato nelle impostazioni internazionali del computer: l'indirizzo IP non viene registrato. Non contiene codici identificativi, nomi, email o dati aziendali. Puoi disattivarlo in Impostazioni > Statistiche.
+b) Le statistiche d'uso giornaliere (con un codice casuale dell'installazione) vengono inviate solo se le attivi tu; puoi disattivarle quando vuoi e chiederne la cancellazione.
+c) Il Software controlla periodicamente sul sito wolmuti.com se è disponibile una nuova versione, senza inviare dati personali.
+d) Se invii una segnalazione dalla sezione "Assistenza", wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori (log) del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o per chiederne la cancellazione scrivi a support@wolmuti.com.
+
+10. COMPONENTI DI TERZE PARTI
+Il Software include componenti open source (tra cui Tauri, React, SQLite) distribuiti con le rispettive licenze, che restano valide per tali componenti.
+
+11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
+wolmuti può modificare, aggiornare, sospendere o interrompere il Software o la versione beta in qualsiasi momento, anche senza preavviso, e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.
+
+12. MANLEVA
+Ti impegni a tenere indenne wolmuti da pretese di terzi derivanti da un tuo uso del Software contrario a queste condizioni o alla legge.
+
+13. LEGGE APPLICABILE E FORO
+Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro della sede di wolmuti, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide.
+
+14. APPROVAZIONE SPECIFICA
+Ai sensi degli articoli 1341 e 1342 del Codice Civile, l'utente dichiara di approvare specificamente le seguenti clausole: 3 (versione beta), 4 (nessuna garanzia), 5 (limitazione di responsabilità), 6 (responsabilità dell'utente), 8 (firma digitale), 11 (modifiche e fine della beta), 12 (manleva), 13 (legge applicabile e foro).

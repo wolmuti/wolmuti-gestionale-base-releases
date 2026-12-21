@@ -1,7 +1,9 @@
 mod auth;
 mod config;
 mod db;
+mod i18n;
 mod server;
+mod support;
 mod telemetry;
 
 use auth::{User, UserInput};
@@ -17,6 +19,8 @@ use tauri::{AppHandle, Manager, State, WebviewWindow};
 use tokio::sync::Mutex;
 
 const MAX_AUTO_BACKUPS: usize = 15;
+/// Versione del testo di licenza/condizioni beta: se cambia, va accettato di nuovo.
+const EULA_VERSION: u32 = 1;
 
 /// Dove sono i dati: database su questo PC oppure server remoto.
 enum Backend {
@@ -61,13 +65,13 @@ async fn remote_call(client: &reqwest::Client, url: &str, token: Option<&str>, m
     let res = req
         .send()
         .await
-        .map_err(|_| format!("Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete."))?;
+        .map_err(|_| crate::i18n::tr(&format!("Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete."), &format!("Server unreachable ({url}). Check that the server PC is on and connected to the network.")))?;
     let status = res.status();
     let v: Value = res.json().await.unwrap_or(Value::Null);
     if status.is_success() {
         Ok(v)
     } else {
-        Err(v.get("error").and_then(|e| e.as_str()).unwrap_or("Errore del server").to_string())
+        Err(v.get("error").and_then(|e| e.as_str()).unwrap_or(&crate::i18n::tr("Errore del server", "Server error")).to_string())
     }
 }
 
@@ -89,13 +93,13 @@ async fn open_backend(app: &AppHandle, cfg: &AppConfig) -> CmdResult<(Backend, O
 }
 
 fn require_user(u: &Option<User>) -> CmdResult<User> {
-    u.clone().ok_or_else(|| "Accesso richiesto.".to_string())
+    u.clone().ok_or_else(|| crate::i18n::tr("Accesso richiesto.", "Login required."))
 }
 
 fn require_admin(u: &Option<User>) -> CmdResult<User> {
     let u = require_user(u)?;
     if !u.is_admin() {
-        return Err("Operazione riservata agli amministratori.".into());
+        return Err(crate::i18n::tr("Operazione riservata agli amministratori.", "Administrators only."));
     }
     Ok(u)
 }
@@ -113,6 +117,11 @@ struct AppStatus {
     server_error: Option<String>,
     version: String,
     telemetry: Option<bool>,
+    eula_accepted: bool,
+    install_stats: bool,
+    os: &'static str,
+    support_email: &'static str,
+    log_path: String,
 }
 
 fn lan_addresses() -> Vec<String> {
@@ -145,6 +154,11 @@ async fn app_status(state: State<'_, AppState>) -> CmdResult<AppStatus> {
         server_error: state.server_error.lock().await.clone(),
         version: env!("CARGO_PKG_VERSION").into(),
         telemetry: cfg.telemetry,
+        eula_accepted: cfg.eula_version >= EULA_VERSION,
+        install_stats: cfg.install_stats,
+        os: telemetry::os_name(),
+        support_email: support::SUPPORT_EMAIL,
+        log_path: support::log_path().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default(),
     })
 }
 
@@ -153,7 +167,7 @@ async fn test_server(url: String) -> CmdResult<String> {
     let url = normalize_url(&url);
     let v = remote_call(&http_client(), &url, None, reqwest::Method::GET, "/api/ping", None).await?;
     if v.get("app").and_then(|a| a.as_str()) != Some("gestionale-base") {
-        return Err("All'indirizzo indicato non risponde un server Gestionale Base.".into());
+        return Err(crate::i18n::tr("All'indirizzo indicato non risponde un server Gestionale Base.", "No Gestionale Base server answers at this address."));
     }
     Ok(url)
 }
@@ -236,14 +250,132 @@ async fn set_telemetry(app: AppHandle, state: State<'_, AppState>, enabled: bool
     Ok(())
 }
 
+/// Evento anonimo di installazione o aggiornamento (una volta per versione, dopo l'accettazione della licenza).
+async fn install_event(app: AppHandle) {
+    let state = app.state::<AppState>();
+    let cfg = state.config.lock().await.clone();
+    let current = env!("CARGO_PKG_VERSION");
+    if cfg.eula_version < EULA_VERSION || cfg.last_version == current {
+        return;
+    }
+    if cfg.install_stats {
+        let evento = if cfg.last_version.is_empty() { "installazione" } else { "aggiornamento" };
+        if !telemetry::install_event(evento, &cfg.last_version).await {
+            return; // nuovo tentativo al prossimo avvio
+        }
+    }
+    let mut c = state.config.lock().await;
+    c.last_version = current.to_string();
+    if let Ok(dir) = config_dir(&app) {
+        let _ = c.save(&dir);
+    }
+}
+
+/// Accettazione della licenza e delle condizioni della beta (al primo avvio, da chiunque).
+#[tauri::command]
+async fn accept_eula(app: AppHandle, state: State<'_, AppState>, telemetry_daily: bool) -> CmdResult<()> {
+    {
+        let mut c = state.config.lock().await;
+        c.eula_version = EULA_VERSION;
+        if c.telemetry.is_none() {
+            c.telemetry = Some(telemetry_daily);
+            if telemetry_daily && c.install_id.is_empty() {
+                c.install_id = telemetry::new_install_id();
+            }
+        }
+        c.save(&config_dir(&app)?)?;
+    }
+    support::log("INFO", "Licenza e condizioni beta accettate");
+    tauri::async_runtime::spawn(install_event(app.clone()));
+    tauri::async_runtime::spawn(daily_ping(app.clone()));
+    Ok(())
+}
+
+/// Attiva o disattiva l'evento anonimo di installazione/aggiornamento (solo amministratori).
+#[tauri::command]
+async fn set_install_stats(app: AppHandle, state: State<'_, AppState>, enabled: bool) -> CmdResult<()> {
+    require_admin(&*state.user.lock().await)?;
+    let mut c = state.config.lock().await;
+    c.install_stats = enabled;
+    c.save(&config_dir(&app)?)
+}
+
+// ---------- Lingua, log, assistenza, aggiornamenti ----------
+
+#[tauri::command]
+async fn set_language(app: AppHandle, state: State<'_, AppState>, lang: String) -> CmdResult<()> {
+    let lang = if lang == "it" || lang == "en" { lang } else { String::new() };
+    i18n::set(if lang.is_empty() { i18n::system_lang() } else { &lang });
+    let mut c = state.config.lock().await;
+    if c.lang != lang {
+        c.lang = lang;
+        c.save(&config_dir(&app)?)?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn log_write(level: String, message: String) {
+    let level = match level.as_str() {
+        "error" => "ERROR",
+        "warn" => "WARN",
+        _ => "INFO",
+    };
+    support::log(level, &message);
+}
+
+#[tauri::command]
+fn log_read() -> String {
+    support::log_path().map(|p| support::read_tail(&p, support::LOG_TAIL_BYTES)).unwrap_or_default()
+}
+
+#[tauri::command]
+fn log_dir() -> CmdResult<String> {
+    let p = support::log_path().ok_or("log")?;
+    Ok(p.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default())
+}
+
+fn mode_name(m: &Option<Mode>) -> &'static str {
+    match m {
+        Some(Mode::Locale) => "locale",
+        Some(Mode::Server) => "server",
+        Some(Mode::Client) => "client",
+        None => "-",
+    }
+}
+
+#[tauri::command]
+async fn feedback_send(state: State<'_, AppState>, feedback: support::Feedback) -> CmdResult<()> {
+    let mode = mode_name(&state.config.lock().await.mode);
+    support::send(&feedback, mode).await.map_err(|e| {
+        support::log("WARN", &format!("Invio segnalazione non riuscito: {e}"));
+        i18n::tr(
+            "Invio non riuscito (sei collegato a Internet?). Puoi inviarla con il tuo programma di posta.",
+            "Sending failed (are you online?). You can send it with your email program instead.",
+        )
+    })
+}
+
+/// Testo della segnalazione, per l'email o per salvarla su file.
+#[tauri::command]
+async fn feedback_report(state: State<'_, AppState>, feedback: support::Feedback) -> CmdResult<support::Report> {
+    let mode = mode_name(&state.config.lock().await.mode);
+    Ok(support::build_report(&feedback, mode))
+}
+
+#[tauri::command]
+async fn check_update() -> Option<support::UpdateInfo> {
+    support::latest_version().await
+}
+
 // ---------- Accesso ----------
 
 #[tauri::command]
 async fn create_first_admin(state: State<'_, AppState>, username: String, nome: String, password: String) -> CmdResult<User> {
     let backend = state.backend.lock().await;
-    let Backend::Local(pool) = &*backend else { return Err("Non disponibile in modalità client.".into()) };
+    let Backend::Local(pool) = &*backend else { return Err(crate::i18n::tr("Non disponibile in modalità client.", "Not available in client mode.")) };
     if auth::count_users(pool).await? > 0 {
-        return Err("Esiste già un amministratore.".into());
+        return Err(crate::i18n::tr("Esiste già un amministratore.", "An administrator already exists."));
     }
     let input = UserInput { id: None, username: username.clone(), nome, ruolo: "amministratore".into(), attivo: true, password: Some(password.clone()) };
     auth::save_user(pool, input).await?;
@@ -256,7 +388,7 @@ async fn create_first_admin(state: State<'_, AppState>, username: String, nome: 
 async fn login(state: State<'_, AppState>, username: String, password: String) -> CmdResult<User> {
     let mut backend = state.backend.lock().await;
     let user = match &mut *backend {
-        Backend::None => return Err("Configurazione non completata.".into()),
+        Backend::None => return Err(crate::i18n::tr("Configurazione non completata.", "Setup not completed.")),
         Backend::Local(pool) => auth::login(pool, &username, &password).await?,
         Backend::Remote { url, token, client } => {
             let v = remote_call(client, url, None, reqwest::Method::POST, "/api/login", Some(json!({ "username": username, "password": password }))).await?;
@@ -291,7 +423,7 @@ where
     let (pool, remote) = {
         let backend = state.backend.lock().await;
         match &*backend {
-            Backend::None => return Err("Configurazione non completata.".into()),
+            Backend::None => return Err(crate::i18n::tr("Configurazione non completata.", "Setup not completed.")),
             Backend::Local(p) => (Some(p.clone()), None),
             Backend::Remote { url, token, client } => (None, Some((url.clone(), token.clone(), client.clone()))),
         }
@@ -330,7 +462,7 @@ where
 {
     let backend = state.backend.lock().await;
     match &*backend {
-        Backend::None => Err("Configurazione non completata.".into()),
+        Backend::None => Err(crate::i18n::tr("Configurazione non completata.", "Setup not completed.")),
         Backend::Local(p) => {
             let p = p.clone();
             drop(backend);
@@ -383,14 +515,14 @@ async fn change_password(state: State<'_, AppState>, old: String, new: String) -
 
 #[tauri::command]
 fn write_text_file(path: String, contents: String) -> CmdResult<()> {
-    fs::write(&path, contents).map_err(|e| format!("Impossibile scrivere {path}: {e}"))
+    fs::write(&path, contents).map_err(|e| crate::i18n::tr(&format!("Impossibile scrivere {path}: {e}"), &format!("Cannot write {path}: {e}")))
 }
 
 #[tauri::command]
 fn read_file_base64(path: String) -> CmdResult<String> {
-    let bytes = fs::read(&path).map_err(|e| format!("Impossibile leggere {path}: {e}"))?;
+    let bytes = fs::read(&path).map_err(|e| crate::i18n::tr(&format!("Impossibile leggere {path}: {e}"), &format!("Cannot read {path}: {e}")))?;
     if bytes.len() > 2 * 1024 * 1024 {
-        return Err("Il file è troppo grande (massimo 2 MB).".into());
+        return Err(crate::i18n::tr("Il file è troppo grande (massimo 2 MB).", "The file is too large (max 2 MB)."));
     }
     Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
@@ -409,7 +541,7 @@ fn backup_folder(app: &AppHandle) -> CmdResult<PathBuf> {
 async fn local_pool(state: &State<'_, AppState>) -> CmdResult<SqlitePool> {
     match &*state.backend.lock().await {
         Backend::Local(p) => Ok(p.clone()),
-        _ => Err("Il backup si fa sul PC server.".into()),
+        _ => Err(crate::i18n::tr("Il backup si fa sul PC server.", "Backups are made on the server PC.")),
     }
 }
 
@@ -447,7 +579,13 @@ async fn auto_backup(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Op
     Ok(Some(target))
 }
 
-/// Data di oggi AAAAMMGG calcolata da SQLite per evitare dipendenze in più.
+/// Data di oggi AAAA-MM-GG.
+pub(crate) fn today_iso() -> String {
+    let t = chrono_like_today();
+    format!("{}-{}-{}", &t[0..4], &t[4..6], &t[6..8])
+}
+
+/// Data di oggi AAAAMMGG calcolata senza dipendenze in più.
 fn chrono_like_today() -> String {
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0) as i64;
     let days = secs / 86400;
@@ -474,7 +612,7 @@ async fn restore_db(app: AppHandle, state: State<'_, AppState>, source: String) 
     require_admin(&*state.user.lock().await)?;
     let bytes = fs::read(&source).map_err(|e| e.to_string())?;
     if !bytes.starts_with(b"SQLite format 3\0") {
-        return Err("Il file scelto non è un backup valido.".into());
+        return Err(crate::i18n::tr("Il file scelto non è un backup valido.", "The selected file is not a valid backup."));
     }
     let pool = local_pool(&state).await?;
     pool.close().await;
@@ -497,7 +635,11 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let handle = app.handle().clone();
+            if let Ok(dir) = handle.path().app_log_dir() {
+                support::init_log(dir);
+            }
             let cfg = AppConfig::load(&config_dir(&handle)?);
+            i18n::set(if cfg.lang.is_empty() { i18n::system_lang() } else { &cfg.lang });
             let (backend, server_error) = tauri::async_runtime::block_on(open_backend(&handle, &cfg))
                 .unwrap_or_else(|e| (Backend::None, Some(e)));
             app.manage(AppState {
@@ -507,6 +649,7 @@ pub fn run() {
                 server_error: Mutex::new(server_error),
             });
             tauri::async_runtime::spawn(daily_ping(handle.clone()));
+            tauri::async_runtime::spawn(install_event(handle.clone()));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -514,6 +657,15 @@ pub fn run() {
             test_server,
             configure,
             set_telemetry,
+            accept_eula,
+            set_install_stats,
+            set_language,
+            log_write,
+            log_read,
+            log_dir,
+            feedback_send,
+            feedback_report,
+            check_update,
             create_first_admin,
             login,
             logout,

@@ -1,7 +1,8 @@
 // Generazione XML FatturaPA (fattura ordinaria tra privati, formato FPR12).
 // Riferimento: specifiche tecniche Agenzia delle Entrate (Allegato A), schema "Schema_VFPR12".
 import { computeTotals, lineTotal } from "./totals";
-import { NATURE } from "./codes";
+import { NATURE_IT } from "./codes";
+import { t } from "../i18n";
 import type { Company, Doc, Party } from "./types";
 import { isValidCodiceFiscale, isValidPartitaIva } from "./validators";
 
@@ -51,29 +52,29 @@ export function xmlFileName(company: Company, progressivo: number): string {
   return `IT${id}_${progressivo.toString(36).toUpperCase().padStart(5, "0").slice(-5)}.xml`;
 }
 
-/** Controlli bloccanti prima di generare l'XML. Restituisce l'elenco degli errori in italiano. */
+/** Controlli bloccanti prima di generare l'XML. Restituisce l'elenco degli errori nella lingua dell'interfaccia. */
 export function checkInvoice(d: Doc, company: Company, party: Party): string[] {
   const e: string[] = [];
-  if (d.tipo !== "fattura" && d.tipo !== "nota_credito") e.push("Solo fatture e note di credito generano XML.");
-  if (!company.piva || !isValidPartitaIva(company.piva)) e.push("Partita IVA dell'azienda mancante o non valida (Impostazioni).");
-  if (!company.denominazione && !(company.nome && company.cognome)) e.push("Ragione sociale (o nome e cognome) dell'azienda mancante.");
-  if (!company.indirizzo || !company.cap || !company.comune) e.push("Indirizzo, CAP o comune dell'azienda mancanti.");
-  if (!company.regime_fiscale) e.push("Regime fiscale dell'azienda mancante.");
-  if (!party.denominazione && !(party.nome && party.cognome)) e.push("Il cliente deve avere ragione sociale oppure nome e cognome.");
+  if (d.tipo !== "fattura" && d.tipo !== "nota_credito") e.push(t("Solo fatture e note di credito generano XML.", "Only invoices and credit notes generate XML."));
+  if (!company.piva || !isValidPartitaIva(company.piva)) e.push(t("Partita IVA dell'azienda mancante o non valida (Impostazioni).", "Company VAT number missing or invalid (Settings)."));
+  if (!company.denominazione && !(company.nome && company.cognome)) e.push(t("Ragione sociale (o nome e cognome) dell'azienda mancante.", "Company name (or first and last name) missing."));
+  if (!company.indirizzo || !company.cap || !company.comune) e.push(t("Indirizzo, CAP o comune dell'azienda mancanti.", "Company address, postcode or town missing."));
+  if (!company.regime_fiscale) e.push(t("Regime fiscale dell'azienda mancante.", "Company tax regime missing."));
+  if (!party.denominazione && !(party.nome && party.cognome)) e.push(t("Il cliente deve avere ragione sociale oppure nome e cognome.", "The customer needs a company name or first and last name."));
   const estero = party.nazione && party.nazione !== "IT";
   if (!estero) {
-    if (!party.piva && !party.cf) e.push("Il cliente deve avere partita IVA o codice fiscale.");
-    if (party.piva && !isValidPartitaIva(party.piva)) e.push("Partita IVA del cliente non valida.");
-    if (party.cf && !isValidCodiceFiscale(party.cf)) e.push("Codice fiscale del cliente non valido.");
-    if (!/^\d{5}$/.test(party.cap)) e.push("CAP del cliente non valido.");
+    if (!party.piva && !party.cf) e.push(t("Il cliente deve avere partita IVA o codice fiscale.", "The customer needs a VAT number or tax code."));
+    if (party.piva && !isValidPartitaIva(party.piva)) e.push(t("Partita IVA del cliente non valida.", "Customer VAT number is invalid."));
+    if (party.cf && !isValidCodiceFiscale(party.cf)) e.push(t("Codice fiscale del cliente non valido.", "Customer tax code is invalid."));
+    if (!/^\d{5}$/.test(party.cap)) e.push(t("CAP del cliente non valido.", "Customer postcode is invalid."));
   }
-  if (!party.indirizzo || !party.comune) e.push("Indirizzo o comune del cliente mancanti.");
-  if (party.codice_destinatario && !/^[A-Z0-9]{7}$/i.test(party.codice_destinatario)) e.push("Codice destinatario del cliente non valido (7 caratteri).");
+  if (!party.indirizzo || !party.comune) e.push(t("Indirizzo o comune del cliente mancanti.", "Customer address or town missing."));
+  if (party.codice_destinatario && !/^[A-Z0-9]{7}$/i.test(party.codice_destinatario)) e.push(t("Codice destinatario del cliente non valido (7 caratteri).", "Customer SDI recipient code is invalid (7 characters)."));
   for (const [i, l] of d.lines.entries()) {
-    if (!l.descrizione.trim()) e.push(`Riga ${i + 1}: descrizione mancante.`);
-    if (l.aliquota_iva === 0 && !l.natura) e.push(`Riga ${i + 1}: con IVA 0% va indicata la natura (es. N2.2).`);
+    if (!l.descrizione.trim()) e.push(t(`Riga ${i + 1}: descrizione mancante.`, `Line ${i + 1}: description missing.`));
+    if (l.aliquota_iva === 0 && !l.natura) e.push(t(`Riga ${i + 1}: con IVA 0% va indicata la natura (es. N2.2).`, `Line ${i + 1}: with 0% VAT you must choose the nature code (e.g. N2.2).`));
   }
-  if (d.tipo === "nota_credito" && !d.fattura_collegata) e.push("Indica la fattura a cui si riferisce la nota di credito.");
+  if (d.tipo === "nota_credito" && !d.fattura_collegata) e.push(t("Indica la fattura a cui si riferisce la nota di credito.", "Enter the invoice this credit note refers to."));
   return e;
 }
 
@@ -83,7 +84,7 @@ export interface BuildOptions {
 }
 
 export function buildFatturaXml(d: Doc, company: Company, party: Party, opts: BuildOptions): string {
-  const t = computeTotals(d.lines);
+  const tot = computeTotals(d.lines);
   const estero = !!party.nazione && party.nazione !== "IT";
   const cd = estero ? "XXXXXXX" : (party.codice_destinatario || "0000000").toUpperCase();
   const x = new X();
@@ -126,7 +127,7 @@ export function buildFatturaXml(d: Doc, company: Company, party: Party, opts: Bu
   x.open("FatturaElettronicaBody").open("DatiGenerali").open("DatiGeneraliDocumento")
     .el("TipoDocumento", tipoDocumentoSdi(d)).el("Divisa", "EUR").el("Data", d.data).el("Numero", String(d.numero), 20);
   if (d.bollo_virtuale) x.open("DatiBollo").el("BolloVirtuale", "SI").el("ImportoBollo", "2.00").close("DatiBollo");
-  x.el("ImportoTotaleDocumento", amt(t.totale));
+  x.el("ImportoTotaleDocumento", amt(tot.totale));
   // Causale: blocchi da max 200 caratteri
   const causale = clean(d.causale, 2000);
   for (let i = 0; i < causale.length; i += 200) x.el("Causale", causale.slice(i, i + 200), 200);
@@ -152,12 +153,12 @@ export function buildFatturaXml(d: Doc, company: Company, party: Party, opts: Bu
     if (l.aliquota_iva === 0) x.el("Natura", l.natura);
     x.close("DettaglioLinee");
   });
-  for (const g of t.groups) {
+  for (const g of tot.groups) {
     x.open("DatiRiepilogo").el("AliquotaIVA", amt(g.aliquota));
     if (g.aliquota === 0) x.el("Natura", g.natura);
     x.el("ImponibileImporto", amt(g.imponibile)).el("Imposta", amt(g.imposta));
     if (g.aliquota > 0) x.el("EsigibilitaIVA", "I");
-    else x.el("RiferimentoNormativo", NATURE[g.natura] ?? g.natura, 100);
+    else x.el("RiferimentoNormativo", NATURE_IT[g.natura] ?? g.natura, 100);
     x.close("DatiRiepilogo");
   }
   x.close("DatiBeniServizi");
@@ -166,7 +167,7 @@ export function buildFatturaXml(d: Doc, company: Company, party: Party, opts: Bu
     x.open("DatiPagamento").el("CondizioniPagamento", "TP02").open("DettaglioPagamento")
       .el("ModalitaPagamento", d.modalita_pagamento || "MP05")
       .el("DataScadenzaPagamento", d.scadenza)
-      .el("ImportoPagamento", amt(t.totale));
+      .el("ImportoPagamento", amt(tot.totale));
     if (company.banca) x.el("IstitutoFinanziario", company.banca, 80);
     if (company.iban && ["MP05", "MP19", "MP12"].includes(d.modalita_pagamento)) x.el("IBAN", company.iban.replace(/\s/g, "").toUpperCase(), 34);
     x.close("DettaglioPagamento").close("DatiPagamento");

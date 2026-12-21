@@ -1,5 +1,6 @@
 import { getDb } from "./db";
-import type { TipoDocumento } from "./codes";
+import { TIPI_DOCUMENTO, type TipoDocumento } from "./codes";
+import { t } from "../i18n";
 import { addDays, round2, today } from "./format";
 import { computeTotals } from "./totals";
 import {
@@ -76,7 +77,7 @@ export async function saveParty(p: Party): Promise<number> {
 export async function deleteParty(id: number) {
   const db = await getDb();
   const [{ n }] = await db.select<{ n: number }>("SELECT COUNT(*) AS n FROM documents WHERE party_id = ?", [id]);
-  if (n > 0) throw new Error("Impossibile eliminare: ci sono documenti collegati a questa anagrafica.");
+  if (n > 0) throw new Error(t("Impossibile eliminare: ci sono documenti collegati a questa anagrafica.", "Cannot delete: there are documents linked to this contact."));
   await db.execute("DELETE FROM parties WHERE id = ?", [id]);
 }
 
@@ -189,7 +190,7 @@ export function newDocument(tipo: TipoDocumento, party: Party | null): Doc {
     tipo, numero: 0, anno: Number(data.slice(0, 4)), data, party_id: party?.id ?? 0, stato: "bozza", origine_id: null,
     causale: "", note: "", modalita_pagamento: party?.modalita_pagamento ?? "MP05",
     scadenza: party ? addDays(data, party.giorni_pagamento) : data, bollo_virtuale: 0, fattura_collegata: "",
-    trasporto_causale: tipo === "ddt" ? "Vendita" : "", trasporto_colli: 0, trasporto_aspetto: "",
+    trasporto_causale: tipo === "ddt" ? t("Vendita", "Sale") : "", trasporto_colli: 0, trasporto_aspetto: "",
     trasporto_porto: "", imponibile: 0, iva: 0, totale: 0, sdi_stato: "", sdi_file: "", lines: [],
   };
 }
@@ -212,13 +213,13 @@ async function movesStock(d: Doc): Promise<boolean> {
 
 export async function saveDocument(d: Doc): Promise<number> {
   const db = await getDb();
-  if (!d.party_id) throw new Error("Seleziona un cliente.");
-  if (!d.lines.length) throw new Error("Inserisci almeno una riga.");
+  if (!d.party_id) throw new Error(t("Seleziona un cliente.", "Select a customer."));
+  if (!d.lines.length) throw new Error(t("Inserisci almeno una riga.", "Add at least one line."));
   d.anno = Number(d.data.slice(0, 4));
-  const t = computeTotals(d.lines);
-  d.imponibile = t.imponibile;
-  d.iva = t.iva;
-  d.totale = t.totale;
+  const tot = computeTotals(d.lines);
+  d.imponibile = tot.imponibile;
+  d.iva = tot.iva;
+  d.totale = tot.totale;
   if (!d.numero) d.numero = await nextNumero(d.tipo, d.anno);
   // Un documento salvato non è più una bozza (i preventivi restano "aperti").
   if (d.stato === "bozza" && (d.tipo === "fattura" || d.tipo === "nota_credito")) d.stato = "emessa";
@@ -228,7 +229,7 @@ export async function saveDocument(d: Doc): Promise<number> {
     `SELECT id FROM documents WHERE anno = ? AND numero = ? AND tipo IN (${tipi.map(() => "?").join(",")}) AND id <> ?`,
     [d.anno, d.numero, ...tipi, d.id ?? 0],
   );
-  if (dup.length) throw new Error(`Il numero ${d.numero}/${d.anno} è già usato.`);
+  if (dup.length) throw new Error(t(`Il numero ${d.numero}/${d.anno} è già usato.`, `Number ${d.numero}/${d.anno} is already used.`));
 
   const values = DOC_FIELDS.map((f) => d[f]);
   let id = d.id;
@@ -254,7 +255,7 @@ export async function saveDocument(d: Doc): Promise<number> {
 
   if (await movesStock(d)) {
     const sign = d.tipo === "nota_credito" ? 1 : -1;
-    const label = `${d.tipo === "ddt" ? "DDT" : d.tipo === "fattura" ? "Fattura" : "Nota di credito"} ${d.numero}/${d.anno}`;
+    const label = `${TIPI_DOCUMENTO[d.tipo].label} ${d.numero}/${d.anno}`;
     for (const l of d.lines) {
       if (!l.item_id) continue;
       const [it] = await db.select<{ gestione_magazzino: number }>("SELECT gestione_magazzino FROM items WHERE id = ?", [l.item_id]);
@@ -281,7 +282,7 @@ export async function deleteDocument(id: number) {
   const d = await getDocument(id);
   if (!d) return;
   if (d.sdi_stato === "inviata" || d.sdi_stato === "consegnata")
-    throw new Error("Una fattura già inviata allo SDI non può essere eliminata: emetti una nota di credito.");
+    throw new Error(t("Una fattura già inviata allo SDI non può essere eliminata: emetti una nota di credito.", "An invoice already sent to SDI cannot be deleted: issue a credit note instead."));
   await db.execute("DELETE FROM stock_moves WHERE document_id = ?", [id]);
   await db.execute("DELETE FROM payments WHERE document_id = ?", [id]);
   await db.execute("DELETE FROM document_lines WHERE document_id = ?", [id]);
@@ -292,7 +293,7 @@ export async function deleteDocument(id: number) {
 /** Crea un nuovo documento (es. preventivo → DDT → fattura) copiando cliente e righe. */
 export async function convertDocument(id: number, tipo: TipoDocumento): Promise<number> {
   const src = await getDocument(id);
-  if (!src) throw new Error("Documento non trovato");
+  if (!src) throw new Error(t("Documento non trovato", "Document not found"));
   const party = (await getParty(src.party_id)) ?? null;
   const d = newDocument(tipo, party);
   d.origine_id = src.id!;

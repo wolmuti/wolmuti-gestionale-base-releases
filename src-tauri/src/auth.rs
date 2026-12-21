@@ -53,7 +53,7 @@ pub fn verify_password(pw: &str, hash: &str) -> bool {
 
 fn check_password_strength(pw: &str) -> Result<(), String> {
     if pw.chars().count() < 8 {
-        return Err("La password deve avere almeno 8 caratteri.".into());
+        return Err(crate::i18n::tr("La password deve avere almeno 8 caratteri.", "The password must be at least 8 characters long."));
     }
     Ok(())
 }
@@ -79,7 +79,7 @@ pub async fn login(pool: &SqlitePool, username: &str, password: &str) -> Result<
         .fetch_optional(pool)
         .await
         .map_err(|e| e.to_string())?;
-    let invalid = || "Nome utente o password non corretti.".to_string();
+    let invalid = || crate::i18n::tr("Nome utente o password non corretti.", "Wrong username or password.");
     let Some(row) = row else {
         // Stesso tempo di risposta anche se l'utente non esiste.
         let _ = hash_password(password);
@@ -92,7 +92,7 @@ pub async fn login(pool: &SqlitePool, username: &str, password: &str) -> Result<
     }
     let user = row_to_user(&row);
     if !user.attivo {
-        return Err("Questo utente è disattivato.".into());
+        return Err(crate::i18n::tr("Questo utente è disattivato.", "This user is disabled."));
     }
     let _ = sqlx::query("UPDATE utenti SET ultimo_accesso = datetime('now','localtime') WHERE id = ?")
         .bind(user.id)
@@ -125,14 +125,14 @@ async fn active_admins_except(pool: &SqlitePool, id: i64) -> Result<i64, String>
 pub async fn save_user(pool: &SqlitePool, u: UserInput) -> Result<i64, String> {
     let username = u.username.trim().to_string();
     if username.len() < 3 || username.contains(char::is_whitespace) {
-        return Err("Il nome utente deve avere almeno 3 caratteri e nessuno spazio.".into());
+        return Err(crate::i18n::tr("Il nome utente deve avere almeno 3 caratteri e nessuno spazio.", "The username must be at least 3 characters with no spaces."));
     }
     if u.ruolo != "amministratore" && u.ruolo != "operatore" {
-        return Err("Ruolo non valido.".into());
+        return Err(crate::i18n::tr("Ruolo non valido.", "Invalid role."));
     }
     let map_unique = |e: sqlx::Error| {
         let m = e.to_string();
-        if m.contains("UNIQUE") { "Esiste già un utente con questo nome.".to_string() } else { m }
+        if m.contains("UNIQUE") { crate::i18n::tr("Esiste già un utente con questo nome.", "A user with this name already exists.") } else { m }
     };
     match u.id {
         None => {
@@ -153,7 +153,7 @@ pub async fn save_user(pool: &SqlitePool, u: UserInput) -> Result<i64, String> {
             if (u.ruolo != "amministratore" || !u.attivo) && active_admins_except(pool, id).await? == 0 {
                 let current = get_user(pool, id).await?;
                 if current.is_some_and(|c| c.is_admin() && c.attivo) {
-                    return Err("Deve restare almeno un amministratore attivo.".into());
+                    return Err(crate::i18n::tr("Deve restare almeno un amministratore attivo.", "At least one active administrator must remain."));
                 }
             }
             sqlx::query("UPDATE utenti SET username = ?, nome = ?, ruolo = ?, attivo = ? WHERE id = ?")
@@ -191,17 +191,17 @@ pub async fn change_own_password(pool: &SqlitePool, id: i64, old: &str, new: &st
         .await
         .map_err(|e| e.to_string())?;
     if !verify_password(old, &hash) {
-        return Err("La password attuale non è corretta.".into());
+        return Err(crate::i18n::tr("La password attuale non è corretta.", "The current password is wrong."));
     }
     set_password(pool, id, new).await
 }
 
 pub async fn delete_user(pool: &SqlitePool, id: i64, current: &User) -> Result<(), String> {
     if id == current.id {
-        return Err("Non puoi eliminare l'utente con cui sei collegato.".into());
+        return Err(crate::i18n::tr("Non puoi eliminare l'utente con cui sei collegato.", "You cannot delete the user you are logged in with."));
     }
     if active_admins_except(pool, id).await? == 0 {
-        return Err("Deve restare almeno un amministratore attivo.".into());
+        return Err(crate::i18n::tr("Deve restare almeno un amministratore attivo.", "At least one active administrator must remain."));
     }
     sqlx::query("DELETE FROM utenti WHERE id = ?").bind(id).execute(pool).await.map_err(|e| e.to_string())?;
     Ok(())

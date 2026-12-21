@@ -9,7 +9,7 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
   const reload = () => void getCompany().then(setCompany).catch(console.error);
   useEffect(reload, []);
   useEffect(() => {
-    document.documentElement.style.setProperty("--primary", company.colore || "#1f6feb");
+    document.documentElement.style.setProperty("--primary", company.colore || "#0f766e");
     document.title = company.denominazione ? `${company.denominazione} - Gestionale` : "Gestionale Base";
   }, [company]);
   return <Ctx.Provider value={{ company, reload }}>{children}</Ctx.Provider>;

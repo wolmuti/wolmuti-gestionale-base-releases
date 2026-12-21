@@ -31,7 +31,7 @@ fn bad(msg: String) -> ApiError {
 }
 
 async fn current_user(st: &ServerState, headers: &HeaderMap) -> Result<User, ApiError> {
-    let unauthorized = || err(StatusCode::UNAUTHORIZED, "Sessione scaduta: accedi di nuovo.");
+    let unauthorized = || err(StatusCode::UNAUTHORIZED, &crate::i18n::tr("Sessione scaduta: accedi di nuovo.", "Session expired: please log in again."));
     let token = headers
         .get("authorization")
         .and_then(|v| v.to_str().ok())
@@ -53,7 +53,7 @@ async fn current_user(st: &ServerState, headers: &HeaderMap) -> Result<User, Api
 async fn require_admin(st: &ServerState, headers: &HeaderMap) -> Result<User, ApiError> {
     let u = current_user(st, headers).await?;
     if !u.is_admin() {
-        return Err(err(StatusCode::FORBIDDEN, "Operazione riservata agli amministratori."));
+        return Err(err(StatusCode::FORBIDDEN, &crate::i18n::tr("Operazione riservata agli amministratori.", "Administrators only.")));
     }
     Ok(u)
 }
@@ -157,7 +157,7 @@ pub fn router(pool: SqlitePool) -> Router {
 pub async fn serve(pool: SqlitePool, port: u16) -> Result<(), String> {
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port))
         .await
-        .map_err(|e| format!("Impossibile avviare il server sulla porta {port}: {e}"))?;
+        .map_err(|e| crate::i18n::tr(&format!("Impossibile avviare il server sulla porta {port}: {e}"), &format!("Cannot start the server on port {port}: {e}")))?;
     tokio::spawn(async move {
         if let Err(e) = axum::serve(listener, router(pool)).await {
             eprintln!("Server interrotto: {e}");
