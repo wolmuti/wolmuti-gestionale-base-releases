@@ -442,6 +442,15 @@ Section Install
     WriteRegStr SHCTX "Software\Classes\\{{protocol}}\shell\open\command" "" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\""
   {{/each}}
 
+  ; wolmuti: cartella dei dati comune a tutti gli utenti (C:\ProgramData\Gestionale Base),
+  ; scrivibile dagli utenti del PC (gruppo Users, SID S-1-5-32-545). Non viene mai cancellata dalla disinstallazione.
+  ReadEnvStr $R9 PROGRAMDATA
+  ${If} $R9 != ""
+    CreateDirectory "$R9\Gestionale Base"
+    nsExec::Exec 'icacls "$R9\Gestionale Base" /grant *S-1-5-32-545:(OI)(CI)M /T /Q'
+    Pop $R9
+  ${EndIf}
+
   ; Create uninstaller
   WriteUninstaller "$INSTDIR\uninstall.exe"
 

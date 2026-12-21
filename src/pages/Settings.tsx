@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useCompany } from "../company";
 import { ErrorBox, Field, Notice, Select, confirmAsk, errMsg } from "../components/ui";
 import { REGIMI_FISCALI } from "../lib/codes";
-import { backupManual, isTauri, openBackupDir, pickImageDataUrl, restoreFromFile } from "../lib/native";
+import { backupManual, isTauri, moveData, openBackupDir, pickFolder, pickImageDataUrl, restoreFromFile } from "../lib/native";
 import { saveCompany } from "../lib/repo";
 import type { Company } from "../lib/types";
 import { useSession } from "../session";
@@ -126,6 +126,14 @@ export default function Settings() {
             "Every day, on startup, an automatic backup is made (the last 15 are kept). We recommend regularly copying a backup to a USB stick or cloud service too.",
           )}
         </p>
+        <p>{t("Cartella dei dati (database e backup automatici)", "Data folder (database and automatic backups)")}: <code>{status.data_dir}</code></p>
+        <div className="toolbar">
+          <button disabled={!isTauri()} onClick={run(async () => {
+            const d = await pickFolder(status.data_dir);
+            if (!d) return;
+            if (await confirmAsk(t(`Spostare database e backup in ${d}? Il programma si riavvierà. I file nella cartella attuale restano come copia di sicurezza.`, `Move database and backups to ${d}? The program will restart. The files in the current folder are kept as a safety copy.`))) await moveData(d);
+          })}>{t("Sposta i dati in un'altra cartella…", "Move data to another folder…")}</button>
+        </div>
         <div className="toolbar">
           <button onClick={run(async () => { const p = await backupManual(); if (p) setNotice(t(`Backup salvato in ${p}`, `Backup saved to ${p}`)); })} disabled={!isTauri()}>{t("Crea backup ora…", "Back up now…")}</button>
           <button onClick={run(openBackupDir)} disabled={!isTauri()}>{t("Apri cartella backup automatici", "Open automatic backups folder")}</button>

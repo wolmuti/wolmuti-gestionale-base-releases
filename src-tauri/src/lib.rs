@@ -13,7 +13,7 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use sqlx::SqlitePool;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 use tauri::{AppHandle, Manager, State, WebviewWindow};
 use tokio::sync::Mutex;
@@ -42,8 +42,37 @@ fn config_dir(app: &AppHandle) -> CmdResult<PathBuf> {
     app.path().app_config_dir().map_err(|e| e.to_string())
 }
 
-fn db_path(app: &AppHandle) -> CmdResult<PathBuf> {
-    Ok(config_dir(app)?.join(db::DB_FILE))
+/// Cartella predefinita dei dati: su Windows C:\\ProgramData\\Gestionale Base (comune a tutti gli utenti, fuori dalla cartella utente),
+/// sugli altri sistemi la cartella di configurazione dell'app.
+fn default_data_dir(app: &AppHandle) -> CmdResult<PathBuf> {
+    if cfg!(windows) {
+        let base = std::env::var_os("PROGRAMDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("C:\\ProgramData"));
+        return Ok(base.join("Gestionale Base"));
+    }
+    config_dir(app)
+}
+
+/// Cartella del database e dei backup per questa configurazione.
+fn data_dir(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
+    if cfg.data_dir.trim().is_empty() {
+        default_data_dir(app)
+    } else {
+        Ok(PathBuf::from(cfg.data_dir.trim()))
+    }
+}
+
+fn db_path(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
+    Ok(data_dir(app, cfg)?.join(db::DB_FILE))
+}
+
+/// Crea la cartella e controlla che si possa scrivere.
+fn ensure_writable(dir: &Path) -> CmdResult<()> {
+    let err = |e: std::io::Error| crate::i18n::tr(&format!("Non posso usare la cartella {}: {e}", dir.display()), &format!("Cannot use the folder {}: {e}", dir.display()));
+    fs::create_dir_all(dir).map_err(err)?;
+    let probe = dir.join(".prova-scrittura");
+    fs::write(&probe, b"ok").map_err(err)?;
+    let _ = fs::remove_file(probe);
+    Ok(())
 }
 
 fn http_client() -> reqwest::Client {
@@ -80,7 +109,9 @@ async fn open_backend(app: &AppHandle, cfg: &AppConfig) -> CmdResult<(Backend, O
         None => Ok((Backend::None, None)),
         Some(Mode::Client) => Ok((Backend::Remote { url: cfg.server_url.clone(), token: None, client: http_client() }, None)),
         Some(ref m) => {
-            let pool = db::open(&db_path(app)?).await?;
+            let dir = data_dir(app, cfg)?;
+            ensure_writable(&dir)?;
+            let pool = db::open(&dir.join(db::DB_FILE)).await?;
             let mut server_error = None;
             if *m == Mode::Server {
                 if let Err(e) = server::serve(pool.clone(), cfg.port).await {
@@ -122,6 +153,8 @@ struct AppStatus {
     os: &'static str,
     support_email: &'static str,
     log_path: String,
+    data_dir: String,
+    default_data_dir: String,
 }
 
 fn lan_addresses() -> Vec<String> {
@@ -138,7 +171,7 @@ fn lan_addresses() -> Vec<String> {
 }
 
 #[tauri::command]
-async fn app_status(state: State<'_, AppState>) -> CmdResult<AppStatus> {
+async fn app_status(app: AppHandle, state: State<'_, AppState>) -> CmdResult<AppStatus> {
     let cfg = state.config.lock().await.clone();
     let needs_admin = match &*state.backend.lock().await {
         Backend::Local(pool) => auth::count_users(pool).await? == 0,
@@ -159,6 +192,8 @@ async fn app_status(state: State<'_, AppState>) -> CmdResult<AppStatus> {
         os: telemetry::os_name(),
         support_email: support::SUPPORT_EMAIL,
         log_path: support::log_path().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default(),
+        data_dir: if cfg.mode == Some(Mode::Client) { String::new() } else { data_dir(&app, &cfg)?.to_string_lossy().into_owned() },
+        default_data_dir: default_data_dir(&app)?.to_string_lossy().into_owned(),
     })
 }
 
@@ -174,7 +209,7 @@ async fn test_server(url: String) -> CmdResult<String> {
 
 /// Imposta la modalità (locale, server, client). Il cambio di modalità richiede il riavvio.
 #[tauri::command]
-async fn configure(app: AppHandle, state: State<'_, AppState>, mode: Mode, server_url: String, port: u16) -> CmdResult<()> {
+async fn configure(app: AppHandle, state: State<'_, AppState>, mode: Mode, server_url: String, port: u16, data_dir: Option<String>) -> CmdResult<()> {
     let first_time = state.config.lock().await.mode.is_none();
     if !first_time {
         require_admin(&*state.user.lock().await).or_else(|e| {
@@ -184,9 +219,17 @@ async fn configure(app: AppHandle, state: State<'_, AppState>, mode: Mode, serve
     }
     let server_url = if mode == Mode::Client { test_server(server_url).await? } else { String::new() };
     let mut cfg = state.config.lock().await.clone();
-    cfg.mode = Some(mode);
+    cfg.mode = Some(mode.clone());
     cfg.server_url = server_url;
     cfg.port = if port == 0 { config::DEFAULT_PORT } else { port };
+    if first_time {
+        if let Some(d) = data_dir.map(|d| d.trim().to_string()).filter(|d| !d.is_empty()) {
+            cfg.data_dir = d;
+        }
+    }
+    if mode != Mode::Client {
+        ensure_writable(&self::data_dir(&app, &cfg)?)?;
+    }
     cfg.save(&config_dir(&app)?)?;
     if first_time {
         let (backend, server_error) = open_backend(&app, &cfg).await?;
@@ -540,8 +583,8 @@ fn print_window(window: WebviewWindow) -> CmdResult<()> {
     window.print().map_err(|e| e.to_string())
 }
 
-fn backup_folder(app: &AppHandle) -> CmdResult<PathBuf> {
-    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?.join("backup");
+fn backup_folder(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
+    let dir = data_dir(app, cfg)?.join("backup");
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     Ok(dir)
 }
@@ -568,7 +611,7 @@ async fn backup_to(state: State<'_, AppState>, path: String) -> CmdResult<()> {
 #[tauri::command]
 async fn auto_backup(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Option<String>> {
     let Ok(pool) = local_pool(&state).await else { return Ok(None) };
-    let dir = backup_folder(&app)?;
+    let dir = backup_folder(&app, &*state.config.lock().await)?;
     let today = chrono_like_today();
     let mut files: Vec<PathBuf> = fs::read_dir(&dir)
         .map_err(|e| e.to_string())?
@@ -611,8 +654,40 @@ fn chrono_like_today() -> String {
 }
 
 #[tauri::command]
-fn backup_dir(app: AppHandle) -> CmdResult<String> {
-    Ok(backup_folder(&app)?.to_string_lossy().into_owned())
+async fn backup_dir(app: AppHandle, state: State<'_, AppState>) -> CmdResult<String> {
+    Ok(backup_folder(&app, &*state.config.lock().await)?.to_string_lossy().into_owned())
+}
+
+/// Sposta database e backup in un'altra cartella (solo amministratori, PC locale o server), poi riavvia.
+/// I file nella cartella vecchia restano dove sono, come copia di sicurezza.
+#[tauri::command]
+async fn move_data(app: AppHandle, state: State<'_, AppState>, target: String) -> CmdResult<()> {
+    require_admin(&*state.user.lock().await)?;
+    let pool = local_pool(&state).await?;
+    let mut cfg = state.config.lock().await.clone();
+    let old = data_dir(&app, &cfg)?;
+    let new = PathBuf::from(target.trim());
+    if target.trim().is_empty() || new == old {
+        return Ok(());
+    }
+    ensure_writable(&new)?;
+    let new_db = new.join(db::DB_FILE);
+    if new_db.exists() {
+        return Err(crate::i18n::tr("Nella cartella scelta c'è già un archivio del gestionale: scegli una cartella vuota.", "The selected folder already contains a program archive: choose an empty folder."));
+    }
+    vacuum_into(&pool, &new_db.to_string_lossy()).await?;
+    let old_backup = old.join("backup");
+    if let Ok(entries) = fs::read_dir(&old_backup) {
+        let dest = new.join("backup");
+        fs::create_dir_all(&dest).map_err(|e| e.to_string())?;
+        for e in entries.flatten() {
+            let _ = fs::copy(e.path(), dest.join(e.file_name()));
+        }
+    }
+    cfg.data_dir = new.to_string_lossy().into_owned();
+    cfg.save(&config_dir(&app)?)?;
+    pool.close().await;
+    app.restart();
 }
 
 #[tauri::command]
@@ -625,7 +700,7 @@ async fn restore_db(app: AppHandle, state: State<'_, AppState>, source: String) 
     let pool = local_pool(&state).await?;
     pool.close().await;
     *state.backend.lock().await = Backend::None;
-    let target = db_path(&app)?;
+    let target = db_path(&app, &*state.config.lock().await)?;
     if target.exists() {
         let _ = fs::copy(&target, target.with_extension("db.prima-del-ripristino"));
     }
@@ -646,7 +721,14 @@ pub fn run() {
             if let Ok(dir) = handle.path().app_log_dir() {
                 support::init_log(dir);
             }
-            let cfg = AppConfig::load(&config_dir(&handle)?);
+            let cfg_dir = config_dir(&handle)?;
+            let mut cfg = AppConfig::load(&cfg_dir);
+            // Installazioni precedenti: il database era nella cartella dell'utente. Si continua a usarlo lì
+            // (si può spostare da Impostazioni › Backup); le nuove installazioni usano la cartella predefinita.
+            if cfg.data_dir.is_empty() && cfg.mode.is_some() && cfg.mode != Some(Mode::Client) && cfg_dir.join(db::DB_FILE).exists() && default_data_dir(&handle)? != cfg_dir {
+                cfg.data_dir = cfg_dir.to_string_lossy().into_owned();
+                let _ = cfg.save(&cfg_dir);
+            }
             i18n::set(if cfg.lang.is_empty() { i18n::system_lang() } else { &cfg.lang });
             set_window_title(&handle);
             let (backend, server_error) = tauri::async_runtime::block_on(open_backend(&handle, &cfg))
@@ -690,6 +772,7 @@ pub fn run() {
             backup_to,
             auto_backup,
             backup_dir,
+            move_data,
             restore_db
         ])
         .run(tauri::generate_context!())

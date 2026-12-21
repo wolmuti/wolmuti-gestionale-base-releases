@@ -51,4 +51,13 @@ export async function restoreFromFile(): Promise<boolean> {
   return true;
 }
 
+/** Scelta di una cartella (per i dati del gestionale). */
+export async function pickFolder(defaultPath?: string): Promise<string | null> {
+  const path = await open({ directory: true, multiple: false, defaultPath });
+  return !path || Array.isArray(path) ? null : path;
+}
+
+/** Sposta database e backup nella cartella indicata; il programma si riavvia. */
+export const moveData = (target: string) => invoke<void>("move_data", { target });
+
 export const isTauri = () => "__TAURI_INTERNALS__" in window;

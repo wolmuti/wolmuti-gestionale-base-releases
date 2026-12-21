@@ -29,6 +29,9 @@ export interface AppStatus {
   os: "windows" | "macos" | "linux";
   support_email: string;
   log_path: string;
+  /** Cartella del database e dei backup (vuota per le postazioni collegate a un server). */
+  data_dir: string;
+  default_data_dir: string;
 }
 
 export interface Feedback {
@@ -46,7 +49,7 @@ export interface UpdateInfo {
 }
 
 export const appStatus = () => invoke<AppStatus>("app_status");
-export const configure = (mode: Mode, serverUrl = "", port = 8765) => invoke<void>("configure", { mode, serverUrl, port });
+export const configure = (mode: Mode, serverUrl = "", port = 8765, dataDir = "") => invoke<void>("configure", { mode, serverUrl, port, dataDir: dataDir || null });
 export const testServer = (url: string) => invoke<string>("test_server", { url });
 export const createFirstAdmin = (username: string, nome: string, password: string) =>
   invoke<User>("create_first_admin", { username, nome, password });

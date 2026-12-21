@@ -91,10 +91,14 @@ jobs:
               cp "out/${BASE}_x64-setup.exe" pack/
               INST="Fai doppio clic su ${BASE}_x64-setup.exe.
              Se compare \"Windows ha protetto il PC\": \"Ulteriori informazioni\" > \"Esegui comunque\"
-             (il programma non e ancora firmato digitalmente: la firma arrivera con la versione ufficiale)."
+             (il programma non e ancora firmato digitalmente: la firma arrivera con la versione ufficiale).
+             Il programma va in C:\\Program Files\\Gestionale Base, i dati in C:\\ProgramData\\Gestionale Base.
+             Se avevi la 0.4.0-beta.1 o beta.2, prima disinstallala (i dati restano)."
               INST_EN="Double-click ${BASE}_x64-setup.exe.
              If \"Windows protected your PC\" appears: \"More info\" > \"Run anyway\"
-             (the program is not digitally signed yet: signing will come with the official release)."
+             (the program is not digitally signed yet: signing will come with the official release).
+             The program goes to C:\\Program Files\\Gestionale Base, data to C:\\ProgramData\\Gestionale Base.
+             If you had 0.4.0-beta.1 or beta.2, uninstall it first (your data is kept)."
               ;;
             Linux)
               cp "$B"/deb/*.deb           "out/${BASE}_amd64.deb"

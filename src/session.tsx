@@ -4,6 +4,7 @@ import { appName, lang, setLang, t, type Lang } from "./i18n";
 import licenzaIt from "../legal/LICENZA-IT.txt?raw";
 import licenseEn from "../legal/LICENSE-EN.txt?raw";
 import * as api from "./lib/session";
+import { pickFolder } from "./lib/native";
 import type { AppStatus, Mode, User } from "./lib/session";
 
 const Ctx = createContext<{ status: AppStatus; user: User; logout: () => void; refresh: () => void } | null>(null);
@@ -22,7 +23,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
 
   if (!status) return <Centered><ErrorBox error={error} />{!error && <p className="muted">{t("Avvio…", "Starting…")}</p>}</Centered>;
   if (!status.eula_accepted) return <Eula status={status} onDone={refresh} />;
-  if (!status.mode) return <Setup onDone={refresh} />;
+  if (!status.mode) return <Setup status={status} onDone={refresh} />;
   if (status.needs_admin) return <CreateAdmin onDone={refresh} />;
   if (!status.user) return <Login status={status} onDone={refresh} />;
   const logout = async () => {
@@ -126,8 +127,9 @@ function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void })
   );
 }
 
-function Setup({ onDone }: { onDone: () => void }) {
+function Setup({ status, onDone }: { status: AppStatus; onDone: () => void }) {
   const [mode, setMode] = useState<Mode>("locale");
+  const [dataDir, setDataDir] = useState(status.default_data_dir);
   const [url, setUrl] = useState("");
   const [port, setPort] = useState(8765);
   const [error, setError] = useState("");
@@ -138,7 +140,7 @@ function Setup({ onDone }: { onDone: () => void }) {
     setBusy(true);
     setError("");
     try {
-      await api.configure(mode, url, port);
+      await api.configure(mode, url, port, mode === "client" ? "" : dataDir);
       onDone();
     } catch (err) {
       setError(errMsg(err));
@@ -167,6 +169,16 @@ function Setup({ onDone }: { onDone: () => void }) {
           <label className="field" style={{ marginTop: 10 }}>
             {t("Porta di rete (lascia 8765 se non sai cosa sia)", "Network port (leave 8765 if unsure)")}
             <input type="number" value={port} onChange={(e) => setPort(Number(e.target.value))} />
+          </label>
+        )}
+        {mode !== "client" && (
+          <label className="field" style={{ marginTop: 10 }}>
+            {t("Cartella dei dati (database e backup)", "Data folder (database and backups)")}
+            <div style={{ display: "flex", gap: 6 }}>
+              <input value={dataDir} onChange={(e) => setDataDir(e.target.value)} />
+              <button type="button" onClick={async () => { const d = await pickFolder(dataDir); if (d) setDataDir(d); }}>{t("Sfoglia…", "Browse…")}</button>
+            </div>
+            <span className="muted" style={{ fontSize: 12 }}>{t("Va bene quella proposta; puoi sceglierne un'altra, per esempio su un secondo disco. Si può cambiare anche dopo, da Impostazioni › Backup.", "The suggested one is fine; you can choose another, for example on a second disk. It can also be changed later in Settings › Backup.")}</span>
           </label>
         )}
         {mode === "client" && (

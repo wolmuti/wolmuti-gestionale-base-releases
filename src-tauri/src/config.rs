@@ -43,6 +43,9 @@ pub struct AppConfig {
     /// Evento di installazione anonimo (attivo salvo disattivazione dalle Impostazioni).
     #[serde(default = "yes")]
     pub install_stats: bool,
+    /// Cartella del database e dei backup; vuota = cartella predefinita (su Windows C:\\ProgramData\\Gestionale Base).
+    #[serde(default)]
+    pub data_dir: String,
 }
 
 fn yes() -> bool {
@@ -55,7 +58,7 @@ fn default_port() -> u16 {
 
 impl Default for AppConfig {
     fn default() -> Self {
-        Self { mode: None, server_url: String::new(), port: DEFAULT_PORT, telemetry: None, install_id: String::new(), last_ping: String::new(), lang: String::new(), eula_version: 0, last_version: String::new(), install_stats: true }
+        Self { mode: None, server_url: String::new(), port: DEFAULT_PORT, telemetry: None, install_id: String::new(), last_ping: String::new(), lang: String::new(), eula_version: 0, last_version: String::new(), install_stats: true, data_dir: String::new() }
     }
 }
 
