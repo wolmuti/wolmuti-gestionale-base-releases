@@ -8,6 +8,11 @@ name: Installer
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag della release da creare in bozza (es. v0.4.0-beta.1); vuoto = solo Artifacts"
+        required: false
+        default: ""
   push:
     tags: ["v*"]
 
@@ -155,12 +160,14 @@ jobs:
           path: out/*
           if-no-files-found: error
 
-      - name: Allega alla release (solo con tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Allega alla release (tag v* oppure avvio manuale con tag)
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          name: Gestionale Base ${{ github.ref_name }} (BETA)
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Gestionale Base ${{ inputs.tag || github.ref_name }} (BETA)
           body: Versione BETA by wolmuti. Installer per ogni sistema più uno zip con installer e istruzioni ITA/ENG.
           prerelease: true
           files: out/*

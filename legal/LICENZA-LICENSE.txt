@@ -1,4 +1,4 @@
-ITALIANO: il testo in italiano è qui sotto. ENGLISH: the English text follows the Italian one.
+﻿ITALIANO: il testo in italiano è qui sotto. ENGLISH: the English text follows the Italian one.
 
 GESTIONALE BASE (BETA) by wolmuti
 LICENZA D'USO E CONDIZIONI DELLA VERSIONE BETA
