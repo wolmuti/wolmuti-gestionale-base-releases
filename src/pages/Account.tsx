@@ -148,8 +148,14 @@ export function NetworkPanel() {
       )}
       {status.mode === "client" && <p>Server: <strong>{status.server_url}</strong></p>}
       <div className="toolbar">
-        {status.mode !== "locale" && status.mode !== "client" && <button onClick={() => change("locale")}>{t("Passa a uso su un solo computer", "Switch to single computer")}</button>}
+        {status.mode !== "locale" && <button onClick={() => change("locale")}>{t("Passa a uso su un solo computer", "Switch to single computer")}</button>}
         {status.mode === "locale" && <button onClick={() => change("server")}>{t("Trasforma questo PC in server", "Turn this PC into a server")}</button>}
+        {status.mode === "locale" && (
+          <>
+            <input style={{ maxWidth: 240 }} value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder={t("indirizzo del server, es. 192.168.1.10", "server address, e.g. 192.168.1.10")} />
+            <button onClick={() => change("client")} disabled={!newUrl.trim()}>{t("Collega questo PC a un server", "Connect this PC to a server")}</button>
+          </>
+        )}
         {status.mode === "client" && (
           <>
             <input style={{ maxWidth: 240 }} value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder={t("es. 192.168.1.10", "e.g. 192.168.1.10")} />
@@ -157,6 +163,7 @@ export function NetworkPanel() {
           </>
         )}
       </div>
+      {status.mode === "locale" && <p className="muted">{t("Collegandoti a un server lavorerai sui dati del server; i dati salvati finora su questo PC non vengono cancellati, ma non saranno più visibili finché non torni all'uso su un solo computer.", "Once connected to a server you work on the server's data; the data saved so far on this PC is not deleted, but it is not shown until you switch back to single computer.")}</p>}
       {status.mode === "client" && <p className="muted">{t("Il passaggio da postazione a server va fatto reinstallando, per non creare due archivi separati.", "Switching from workstation to server requires reinstalling, to avoid two separate archives.")}</p>}
     </div>
   );

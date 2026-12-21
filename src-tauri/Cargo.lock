@@ -1473,7 +1473,7 @@ dependencies = [
 
 [[package]]
 name = "gestionale-base"
-version = "0.4.0-beta.1"
+version = "0.4.0-beta.2"
 dependencies = [
  "argon2",
  "axum",

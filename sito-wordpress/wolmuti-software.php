@@ -34,22 +34,23 @@ function wolmuti_sw_default_config() {
 	return [
 		'gestionale-base' => [
 			'nome'     => 'Gestionale Base',
-			'versione' => '0.4.0-beta.1',
+			'nome_en'  => 'Basic Business Manager',
+			'versione' => '0.4.0-beta.2',
 			'data'     => '2026-12-21',
 			'repo'     => 'wolmuti/gestionale-base-releases',
-			'tag'      => 'v0.4.0-beta.1',
+			'tag'      => 'v0.4.0-beta.2',
 			'pagina'   => 'https://wolmuti.com/gestionale-base/',
-			'youtube_it' => '',
-			'youtube_en' => '',
+			'youtube_it' => 'https://youtu.be/z6w1X27iUWw',
+			'youtube_en' => 'https://youtu.be/HLsbcnPoquo',
 			'file' => [
-				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.1_x64-setup.exe', 'it' => 'Windows 10/11 (64 bit) - installer .exe', 'en' => 'Windows 10/11 (64-bit) - .exe installer'],
-				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.1_Windows.zip', 'it' => 'Windows - installer compresso .zip con istruzioni', 'en' => 'Windows - compressed .zip installer with instructions'],
-				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.1_universal.dmg', 'it' => 'macOS (Apple Silicon e Intel) - .dmg', 'en' => 'macOS (Apple Silicon and Intel) - .dmg'],
-				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.1_macOS.zip', 'it' => 'macOS - compresso .zip con istruzioni', 'en' => 'macOS - compressed .zip with instructions'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.1_amd64.deb', 'it' => 'Linux - .deb (Ubuntu, Debian, Mint)', 'en' => 'Linux - .deb (Ubuntu, Debian, Mint)'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.1_x86_64.rpm', 'it' => 'Linux - .rpm (Fedora, openSUSE)', 'en' => 'Linux - .rpm (Fedora, openSUSE)'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.1_amd64.AppImage', 'it' => 'Linux - AppImage (tutte le distribuzioni)', 'en' => 'Linux - AppImage (any distribution)'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.1_Linux.zip', 'it' => 'Linux - compresso .zip con istruzioni', 'en' => 'Linux - compressed .zip with instructions'],
+				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.2_x64-setup.exe', 'it' => 'Windows 10/11 (64 bit) - installer .exe', 'en' => 'Windows 10/11 (64-bit) - .exe installer'],
+				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.2_Windows.zip', 'it' => 'Windows - installer compresso .zip con istruzioni', 'en' => 'Windows - compressed .zip installer with instructions'],
+				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.2_universal.dmg', 'it' => 'macOS (Apple Silicon e Intel) - .dmg', 'en' => 'macOS (Apple Silicon and Intel) - .dmg'],
+				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.2_macOS.zip', 'it' => 'macOS - compresso .zip con istruzioni', 'en' => 'macOS - compressed .zip with instructions'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_amd64.deb', 'it' => 'Linux - .deb (Ubuntu, Debian, Mint)', 'en' => 'Linux - .deb (Ubuntu, Debian, Mint)'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_x86_64.rpm', 'it' => 'Linux - .rpm (Fedora, openSUSE)', 'en' => 'Linux - .rpm (Fedora, openSUSE)'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_amd64.AppImage', 'it' => 'Linux - AppImage (tutte le distribuzioni)', 'en' => 'Linux - AppImage (any distribution)'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_Linux.zip', 'it' => 'Linux - compresso .zip con istruzioni', 'en' => 'Linux - compressed .zip with instructions'],
 			],
 		],
 	];
@@ -459,6 +460,7 @@ add_shortcode('wolmuti_download', function ($atts) {
 	$L = function ($it, $e) use ($en) {
 		return $en ? $e : $it;
 	};
+	$nome = ($en && !empty($c['nome_en'])) ? $c['nome_en'] : $c['nome'];
 	$os_nomi = ['windows' => 'Windows', 'macos' => 'macOS', 'linux' => 'Linux'];
 	ob_start();
 	?>
@@ -476,7 +478,7 @@ add_shortcode('wolmuti_download', function ($atts) {
 			.wolmuti-dl .wd-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 			.wolmuti-dl small{color:#667085}
 		</style>
-		<h2><?php echo esc_html($c['nome']); ?> <span class="wd-beta">BETA</span> <small><?php echo esc_html($L('versione', 'version') . ' ' . $c['versione'] . ' · by wolmuti'); ?></small></h2>
+		<h2><?php echo esc_html($nome); ?> <span class="wd-beta">BETA</span> <small><?php echo esc_html($L('versione', 'version') . ' ' . $c['versione'] . ' · by wolmuti'); ?></small></h2>
 		<p><?php echo esc_html($L(
 			'Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete. In italiano e inglese.',
 			'Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use. In Italian and English.'
@@ -489,7 +491,7 @@ add_shortcode('wolmuti_download', function ($atts) {
 			)); ?>
 		</div>
 		<?php $yt = $en ? $c['youtube_en'] : $c['youtube_it']; if ($yt && preg_match('~(?:v=|youtu\.be/|embed/)([A-Za-z0-9_-]{11})~', $yt, $m)) : ?>
-			<div class="wd-video"><iframe src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($m[1]); ?>" title="<?php echo esc_attr($c['nome']); ?>" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+			<div class="wd-video"><iframe src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($m[1]); ?>" title="<?php echo esc_attr($nome); ?>" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 			<p><a href="<?php echo esc_url($yt); ?>" target="_blank" rel="noopener"><?php echo esc_html($L('Guarda il video su YouTube', 'Watch the video on YouTube')); ?></a></p>
 		<?php endif; ?>
 		<div class="wd-grid">

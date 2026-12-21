@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag della release da creare in bozza (es. v0.4.0-beta.1); vuoto = v<versione del programma>"
+        description: "Tag della release da creare in bozza (es. v0.4.0-beta.2); vuoto = v<versione del programma>"
         required: false
         default: ""
   push:
