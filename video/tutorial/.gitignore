@@ -1,0 +1,3 @@
+out/*
+!out/youtube/
+__pycache__/
