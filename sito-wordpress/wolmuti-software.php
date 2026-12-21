@@ -51,6 +51,8 @@ function wolmuti_sw_default_config() {
 				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_x86_64.rpm', 'it' => 'Linux - .rpm (Fedora, openSUSE)', 'en' => 'Linux - .rpm (Fedora, openSUSE)'],
 				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_amd64.AppImage', 'it' => 'Linux - AppImage (tutte le distribuzioni)', 'en' => 'Linux - AppImage (any distribution)'],
 				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_Linux.zip', 'it' => 'Linux - compresso .zip con istruzioni', 'en' => 'Linux - compressed .zip with instructions'],
+				['os' => 'manuale', 'lingua' => 'it', 'nome' => 'Manuale-Gestionale-Base-BETA-ITA.pdf', 'it' => 'Manuale d\'uso in italiano (PDF)', 'en' => 'User guide in Italian (PDF)'],
+				['os' => 'manuale', 'lingua' => 'en', 'nome' => 'User-Guide-Basic-Business-Manager-BETA-ENG.pdf', 'it' => 'Manuale d\'uso in inglese (PDF)', 'en' => 'User guide in English (PDF)'],
 			],
 		],
 	];
@@ -434,8 +436,13 @@ add_action('template_redirect', function () {
 		ob_end_clean();
 	}
 	@set_time_limit(0);
-	header('Content-Type: application/octet-stream');
-	header('Content-Disposition: attachment; filename="' . $f['nome'] . '"');
+	if (substr($f['nome'], -4) === '.pdf') {
+		header('Content-Type: application/pdf');
+		header('Content-Disposition: inline; filename="' . $f['nome'] . '"');
+	} else {
+		header('Content-Type: application/octet-stream');
+		header('Content-Disposition: attachment; filename="' . $f['nome'] . '"');
+	}
 	header('Content-Length: ' . filesize($path));
 	header('X-Content-Type-Options: nosniff');
 	header('Cache-Control: public, max-age=3600');
@@ -504,6 +511,17 @@ add_shortcode('wolmuti_download', function ($atts) {
 				</div>
 			<?php endforeach; ?>
 		</div>
+		<?php
+		$manuali = array_values(array_filter($c['file'], function ($f) { return $f['os'] === 'manuale'; }));
+		usort($manuali, function ($x, $y) use ($a) { return (($y['lingua'] ?? '') === $a['lang']) - ((($x['lingua'] ?? '') === $a['lang'])); });
+		if ($manuali) : ?>
+			<div class="wd-card" style="margin:16px 0">
+				<h3><?php echo esc_html($L('Manuale d\'uso', 'User guide')); ?></h3>
+				<?php foreach ($manuali as $i => $f) : ?>
+					<a class="wd-btn<?php echo $i ? ' alt' : ''; ?>" href="<?php echo esc_url(home_url('/scarica/' . $f['nome'])); ?>" target="_blank" rel="noopener"><?php echo esc_html($en ? $f['en'] : $f['it']); ?></a>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 		<p><small><?php echo esc_html($L(
 			'Scaricando e installando accetti la licenza d\'uso e le condizioni della beta, mostrate durante l\'installazione e al primo avvio. Assistenza e segnalazioni: ',
 			'By downloading and installing you accept the license and beta terms, shown during installation and on first launch. Support and reports: '
