@@ -18,7 +18,7 @@ sh video/tutorial/tutorial.sh 01 it     → video/tutorial/out/it/01/gestionale-
 | `tempi.py`, `sottofondo.py`, `render.cjs` | tempi delle parole, musica, fotogrammi |
 
 **La voce**: `out/<lingua>/NN/voce/scena-01.mp3` con accanto `scena-01.json` (tempi delle parole, `[{"w","t0","t1"}]`).
-Per la pronuncia, alla sintesi si danno le sigle scritte come si leggono («di-di-tì», «esse-di-ì», «ics-emme-elle»);
+Per la pronuncia, alla sintesi si danno le sigle scritte come si leggono («di-di-tì», «sdì», «ics emme elle», «Fattura pi a»);
 nel json restano scritte giuste, perché diventano i sottotitoli.
 
 **Le pose di Wolmuti** (in `tutorial.html`, «il regista delle pose»): cambiano solo all'inizio di una frase e mai
