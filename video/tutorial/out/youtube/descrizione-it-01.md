@@ -16,7 +16,7 @@ Capitoli
 0:53 Genera l'XML
 1:07 Il file
 1:16 Inviarla
-1:30 Saluti
+1:31 Saluti
 
 Cosa vedi nel video
 • il preventivo: scegli il cliente e gli articoli, descrizione, prezzo e IVA si compilano da soli
