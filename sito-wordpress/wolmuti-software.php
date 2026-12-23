@@ -214,6 +214,11 @@ add_action('rest_api_init', function () {
 		'permission_callback' => '__return_true',
 		'callback' => 'wolmuti_sw_api_feedback',
 	]);
+	register_rest_route('wolmuti/v1', '/aggiornamento', [
+		'methods' => 'GET',
+		'permission_callback' => '__return_true',
+		'callback' => 'wolmuti_sw_api_aggiornamento',
+	]);
 	register_rest_route('wolmuti/v1', '/versione', [
 		'methods' => 'GET',
 		'permission_callback' => '__return_true',
@@ -323,6 +328,33 @@ function wolmuti_sw_api_feedback(WP_REST_Request $r) {
 	}
 	// La segnalazione è comunque salvata nell'archivio, anche se l'email non parte.
 	return ['ok' => true, 'id' => $id];
+}
+
+/**
+ * Aggiornamento automatico (plugin updater di Tauri). Nella configurazione del programma, 'aggiornamento' elenca
+ * per piattaforma ("windows-x86_64", "darwin-aarch64", "darwin-x86_64", "linux-x86_64") il file da scaricare
+ * (uno di quelli in 'file') e la sua firma ('sig'). Senza aggiornamenti risponde 204.
+ */
+function wolmuti_sw_api_aggiornamento(WP_REST_Request $r) {
+	$app = wolmuti_sw_app($r->get_param('app'));
+	$cfg = wolmuti_sw_config();
+	if (!$app || empty($cfg[$app])) {
+		return new WP_REST_Response(['error' => 'programma sconosciuto'], 404);
+	}
+	$c = $cfg[$app];
+	$piattaforma = preg_replace('/[^a-z0-9_-]/', '', strtolower((string) $r->get_param('target'))) . '-' . preg_replace('/[^a-z0-9_]/', '', strtolower((string) $r->get_param('arch')));
+	$attuale = preg_replace('/[^0-9A-Za-z.+-]/', '', (string) $r->get_param('current_version'));
+	$voce = $c['aggiornamento'][$piattaforma] ?? null;
+	if (!$voce || empty($voce['file']) || empty($voce['sig']) || ($attuale && version_compare($c['versione'], $attuale, '<='))) {
+		return new WP_REST_Response(null, 204);
+	}
+	return [
+		'version' => $c['versione'],
+		'notes' => $c['note'] ?? '',
+		'pub_date' => gmdate('Y-m-d\TH:i:s\Z', strtotime(($c['data'] ?? 'now') . ' 12:00:00 UTC')),
+		'url' => home_url('/scarica/' . rawurlencode($voce['file'])),
+		'signature' => $voce['sig'],
+	];
 }
 
 function wolmuti_sw_api_versione(WP_REST_Request $r) {

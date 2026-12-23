@@ -4,6 +4,7 @@ import { CompanyProvider, useCompany } from "./company";
 import { appName, t } from "./i18n";
 import { autoBackup, isTauri } from "./lib/native";
 import { checkUpdate, type UpdateInfo } from "./lib/session";
+import { UpdateButton } from "./components/UpdateButton";
 import { isNewer } from "./lib/version";
 import { SessionGate, useSession } from "./session";
 import Dashboard from "./pages/Dashboard";
@@ -90,9 +91,7 @@ function TopBars() {
         <div className="update-banner no-print">
           {t("È disponibile la versione", "Version")} <strong>{update.versione}</strong>
           {t("", " is available")}.
-          {update.pagina && (
-            <a href={update.pagina} target="_blank" rel="noreferrer">{t("Scaricala da wolmuti.com", "Download it from wolmuti.com")}</a>
-          )}
+          <UpdateButton pagina={update.pagina} />
           <button className="small" style={{ marginLeft: "auto" }} onClick={() => setUpdate(null)}>✕</button>
         </div>
       )}

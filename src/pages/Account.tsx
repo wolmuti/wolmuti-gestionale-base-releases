@@ -1,3 +1,5 @@
+import { isTauri } from "../lib/native";
+import { UpdateButton } from "../components/UpdateButton";
 import { useState } from "react";
 import { ErrorBox, Notice, confirmAsk, errMsg, useLoad } from "../components/ui";
 import { configure, changePassword, deleteUser, listUsers, saveUser, setInstallStats, setLanguage, setTelemetry, type User } from "../lib/session";
@@ -254,6 +256,7 @@ export function AboutPanel() {
           "Free BETA version provided without warranty: wolmuti is not liable for problems or damage to your computer or data, within the limits set by law. The program is not digitally signed yet: signing will come with the official release.",
         )}
       </p>
+      {isTauri() && <p><UpdateButton label={t("Cerca e installa aggiornamenti", "Check for and install updates")} pagina={t("https://wolmuti.com/it/gestionale-base/", "https://wolmuti.com/en/basic-business-manager/")} /></p>}
       <button onClick={() => setShow(!show)}>{show ? t("Nascondi licenza", "Hide license") : t("Leggi licenza e condizioni beta", "Read license and beta terms")}</button>
       {show && <div className="eula" style={{ marginTop: 10, maxHeight: 400 }}>{licenseText()}</div>}
     </div>

@@ -114,6 +114,8 @@ jobs:
               ;;
             macOS)
               cp "$B"/dmg/*.dmg "out/${BASE}_universal.dmg"
+              # Pacchetto per l'aggiornamento automatico (l'app compressa; la firma si aggiunge dopo).
+              tar -czf "out/${BASE}_universal.app.tar.gz" -C "$B/macos" "$(ls "$B/macos" | grep '\.app$' | head -1)"
               cp "out/${BASE}_universal.dmg" pack/
               INST="Apri ${BASE}_universal.dmg e trascina \"Gestionale Base\" in Applicazioni.
              Il programma non e ancora firmato: al primo avvio clic destro sull'app > Apri > Apri.
