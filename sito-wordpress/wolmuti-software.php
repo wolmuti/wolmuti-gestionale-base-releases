@@ -35,22 +35,22 @@ function wolmuti_sw_default_config() {
 		'gestionale-base' => [
 			'nome'     => 'Gestionale Base',
 			'nome_en'  => 'Basic Business Manager',
-			'versione' => '0.4.0-beta.3',
+			'versione' => '0.4.0-beta.2',
 			'data'     => '2026-12-21',
 			'repo'     => 'wolmuti/gestionale-base-releases',
-			'tag'      => 'v0.4.0-beta.3',
+			'tag'      => 'v0.4.0-beta.2',
 			'pagina'   => 'https://wolmuti.com/gestionale-base/',
 			'youtube_it' => 'https://youtu.be/z6w1X27iUWw',
 			'youtube_en' => 'https://youtu.be/HLsbcnPoquo',
 			'file' => [
-				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.3_x64-setup.exe', 'it' => 'Windows 10/11 (64 bit) - installer .exe', 'en' => 'Windows 10/11 (64-bit) - .exe installer'],
-				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.3_Windows.zip', 'it' => 'Windows - installer compresso .zip con istruzioni', 'en' => 'Windows - compressed .zip installer with instructions'],
-				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.3_universal.dmg', 'it' => 'macOS (Apple Silicon e Intel) - .dmg', 'en' => 'macOS (Apple Silicon and Intel) - .dmg'],
-				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.3_macOS.zip', 'it' => 'macOS - compresso .zip con istruzioni', 'en' => 'macOS - compressed .zip with instructions'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.3_amd64.deb', 'it' => 'Linux - .deb (Ubuntu, Debian, Mint)', 'en' => 'Linux - .deb (Ubuntu, Debian, Mint)'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.3_x86_64.rpm', 'it' => 'Linux - .rpm (Fedora, openSUSE)', 'en' => 'Linux - .rpm (Fedora, openSUSE)'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.3_amd64.AppImage', 'it' => 'Linux - AppImage (tutte le distribuzioni)', 'en' => 'Linux - AppImage (any distribution)'],
-				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.3_Linux.zip', 'it' => 'Linux - compresso .zip con istruzioni', 'en' => 'Linux - compressed .zip with instructions'],
+				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.2_x64-setup.exe', 'it' => 'Windows 10/11 (64 bit) - installer .exe', 'en' => 'Windows 10/11 (64-bit) - .exe installer'],
+				['os' => 'windows', 'nome' => 'GestionaleBase_0.4.0-beta.2_Windows.zip', 'it' => 'Windows - installer compresso .zip con istruzioni', 'en' => 'Windows - compressed .zip installer with instructions'],
+				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.2_universal.dmg', 'it' => 'macOS (Apple Silicon e Intel) - .dmg', 'en' => 'macOS (Apple Silicon and Intel) - .dmg'],
+				['os' => 'macos', 'nome' => 'GestionaleBase_0.4.0-beta.2_macOS.zip', 'it' => 'macOS - compresso .zip con istruzioni', 'en' => 'macOS - compressed .zip with instructions'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_amd64.deb', 'it' => 'Linux - .deb (Ubuntu, Debian, Mint)', 'en' => 'Linux - .deb (Ubuntu, Debian, Mint)'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_x86_64.rpm', 'it' => 'Linux - .rpm (Fedora, openSUSE)', 'en' => 'Linux - .rpm (Fedora, openSUSE)'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_amd64.AppImage', 'it' => 'Linux - AppImage (tutte le distribuzioni)', 'en' => 'Linux - AppImage (any distribution)'],
+				['os' => 'linux', 'nome' => 'GestionaleBase_0.4.0-beta.2_Linux.zip', 'it' => 'Linux - compresso .zip con istruzioni', 'en' => 'Linux - compressed .zip with instructions'],
 				['os' => 'manuale', 'lingua' => 'it', 'nome' => 'Manuale-Gestionale-Base-BETA-ITA.pdf', 'it' => 'Manuale d\'uso in italiano (PDF)', 'en' => 'User guide in Italian (PDF)'],
 				['os' => 'manuale', 'lingua' => 'en', 'nome' => 'User-Guide-Basic-Business-Manager-BETA-ENG.pdf', 'it' => 'Manuale d\'uso in inglese (PDF)', 'en' => 'User guide in English (PDF)'],
 			],
@@ -519,10 +519,10 @@ add_shortcode('wolmuti_download', function ($atts) {
 			.wolmuti-dl small{color:#667085}
 		</style>
 		<h2><?php echo esc_html($nome); ?> <span class="wd-beta">BETA</span> <small><?php echo esc_html($L('versione', 'version') . ' ' . $c['versione'] . ' · by wolmuti'); ?></small></h2>
-		<p><?php echo esc_html($L(
+		<p><?php echo esc_html((!empty($c[$en ? 'descrizione_en' : 'descrizione_it']) ? $c[$en ? 'descrizione_en' : 'descrizione_it'] : $L(
 			'Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano e inglese.',
 			'Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian and English.'
-		)); ?></p>
+		))); ?></p>
 		<div class="wd-note">
 			<strong>BETA.</strong>
 			<?php echo esc_html($L(
@@ -668,7 +668,7 @@ function wolmuti_sw_admin_statistiche($base) {
 		echo '<option value="' . (int) $k . '"' . selected($giorni, $k, false) . '>' . esc_html($v) . '</option>';
 	}
 	echo '</select> Programma: <select name="app"><option value="">Tutti</option>';
-	foreach (array_keys(wolmuti_sw_config()) as $k) {
+	foreach (array_unique(array_merge(array_keys(wolmuti_sw_config()), $wpdb->get_col("SELECT DISTINCT app FROM $i"))) as $k) {
 		echo '<option value="' . esc_attr($k) . '"' . selected($app, $k, false) . '>' . esc_html($k) . '</option>';
 	}
 	echo '</select> <button class="button">Aggiorna</button></form>';
