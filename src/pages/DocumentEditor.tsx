@@ -3,7 +3,7 @@ import { t } from "../i18n";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCompany } from "../company";
 import { ErrorBox, Field, Notice, Select, confirmAsk, errMsg, useLoad } from "../components/ui";
-import { ALIQUOTE_IVA, MODALITA_PAGAMENTO, NATURE, STATI_SDI, TIPI_DOCUMENTO, type TipoDocumento } from "../lib/codes";
+import { ALIQUOTE_IVA, MODALITA_PAGAMENTO, NATURE, REGIMI_FORFETTARI, STATI_SDI, TIPI_DOCUMENTO, type TipoDocumento } from "../lib/codes";
 import { exportXml } from "../lib/einvoice";
 import { addDays, euro } from "../lib/format";
 import { saveTextFile } from "../lib/native";
@@ -21,7 +21,7 @@ export default function DocumentEditor() {
   const { tipo, id } = useParams() as { tipo: TipoDocumento; id: string };
   const nav = useNavigate();
   const { company } = useCompany();
-  const forfettario = company.regime_fiscale === "RF19" || company.regime_fiscale === "RF02";
+  const forfettario = REGIMI_FORFETTARI.includes(company.regime_fiscale);
   const [doc, setDoc] = useState<Doc | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");

@@ -21,12 +21,20 @@ export const REGIMI_FISCALI: Record<string, string> = {
   RF18: t("Altro", "Other"),
   RF19: t("Regime forfettario", "Flat-rate scheme (forfettario)"),
   RF20: t("Regime transfrontaliero di franchigia IVA", "Cross-border VAT exemption scheme"),
-  RF21: t("Regime forfettario terzo settore (dal 2027)", "Flat-rate scheme for third sector (from 2027)"),
+  RF21: t("Regime forfettario ODV e APS, art. 86 D.Lgs. 117/2017 (dall'11/01/2027)", "Flat-rate scheme for ODV/APS non-profits (from 11/01/2027)"),
 };
 
+/** Regimi senza IVA in fattura: le righe nuove partono con natura N2.2. */
+export const REGIMI_FORFETTARI = ["RF02", "RF19", "RF21"];
+
+/** Dal 1° gennaio 2027 il Testo unico IVA (D.Lgs. 10/2026) sostituisce il D.P.R. 633/1972. */
+export const DATA_TESTO_UNICO_IVA = "2027-01-01";
+/** Primo giorno in cui lo SDI accetta le specifiche tecniche 1.10 (e quindi il codice RF21). */
+export const DATA_SPECIFICHE_1_10 = "2027-01-11";
+
 export const NATURE: Record<string, string> = {
-  N1: t("Escluse ex art. 15", "Excluded (art. 15)"),
-  "N2.1": t("Non soggette - artt. da 7 a 7-septies", "Not subject - arts. 7 to 7-septies"),
+  N1: t("Escluse (art. 29 T.U. IVA, già art. 15)", "Excluded (art. 29 VAT code, formerly art. 15)"),
+  "N2.1": t("Non soggette - fuori campo per territorialità (già artt. da 7 a 7-septies)", "Not subject - outside Italian territory (formerly arts. 7 to 7-septies)"),
   "N2.2": t("Non soggette - altri casi (es. forfettari)", "Not subject - other cases (e.g. flat-rate)"),
   "N3.1": t("Non imponibili - esportazioni", "Non-taxable - exports"),
   "N3.2": t("Non imponibili - cessioni intracomunitarie", "Non-taxable - intra-EU supplies"),
@@ -48,8 +56,8 @@ export const NATURE: Record<string, string> = {
   N7: t("IVA assolta in altro stato UE", "VAT paid in another EU state"),
 };
 
-/** Descrizioni ufficiali in italiano, usate nell'XML FatturaPA. */
-export const NATURE_IT: Record<string, string> = {
+/** Descrizioni in italiano usate nell'XML FatturaPA, con i riferimenti in vigore fino al 31/12/2026. */
+const NATURE_IT: Record<string, string> = {
   N1: "Escluse ex art. 15",
   "N2.1": "Non soggette - artt. da 7 a 7-septies",
   "N2.2": "Non soggette - altri casi (es. forfettari)",
@@ -72,6 +80,28 @@ export const NATURE_IT: Record<string, string> = {
   "N6.9": "Reverse charge - altri casi",
   N7: "IVA assolta in altro stato UE",
 };
+
+/** Descrizioni che citano articoli di legge, aggiornate al Testo unico IVA. I codici natura non cambiano. */
+const NATURE_IT_2027: Record<string, string> = {
+  N1: "Escluse ex art. 29 D.Lgs. 10/2026",
+  "N2.1": "Non soggette - artt. 2 c. 1, 15, da 17 a 20 e 22 D.Lgs. 10/2026",
+};
+
+/** Riferimento normativo della natura, secondo la legge in vigore alla data del documento (AAAA-MM-GG). */
+export const riferimentoNatura = (natura: string, data: string): string =>
+  (data >= DATA_TESTO_UNICO_IVA ? NATURE_IT_2027[natura] : undefined) ?? NATURE_IT[natura] ?? natura;
+
+/** Dicitura di legge stampata sui documenti dei regimi forfettari ("" se non prevista). */
+export function notaForfettario(regime: string, data: string): string {
+  if (regime === "RF21")
+    return "Operazione effettuata in regime forfetario ai sensi dell'art. 86 del D.Lgs. n. 117/2017, senza applicazione dell'IVA.";
+  if (regime !== "RF19") return "";
+  return data >= DATA_TESTO_UNICO_IVA
+    ? "Operazione effettuata in regime forfetario ai sensi degli artt. da 232 a 243 del D.Lgs. n. 117/2026. " +
+        "Operazione senza applicazione dell'IVA (art. 234) e non soggetta a ritenuta d'acconto (art. 235, comma 4)."
+    : "Operazione effettuata ai sensi dell'art. 1, commi da 54 a 89, della Legge n. 190/2014 (regime forfettario). " +
+        "Operazione senza applicazione dell'IVA e non soggetta a ritenuta d'acconto.";
+}
 
 export const MODALITA_PAGAMENTO: Record<string, string> = {
   MP01: t("Contanti", "Cash"),

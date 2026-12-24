@@ -1,7 +1,8 @@
 // Generazione XML FatturaPA (fattura ordinaria tra privati, formato FPR12).
 // Riferimento: specifiche tecniche Agenzia delle Entrate (Allegato A), schema "Schema_VFPR12".
 import { computeTotals, lineTotal } from "./totals";
-import { NATURE_IT } from "./codes";
+import { DATA_SPECIFICHE_1_10, riferimentoNatura } from "./codes";
+import { today } from "./format";
 import { t } from "../i18n";
 import type { Company, Doc, Party } from "./types";
 import { isValidCodiceFiscale, isValidPartitaIva } from "./validators";
@@ -53,13 +54,15 @@ export function xmlFileName(company: Company, progressivo: number): string {
 }
 
 /** Controlli bloccanti prima di generare l'XML. Restituisce l'elenco degli errori nella lingua dell'interfaccia. */
-export function checkInvoice(d: Doc, company: Company, party: Party): string[] {
+export function checkInvoice(d: Doc, company: Company, party: Party, oggi = today()): string[] {
   const e: string[] = [];
   if (d.tipo !== "fattura" && d.tipo !== "nota_credito") e.push(t("Solo fatture e note di credito generano XML.", "Only invoices and credit notes generate XML."));
   if (!company.piva || !isValidPartitaIva(company.piva)) e.push(t("Partita IVA dell'azienda mancante o non valida (Impostazioni).", "Company VAT number missing or invalid (Settings)."));
   if (!company.denominazione && !(company.nome && company.cognome)) e.push(t("Ragione sociale (o nome e cognome) dell'azienda mancante.", "Company name (or first and last name) missing."));
   if (!company.indirizzo || !company.cap || !company.comune) e.push(t("Indirizzo, CAP o comune dell'azienda mancanti.", "Company address, postcode or town missing."));
   if (!company.regime_fiscale) e.push(t("Regime fiscale dell'azienda mancante.", "Company tax regime missing."));
+  if (company.regime_fiscale === "RF21" && oggi < DATA_SPECIFICHE_1_10)
+    e.push(t("Il regime RF21 è accettato dallo SDI solo dall'11/01/2027.", "SDI accepts tax regime RF21 only from 11/01/2027."));
   if (!party.denominazione && !(party.nome && party.cognome)) e.push(t("Il cliente deve avere ragione sociale oppure nome e cognome.", "The customer needs a company name or first and last name."));
   const estero = party.nazione && party.nazione !== "IT";
   if (!estero) {
@@ -158,7 +161,7 @@ export function buildFatturaXml(d: Doc, company: Company, party: Party, opts: Bu
     if (g.aliquota === 0) x.el("Natura", g.natura);
     x.el("ImponibileImporto", amt(g.imponibile)).el("Imposta", amt(g.imposta));
     if (g.aliquota > 0) x.el("EsigibilitaIVA", "I");
-    else x.el("RiferimentoNormativo", NATURE_IT[g.natura] ?? g.natura, 100);
+    else x.el("RiferimentoNormativo", riferimentoNatura(g.natura, d.data), 100);
     x.close("DatiRiepilogo");
   }
   x.close("DatiBeniServizi");

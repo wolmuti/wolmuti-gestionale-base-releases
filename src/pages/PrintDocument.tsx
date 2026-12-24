@@ -2,16 +2,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import { t } from "../i18n";
 import { useCompany } from "../company";
 import { ErrorBox, useLoad } from "../components/ui";
-import { MODALITA_PAGAMENTO, NATURE, TIPI_DOCUMENTO } from "../lib/codes";
+import { MODALITA_PAGAMENTO, NATURE, TIPI_DOCUMENTO, notaForfettario, riferimentoNatura } from "../lib/codes";
 import { dataIt, euro, qty } from "../lib/format";
 import { printWindow } from "../lib/native";
 import { getDocument, getParty } from "../lib/repo";
 import { computeTotals, lineTotal } from "../lib/totals";
 import { partyName } from "../lib/types";
-
-const FORFETTARIO_NOTE =
-  "Operazione effettuata ai sensi dell'art. 1, commi da 54 a 89, della Legge n. 190/2014 (regime forfettario). " +
-  "Operazione senza applicazione dell'IVA e non soggetta a ritenuta d'acconto.";
 
 export default function PrintDocument() {
   const id = Number(useParams().id);
@@ -26,7 +22,7 @@ export default function PrintDocument() {
   const { d, p } = data;
   const tot = computeTotals(d.lines);
   const isDdt = d.tipo === "ddt";
-  const forfettario = c.regime_fiscale === "RF19";
+  const notaRegime = notaForfettario(c.regime_fiscale, d.data);
   const nomeAzienda = c.denominazione || `${c.nome} ${c.cognome}`;
 
   return (
@@ -101,7 +97,7 @@ export default function PrintDocument() {
             <tbody>
               {tot.groups.map((g) => (
                 <tr key={`${g.aliquota}${g.natura}`}>
-                  <td>{g.aliquota ? t(`Imponibile IVA ${g.aliquota}%`, `Net amount VAT ${g.aliquota}%`) : `${g.natura} ${NATURE[g.natura] ?? ""}`}</td>
+                  <td>{g.aliquota ? t(`Imponibile IVA ${g.aliquota}%`, `Net amount VAT ${g.aliquota}%`) : `${g.natura} ${t(riferimentoNatura(g.natura, d.data), NATURE[g.natura] ?? "")}`}</td>
                   <td className="num">{euro(g.imponibile)}</td>
                 </tr>
               ))}
@@ -120,7 +116,7 @@ export default function PrintDocument() {
         )}
 
         <div className="print-foot">
-          {forfettario && d.tipo !== "ddt" && <p>{FORFETTARIO_NOTE}</p>}
+          {notaRegime && d.tipo !== "ddt" && <p>{notaRegime}</p>}
           {d.note && <p style={{ whiteSpace: "pre-line" }}>{d.note}</p>}
           {c.note_piede && <p style={{ whiteSpace: "pre-line" }}>{c.note_piede}</p>}
           {c.rea_numero && <p>REA {c.rea_ufficio}-{c.rea_numero}</p>}
