@@ -1,0 +1,146 @@
+# Crea gli installer per Windows x64, Linux e macOS, e per ogni sistema anche uno zip.
+# Avvio: tab "Actions" su GitHub > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.3.0).
+# - Avvio manuale: i file si scaricano dalla pagina dell'esecuzione, sezione "Artifacts".
+# - Tag v*: i file vengono anche allegati a una release in bozza, da pubblicare a mano.
+# Nessuna firma del codice per ora (Windows SmartScreen e macOS Gatekeeper mostreranno un avviso).
+name: Installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows
+            args: --bundles nsis,msi
+          - os: ubuntu-22.04
+            name: Linux
+            args: --bundles deb,rpm,appimage
+          - os: macos-latest
+            name: macOS
+            args: --target universal-apple-darwin --bundles app,dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Dipendenze Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libxml2-utils
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - run: npm ci
+
+      - name: Test
+        if: runner.os == 'Linux'
+        run: npm test
+
+      - name: Compila
+        run: npx tauri build ${{ matrix.args }}
+
+      - name: Prepara installer e zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          BASE=GestionaleBase_${VERSION}
+          mkdir -p out pack
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            B=src-tauri/target/universal-apple-darwin/release/bundle
+          else
+            B=src-tauri/target/release/bundle
+          fi
+          case "$RUNNER_OS" in
+            Windows)
+              cp "$B"/nsis/*.exe "out/${BASE}_x64-setup.exe"
+              cp "$B"/msi/*.msi  "out/${BASE}_x64.msi"
+              cp "out/${BASE}_x64-setup.exe" pack/
+              cat > pack/LEGGIMI.txt <<EOF
+          Gestionale Base ${VERSION} - Installazione su Windows
+
+          1. Estrai questo archivio e fai doppio clic su ${BASE}_x64-setup.exe.
+             Se compare "Windows ha protetto il PC": "Ulteriori informazioni" > "Esegui comunque".
+             Se hai gia una versione precedente installata, i dati vengono conservati.
+
+          2. Al primo avvio il programma chiede se vuoi inviare statistiche anonime
+             (codice casuale, versione, sistema operativo). Se rispondi No non invia nulla.
+             Puoi cambiare idea in Impostazioni > Statistiche anonime.
+
+          3. Scegli come usarlo:
+             - Uso su un solo computer
+             - Server per piu postazioni: il PC che conserva i dati (deve restare acceso).
+               Quando Windows chiede l accesso alla rete, scegli Consenti (reti private).
+             - Postazione collegata a un server: inserisci l indirizzo mostrato nel server
+               in Impostazioni > Rete (es. 192.168.1.10:8765).
+
+          4. Crea l amministratore (nome utente e password di almeno 8 caratteri).
+             Gli altri utenti si aggiungono in Impostazioni > Utenti.
+          EOF
+              (cd pack && 7z a -tzip "../out/${BASE}_Windows.zip" . >/dev/null)
+              ;;
+            Linux)
+              cp "$B"/deb/*.deb           "out/${BASE}_amd64.deb"
+              cp "$B"/rpm/*.rpm           "out/${BASE}_x86_64.rpm"
+              cp "$B"/appimage/*.AppImage "out/${BASE}_amd64.AppImage"
+              cp "out/${BASE}_amd64.deb" "out/${BASE}_x86_64.rpm" "out/${BASE}_amd64.AppImage" pack/
+              cat > pack/LEGGIMI.txt <<EOF
+          Gestionale Base ${VERSION} - Installazione su Linux
+
+          - Debian/Ubuntu/Mint:  sudo apt install ./${BASE}_amd64.deb
+          - Fedora/openSUSE:     sudo dnf install ./${BASE}_x86_64.rpm
+          - Qualsiasi distribuzione: chmod +x ${BASE}_amd64.AppImage e avvialo.
+          EOF
+              (cd pack && zip -q -r "../out/${BASE}_Linux.zip" .)
+              ;;
+            macOS)
+              cp "$B"/dmg/*.dmg "out/${BASE}_universal.dmg"
+              cp "out/${BASE}_universal.dmg" pack/
+              cat > pack/LEGGIMI.txt <<EOF
+          Gestionale Base ${VERSION} - Installazione su macOS (Apple Silicon e Intel)
+
+          1. Apri ${BASE}_universal.dmg e trascina "Gestionale Base" in Applicazioni.
+          2. Il programma non e ancora firmato: al primo avvio fai clic destro sull'app
+             > Apri > Apri. Se non basta: Impostazioni di Sistema > Privacy e sicurezza
+             > "Apri comunque".
+          EOF
+              (cd pack && zip -q -r "../out/${BASE}_macOS.zip" .)
+              ;;
+          esac
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GestionaleBase-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+
+      - name: Allega alla release (solo con tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          name: Gestionale Base ${{ github.ref_name }}
+          body: Scarica l'installer per il tuo sistema dagli allegati qui sotto. Per ogni sistema c'è anche uno zip con l'installer e le istruzioni.
+          files: out/*

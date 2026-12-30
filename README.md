@@ -12,3 +12,5 @@ I file di ogni versione sono nelle [Releases](../../releases). / Each version's 
 > **BETA**: free test version, provided without warranty; it may contain bugs. The program is not digitally signed yet: signing will come with the official release. License and terms in each release's `LICENZA-LICENSE.txt` and on first launch.
 
 Assistenza / Support: support@wolmuti.com
+
+Codice sorgente: indicazioni per lo sviluppo in [`SVILUPPO.md`](SVILUPPO.md). / Source code: development notes in [`SVILUPPO.md`](SVILUPPO.md) (Italian).
