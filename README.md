@@ -52,7 +52,7 @@ Il workflow **Installer** (`.github/workflows/release.yml`) crea gli installer p
 | macOS (Apple Silicon e Intel) | `_universal.dmg`, `_macOS.zip` |
 
 - **Avvio manuale**: tab *Actions* › *Installer* › *Run workflow*; i file sono in fondo alla pagina dell'esecuzione, sezione *Artifacts*.
-- **Nuova versione**: aggiorna la versione in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`, poi crea un tag `vX.Y.Z` (beta: `vX.Y.Z-beta.N`): i file vengono allegati a una release in bozza. I file pubblici vanno nel repository `wolmuti/gestionale-base-releases` e si scaricano da wolmuti.com.
+- **Nuova versione**: aggiorna la versione in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`, poi crea un tag `vX.Y.Z` (beta: `vX.Y.Z-beta.N`): i file vengono allegati a una release in bozza. I file pubblici vanno nel repository `wolmuti/wolmuti-gestionale-base-releases` e si scaricano da wolmuti.com.
 
 Durante la beta gli installer non sono firmati: Windows SmartScreen e macOS mostrano un avviso al primo avvio. La firma arriverà con la versione ufficiale.
 

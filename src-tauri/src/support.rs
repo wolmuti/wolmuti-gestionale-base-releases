@@ -1,5 +1,6 @@
 //! Registro degli errori (log), segnalazioni all'assistenza wolmuti e controllo aggiornamenti.
 
+use crate::i18n::tr;
 use crate::telemetry;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -25,7 +26,7 @@ pub fn init_log(dir: PathBuf) {
         log("PANIC", &info.to_string());
         prev(info);
     }));
-    log("INFO", &format!("Avvio Gestionale Base {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH));
+    log("INFO", &format!("Avvio Wolmuti Gestionale Base {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH));
 }
 
 pub fn log_path() -> Option<PathBuf> {
@@ -80,7 +81,7 @@ pub struct Report {
 /// Testo completo della segnalazione (usato per l'invio, per il file da allegare e per l'email).
 pub fn build_report(f: &Feedback, mode: &str) -> Report {
     let log = if f.includi_log { log_path().map(|p| read_tail(&p, LOG_TAIL_BYTES)).unwrap_or_default() } else { String::new() };
-    let oggetto = format!("[Gestionale Base {} BETA] {}", env!("CARGO_PKG_VERSION"), f.tipo);
+    let oggetto = format!("[Wolmuti Gestionale Base {} BETA] {}", env!("CARGO_PKG_VERSION"), f.tipo);
     let testo = format!(
         "Tipo: {}\nNome: {}\nEmail di risposta: {}\nVersione: {} (beta)\nSistema: {} {}\nModalità: {mode}\nLingua: {}\n\n{}\n{}",
         f.tipo,
@@ -99,7 +100,7 @@ pub fn build_report(f: &Feedback, mode: &str) -> Report {
 /// Invia la segnalazione al servizio del sito wolmuti, che la inoltra a support@wolmuti.com.
 pub async fn send(f: &Feedback, mode: &str) -> Result<(), String> {
     if f.messaggio.trim().len() < 5 {
-        return Err(crate::i18n::tr("Scrivi almeno qualche parola.", "Please write a few words."));
+        return Err(tr("messaggio_corto"));
     }
     let report = build_report(f, mode);
     let body = json!({

@@ -1,8 +1,13 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ErrorBox, errMsg } from "./components/ui";
-import { appName, lang, setLang, t, type Lang } from "./i18n";
+import { LINGUE, appName, lang, paginaPrivacy, setLang, t, type Lang } from "./i18n";
+import logoChiaro from "./assets/logo.png";
+import logoScuro from "./assets/logo-scuro.png";
 import licenzaIt from "../legal/LICENZA-IT.txt?raw";
-import licenseEn from "../legal/LICENSE-EN.txt?raw";
+import licenzaEn from "../legal/LICENZA-EN.txt?raw";
+import licenzaFr from "../legal/LICENZA-FR.txt?raw";
+import licenzaPt from "../legal/LICENZA-PT.txt?raw";
+import licenzaEs from "../legal/LICENZA-ES.txt?raw";
 import * as api from "./lib/session";
 import { pickFolder } from "./lib/native";
 import type { AppStatus, Mode, User } from "./lib/session";
@@ -21,7 +26,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
     api.setLanguage(lang()).catch(() => {}).finally(refresh);
   }, []);
 
-  if (!status) return <Centered><ErrorBox error={error} />{!error && <p className="muted">{t("Avvio…", "Starting…")}</p>}</Centered>;
+  if (!status) return <Centered><ErrorBox error={error} />{!error && <p className="muted">{t("avvio")}</p>}</Centered>;
   if (!status.eula_accepted) return <Eula status={status} onDone={refresh} />;
   if (!status.mode) return <Setup status={status} onDone={refresh} />;
   if (status.needs_admin) return <CreateAdmin onDone={refresh} />;
@@ -33,13 +38,25 @@ export function SessionGate({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ status, user: status.user, logout, refresh }}>{children}</Ctx.Provider>;
 }
 
-export function LangSwitch() {
-  const choose = (l: Lang) => () => l !== lang() && setLang(l);
+export function LangSelect() {
+  const choose = async (l: Lang) => {
+    await api.setLanguage(l).catch(() => {});
+    setLang(l);
+  };
   return (
-    <span className="lang-switch">
-      <button type="button" className={lang() === "it" ? "active" : ""} onClick={choose("it")}>IT</button>
-      <button type="button" className={lang() === "en" ? "active" : ""} onClick={choose("en")}>EN</button>
-    </span>
+    <select aria-label={t("lingua")} value={lang()} onChange={(e) => choose(e.target.value as Lang)}>
+      {Object.entries(LINGUE).map(([k, v]) => <option key={k} value={k} lang={k}>{v}</option>)}
+    </select>
+  );
+}
+
+/** Logo Wolmuti, nella versione adatta al tema. */
+export function Logo() {
+  return (
+    <picture>
+      <img className="logo-chiaro" src={logoChiaro} alt="Wolmuti" />
+      <img className="logo-scuro" src={logoScuro} alt="Wolmuti" />
+    </picture>
   );
 }
 
@@ -48,8 +65,8 @@ function Centered({ children, title, wide }: { children: ReactNode; title?: stri
     <div className="auth-wrap">
       <div className={`auth-box ${wide ? "wide-box" : ""}`}>
         <div className="auth-logo">
-          {appName()} <span className="beta">BETA</span> <span className="auth-by">by wolmuti</span>
-          <LangSwitch />
+          <Logo /> {appName()} <span className="beta">BETA</span>
+          <LangSelect />
         </div>
         {title && <h1>{title}</h1>}
         {children}
@@ -59,24 +76,19 @@ function Centered({ children, title, wide }: { children: ReactNode; title?: stri
 }
 
 export const TELEMETRY_INFO = () =>
-  t(
-    "Le statistiche d'uso contengono solo: un codice casuale dell'installazione, versione del programma, sistema operativo e modalità d'uso. Il paese è quello impostato sul computer: l'indirizzo IP non viene registrato. I dati del gestionale (clienti, fatture, articoli…) non escono mai dal tuo computer.",
-    "Usage statistics contain only: a random installation code, program version, operating system and usage mode. The country is the one set on the computer: the IP address is not recorded. Your business data (customers, invoices, items…) never leaves your computer.",
-  );
+  t("le_statistiche_d_uso_contengono_solo");
 
 export const INSTALL_STATS_INFO = () =>
-  t(
-    "A ogni installazione o aggiornamento il programma invia a wolmuti un messaggio anonimo per le statistiche interne: versione, sistema operativo, architettura, lingua e paese impostato sul computer (l'indirizzo IP non viene registrato). Nessun codice identificativo e nessun dato aziendale.",
-    "On every installation or update the program sends wolmuti an anonymous message for internal statistics: version, operating system, architecture, language and the country set on the computer (the IP address is not recorded). No identifiers and no business data.",
-  );
+  t("a_ogni_installazione_o_aggiornamento_il");
 
-export const licenseText = () => (lang() === "it" ? licenzaIt : licenseEn);
+const LICENZE: Record<Lang, string> = { it: licenzaIt, en: licenzaEn, fr: licenzaFr, pt: licenzaPt, es: licenzaEs };
+export const licenseText = () => LICENZE[lang()];
 
 /** Primo avvio (e ogni nuova versione delle condizioni): licenza, condizioni beta, informativa statistiche. */
 function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void }) {
   const [accept, setAccept] = useState(false);
   const [accept1341, setAccept1341] = useState(false);
-  const [daily, setDaily] = useState(status.telemetry ?? false);
+  const [daily, setDaily] = useState(false);
   const [error, setError] = useState("");
   const submit = async () => {
     try {
@@ -87,42 +99,38 @@ function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void })
     }
   };
   return (
-    <Centered wide title={t("Benvenuto nella beta di Gestionale Base", "Welcome to the Basic Business Manager beta")}>
+    <Centered wide title={t("benvenuto_nella_beta_di_gestionale_base")}>
       <ErrorBox error={error} />
       <p style={{ marginTop: 0 }}>
-        {t(
-          "Questa è una versione BETA gratuita: può contenere errori. Leggi e accetta le condizioni d'uso per continuare.",
-          "This is a free BETA version: it may contain bugs. Read and accept the terms of use to continue.",
-        )}
+        {t("questa_e_una_versione_beta_gratuita")}
       </p>
       <div className="eula" tabIndex={0}>{licenseText()}</div>
-      <div className="notice" style={{ marginTop: 10, fontSize: 13 }}>
-        {t(
-          "Il programma non è ancora firmato digitalmente: Windows o macOS possono mostrare un avviso. Verrà firmato con la versione ufficiale.",
-          "The program is not digitally signed yet: Windows or macOS may show a warning. It will be signed with the official release.",
-        )}
+      <div className="info" style={{ marginTop: 10, fontSize: 13 }}>
+        {t("il_programma_non_e_ancora_firmato")}
         <br />
-        {INSTALL_STATS_INFO()}
+        {INSTALL_STATS_INFO()}{" "}
+        <a href={paginaPrivacy()} target="_blank" rel="noreferrer">{t("informativa_privacy")}</a>
       </div>
       <label className="check" style={{ marginTop: 6 }}>
         <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
-        {t("Ho letto e accetto la licenza d'uso e le condizioni della versione beta.", "I have read and accept the license and the beta terms.")}
+        {t("ho_letto_e_accetto_la_licenza")}
       </label>
       <label className="check" style={{ marginTop: 6 }}>
         <input type="checkbox" checked={accept1341} onChange={(e) => setAccept1341(e.target.checked)} />
-        {t(
-          "Approvo specificamente, ai sensi degli artt. 1341 e 1342 c.c., le clausole 3, 4, 5, 6, 8, 11, 12 e 13.",
-          "I specifically approve, under articles 1341 and 1342 of the Italian Civil Code, clauses 3, 4, 5, 6, 8, 11, 12 and 13.",
-        )}
+        {t("approvo_specificamente_ai_sensi_degli_artt")}
       </label>
+      {/* Chi ha già scelto non deve scegliere di nuovo: la scelta resta in Impostazioni › Statistiche. */}
+      {status.telemetry === null && (
       <label className="check" style={{ marginTop: 6 }}>
         <input type="checkbox" checked={daily} onChange={(e) => setDaily(e.target.checked)} />
         <span>
-          {t("Facoltativo: invia anche statistiche d'uso anonime giornaliere.", "Optional: also send daily anonymous usage statistics.")}{" "}
+          {t("facoltativo_invia_anche_statistiche_d_uso")}{" "}
           <span className="muted" style={{ fontSize: 12 }}>{TELEMETRY_INFO()}</span>
         </span>
       </label>
-      <button className="primary wide" disabled={!accept || !accept1341} onClick={submit}>{t("Accetto e continuo", "Accept and continue")}</button>
+      )}
+      <button className="primary wide" disabled={!accept || !accept1341} onClick={submit}>{t("accetto_e_continuo")}</button>
+      <button className="wide" onClick={() => api.closeApp()}>{t("non_accetto_chiudi")}</button>
     </Centered>
   );
 }
@@ -150,13 +158,13 @@ function Setup({ status, onDone }: { status: AppStatus; onDone: () => void }) {
   };
 
   const options: [Mode, string, string][] = [
-    ["locale", t("Uso su un solo computer", "Single computer"), t("I dati restano su questo PC. È la scelta giusta se il gestionale lo usi da una sola postazione.", "Data stays on this PC. The right choice if you use the program from one workstation only.")],
-    ["server", t("Server per più postazioni", "Server for several workstations"), t("Questo PC conserva i dati e li condivide in rete locale con gli altri computer dell'ufficio. Deve restare acceso mentre gli altri lavorano.", "This PC keeps the data and shares it on the local network with the other office computers. It must stay on while the others work.")],
-    ["client", t("Postazione collegata a un server", "Workstation connected to a server"), t("I dati sono su un altro PC dell'ufficio, già installato come server.", "Data is on another office PC, already installed as a server.")],
+    ["locale", t("uso_su_un_solo_computer"), t("i_dati_restano_su_questo_pc")],
+    ["server", t("server_per_piu_postazioni"), t("questo_pc_conserva_i_dati_e")],
+    ["client", t("postazione_collegata_a_un_server"), t("i_dati_sono_su_un_altro")],
   ];
 
   return (
-    <Centered title={t("Come vuoi usare il gestionale?", "How do you want to use the program?")}>
+    <Centered title={t("come_vuoi_usare_il_gestionale")}>
       <form onSubmit={submit}>
         <ErrorBox error={error} />
         {options.map(([m, title, desc]) => (
@@ -167,27 +175,27 @@ function Setup({ status, onDone }: { status: AppStatus; onDone: () => void }) {
         ))}
         {mode === "server" && (
           <label className="field" style={{ marginTop: 10 }}>
-            {t("Porta di rete (lascia 8765 se non sai cosa sia)", "Network port (leave 8765 if unsure)")}
+            {t("porta_di_rete_lascia_8765_se")}
             <input type="number" value={port} onChange={(e) => setPort(Number(e.target.value))} />
           </label>
         )}
         {mode !== "client" && (
           <label className="field" style={{ marginTop: 10 }}>
-            {t("Cartella dei dati (database e backup)", "Data folder (database and backups)")}
+            {t("cartella_dei_dati_database_e_backup_2")}
             <div style={{ display: "flex", gap: 6 }}>
               <input value={dataDir} onChange={(e) => setDataDir(e.target.value)} />
-              <button type="button" onClick={async () => { const d = await pickFolder(dataDir); if (d) setDataDir(d); }}>{t("Sfoglia…", "Browse…")}</button>
+              <button type="button" onClick={async () => { const d = await pickFolder(dataDir); if (d) setDataDir(d); }}>{t("sfoglia")}</button>
             </div>
-            <span className="muted" style={{ fontSize: 12 }}>{t("Va bene quella proposta; puoi sceglierne un'altra, per esempio su un secondo disco. Si può cambiare anche dopo, da Impostazioni › Backup.", "The suggested one is fine; you can choose another, for example on a second disk. It can also be changed later in Settings › Backup.")}</span>
+            <span className="muted" style={{ fontSize: 12 }}>{t("va_bene_quella_proposta_puoi_sceglierne")}</span>
           </label>
         )}
         {mode === "client" && (
           <label className="field" style={{ marginTop: 10 }}>
-            {t("Indirizzo del server (lo trovi nel PC server, in Impostazioni › Rete)", "Server address (shown on the server PC in Settings › Network)")}
-            <input autoFocus placeholder={t("es. 192.168.1.10", "e.g. 192.168.1.10")} value={url} onChange={(e) => setUrl(e.target.value)} />
+            {t("indirizzo_del_server_lo_trovi_nel")}
+            <input autoFocus placeholder={t("es_192_168_1_10")} value={url} onChange={(e) => setUrl(e.target.value)} />
           </label>
         )}
-        <button className="primary wide" disabled={busy || (mode === "client" && !url.trim())}>{busy ? t("Attendere…", "Please wait…") : t("Continua", "Continue")}</button>
+        <button className="primary wide" disabled={busy || (mode === "client" && !url.trim())}>{busy ? t("attendere") : t("continua")}</button>
       </form>
     </Centered>
   );
@@ -198,7 +206,7 @@ function CreateAdmin({ onDone }: { onDone: () => void }) {
   const [error, setError] = useState("");
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (f.password !== f.conferma) return setError(t("Le due password non coincidono.", "The two passwords do not match."));
+    if (f.password !== f.conferma) return setError(t("le_due_password_non_coincidono"));
     try {
       await api.createFirstAdmin(f.username, f.nome, f.password);
       onDone();
@@ -207,15 +215,15 @@ function CreateAdmin({ onDone }: { onDone: () => void }) {
     }
   };
   return (
-    <Centered title={t("Crea l'amministratore", "Create the administrator")}>
-      <p className="muted">{t("L'amministratore può gestire utenti, impostazioni e backup. Conserva la password in un posto sicuro.", "The administrator manages users, settings and backups. Keep the password in a safe place.")}</p>
+    <Centered title={t("crea_l_amministratore")}>
+      <p className="muted">{t("l_amministratore_puo_gestire_utenti_impostazioni")}</p>
       <form onSubmit={submit} className="stack">
         <ErrorBox error={error} />
-        <label className="field">{t("Nome utente", "Username")}<input value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></label>
-        <label className="field">{t("Nome e cognome", "Full name")}<input value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} /></label>
-        <label className="field">{t("Password (almeno 8 caratteri)", "Password (at least 8 characters)")}<input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></label>
-        <label className="field">{t("Ripeti password", "Repeat password")}<input type="password" value={f.conferma} onChange={(e) => setF({ ...f, conferma: e.target.value })} /></label>
-        <button className="primary wide">{t("Crea e accedi", "Create and log in")}</button>
+        <label className="field">{t("nome_utente")}<input value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></label>
+        <label className="field">{t("nome_e_cognome")}<input value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} /></label>
+        <label className="field">{t("password_almeno_8_caratteri")}<input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></label>
+        <label className="field">{t("ripeti_password")}<input type="password" value={f.conferma} onChange={(e) => setF({ ...f, conferma: e.target.value })} /></label>
+        <button className="primary wide">{t("crea_e_accedi")}</button>
       </form>
     </Centered>
   );
@@ -246,27 +254,27 @@ function Login({ status, onDone }: { status: AppStatus; onDone: () => void }) {
   };
 
   return (
-    <Centered title={t("Accedi", "Log in")}>
+    <Centered title={t("accedi")}>
       <form onSubmit={submit} className="stack">
         <ErrorBox error={error || status.server_error || ""} />
-        <label className="field">{t("Nome utente", "Username")}<input autoFocus={!username} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
-        <label className="field">Password<input autoFocus={!!username} type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-        <button className="primary wide" disabled={busy || !username || !password}>{busy ? t("Accesso…", "Logging in…") : t("Accedi", "Log in")}</button>
+        <label className="field">{t("nome_utente")}<input autoFocus={!username} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
+        <label className="field">{t("password")}<input autoFocus={!!username} type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+        <button className="primary wide" disabled={busy || !username || !password}>{busy ? t("accesso") : t("accedi")}</button>
       </form>
       {status.mode === "client" && (
         <div className="muted" style={{ marginTop: 14, fontSize: 12 }}>
-          {t("Collegato a", "Connected to")} {status.server_url}.{" "}
+          {t("collegato_a")} {status.server_url}.{" "}
           {!changeServer ? (
-            <a href="#" onClick={(e) => (e.preventDefault(), setChangeServer(true))}>{t("Cambia server", "Change server")}</a>
+            <button className="link" onClick={() => setChangeServer(true)}>{t("cambia_server")}</button>
           ) : (
             <span style={{ display: "flex", gap: 6, marginTop: 6 }}>
-              <input value={url} onChange={(e) => setUrl(e.target.value)} />
-              <button type="button" onClick={async () => { try { await api.configure("client", url); } catch (err) { setError(errMsg(err)); } }}>{t("Salva", "Save")}</button>
+              <input aria-label={t("cambia_server")} value={url} onChange={(e) => setUrl(e.target.value)} />
+              <button type="button" onClick={async () => { try { await api.configure("client", url); } catch (err) { setError(errMsg(err)); } }}>{t("salva")}</button>
             </span>
           )}
         </div>
       )}
-      <div className="muted" style={{ marginTop: 8, fontSize: 11 }}>{t("Versione", "Version")} {status.version} · BETA · © 2026 wolmuti</div>
+      <div className="muted" style={{ marginTop: 8, fontSize: 12 }}>{t("versione")} {status.version} · BETA · © 2026 Fly System di Toto Alex – wolmuti</div>
     </Centered>
   );
 }

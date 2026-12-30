@@ -2,6 +2,7 @@
 // lo installa e riavvia il programma. Funziona con l'installer Windows, l'app macOS e l'AppImage Linux;
 // per i pacchetti .deb/.rpm si apre la pagina di download.
 import { check } from "@tauri-apps/plugin-updater";
+import { invoke } from "@tauri-apps/api/core";
 import { relaunch } from "@tauri-apps/plugin-process";
 
 export type UpdateProgress = (percent: number | null) => void;
@@ -10,6 +11,8 @@ export type UpdateProgress = (percent: number | null) => void;
 export async function installUpdate(onProgress?: UpdateProgress): Promise<boolean> {
   const update = await check();
   if (!update) return false;
+  // Copia dei dati prima di cambiare versione: se qualcosa va storto si può tornare indietro.
+  await invoke("backup_before_update");
   let total = 0;
   let done = 0;
   await update.downloadAndInstall((ev) => {

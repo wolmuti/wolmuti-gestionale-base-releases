@@ -1,5 +1,7 @@
 use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
 use argon2::Argon2;
+use crate::db::internal;
+use crate::i18n::tr;
 use serde::{Deserialize, Serialize};
 use sqlx::{Row, SqlitePool};
 
@@ -38,11 +40,11 @@ pub struct UserInput {
 
 pub fn hash_password(pw: &str) -> Result<String, String> {
     let bytes: [u8; 16] = rand::random();
-    let salt = SaltString::encode_b64(&bytes).map_err(|e| e.to_string())?;
+    let salt = SaltString::encode_b64(&bytes).map_err(internal)?;
     Argon2::default()
         .hash_password(pw.as_bytes(), &salt)
         .map(|h| h.to_string())
-        .map_err(|e| e.to_string())
+        .map_err(internal)
 }
 
 pub fn verify_password(pw: &str, hash: &str) -> bool {
@@ -53,7 +55,7 @@ pub fn verify_password(pw: &str, hash: &str) -> bool {
 
 fn check_password_strength(pw: &str) -> Result<(), String> {
     if pw.chars().count() < 8 {
-        return Err(crate::i18n::tr("La password deve avere almeno 8 caratteri.", "The password must be at least 8 characters long."));
+        return Err(tr("password_corta"));
     }
     Ok(())
 }
@@ -70,7 +72,7 @@ fn row_to_user(r: &sqlx::sqlite::SqliteRow) -> User {
 }
 
 pub async fn count_users(pool: &SqlitePool) -> Result<i64, String> {
-    sqlx::query_scalar("SELECT COUNT(*) FROM utenti").fetch_one(pool).await.map_err(|e| e.to_string())
+    sqlx::query_scalar("SELECT COUNT(*) FROM utenti").fetch_one(pool).await.map_err(internal)
 }
 
 pub async fn login(pool: &SqlitePool, username: &str, password: &str) -> Result<User, String> {
@@ -78,8 +80,8 @@ pub async fn login(pool: &SqlitePool, username: &str, password: &str) -> Result<
         .bind(username.trim())
         .fetch_optional(pool)
         .await
-        .map_err(|e| e.to_string())?;
-    let invalid = || crate::i18n::tr("Nome utente o password non corretti.", "Wrong username or password.");
+        .map_err(internal)?;
+    let invalid = || tr("accesso_errato");
     let Some(row) = row else {
         // Stesso tempo di risposta anche se l'utente non esiste.
         let _ = hash_password(password);
@@ -92,7 +94,7 @@ pub async fn login(pool: &SqlitePool, username: &str, password: &str) -> Result<
     }
     let user = row_to_user(&row);
     if !user.attivo {
-        return Err(crate::i18n::tr("Questo utente è disattivato.", "This user is disabled."));
+        return Err(tr("utente_disattivato"));
     }
     let _ = sqlx::query("UPDATE utenti SET ultimo_accesso = datetime('now','localtime') WHERE id = ?")
         .bind(user.id)
@@ -105,12 +107,12 @@ pub async fn list_users(pool: &SqlitePool) -> Result<Vec<User>, String> {
     let rows = sqlx::query("SELECT * FROM utenti ORDER BY username")
         .fetch_all(pool)
         .await
-        .map_err(|e| e.to_string())?;
+        .map_err(internal)?;
     Ok(rows.iter().map(row_to_user).collect())
 }
 
 pub async fn get_user(pool: &SqlitePool, id: i64) -> Result<Option<User>, String> {
-    let row = sqlx::query("SELECT * FROM utenti WHERE id = ?").bind(id).fetch_optional(pool).await.map_err(|e| e.to_string())?;
+    let row = sqlx::query("SELECT * FROM utenti WHERE id = ?").bind(id).fetch_optional(pool).await.map_err(internal)?;
     Ok(row.as_ref().map(row_to_user))
 }
 
@@ -119,20 +121,20 @@ async fn active_admins_except(pool: &SqlitePool, id: i64) -> Result<i64, String>
         .bind(id)
         .fetch_one(pool)
         .await
-        .map_err(|e| e.to_string())
+        .map_err(internal)
 }
 
 pub async fn save_user(pool: &SqlitePool, u: UserInput) -> Result<i64, String> {
     let username = u.username.trim().to_string();
     if username.len() < 3 || username.contains(char::is_whitespace) {
-        return Err(crate::i18n::tr("Il nome utente deve avere almeno 3 caratteri e nessuno spazio.", "The username must be at least 3 characters with no spaces."));
+        return Err(tr("nome_utente_non_valido"));
     }
     if u.ruolo != "amministratore" && u.ruolo != "operatore" {
-        return Err(crate::i18n::tr("Ruolo non valido.", "Invalid role."));
+        return Err(tr("ruolo_non_valido"));
     }
     let map_unique = |e: sqlx::Error| {
-        let m = e.to_string();
-        if m.contains("UNIQUE") { crate::i18n::tr("Esiste già un utente con questo nome.", "A user with this name already exists.") } else { m }
+        let m = internal(e);
+        if m == "UNIQUE" { tr("utente_esistente") } else { m }
     };
     match u.id {
         None => {
@@ -153,7 +155,7 @@ pub async fn save_user(pool: &SqlitePool, u: UserInput) -> Result<i64, String> {
             if (u.ruolo != "amministratore" || !u.attivo) && active_admins_except(pool, id).await? == 0 {
                 let current = get_user(pool, id).await?;
                 if current.is_some_and(|c| c.is_admin() && c.attivo) {
-                    return Err(crate::i18n::tr("Deve restare almeno un amministratore attivo.", "At least one active administrator must remain."));
+                    return Err(tr("serve_un_amministratore"));
                 }
             }
             sqlx::query("UPDATE utenti SET username = ?, nome = ?, ruolo = ?, attivo = ? WHERE id = ?")
@@ -180,7 +182,7 @@ pub async fn set_password(pool: &SqlitePool, id: i64, pw: &str) -> Result<(), St
         .bind(id)
         .execute(pool)
         .await
-        .map_err(|e| e.to_string())?;
+        .map_err(internal)?;
     Ok(())
 }
 
@@ -189,27 +191,67 @@ pub async fn change_own_password(pool: &SqlitePool, id: i64, old: &str, new: &st
         .bind(id)
         .fetch_one(pool)
         .await
-        .map_err(|e| e.to_string())?;
+        .map_err(internal)?;
     if !verify_password(old, &hash) {
-        return Err(crate::i18n::tr("La password attuale non è corretta.", "The current password is wrong."));
+        return Err(tr("password_attuale_errata"));
     }
     set_password(pool, id, new).await
 }
 
 pub async fn delete_user(pool: &SqlitePool, id: i64, current: &User) -> Result<(), String> {
     if id == current.id {
-        return Err(crate::i18n::tr("Non puoi eliminare l'utente con cui sei collegato.", "You cannot delete the user you are logged in with."));
+        return Err(tr("non_eliminare_se_stesso"));
     }
     if active_admins_except(pool, id).await? == 0 {
-        return Err(crate::i18n::tr("Deve restare almeno un amministratore attivo.", "At least one active administrator must remain."));
+        return Err(tr("serve_un_amministratore"));
     }
-    sqlx::query("DELETE FROM utenti WHERE id = ?").bind(id).execute(pool).await.map_err(|e| e.to_string())?;
+    sqlx::query("DELETE FROM utenti WHERE id = ?").bind(id).execute(pool).await.map_err(internal)?;
     Ok(())
 }
 
 pub fn new_token() -> String {
     let bytes: [u8; 32] = rand::random();
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Limite ai tentativi di accesso non riusciti, per utente e per indirizzo di rete.
+#[derive(Default)]
+pub struct Limiter(std::sync::Mutex<std::collections::HashMap<String, (u32, std::time::Instant)>>);
+
+const LOCK: std::time::Duration = std::time::Duration::from_secs(15 * 60);
+const MAX_PER_USER: u32 = 5;
+const MAX_PER_ADDRESS: u32 = 20;
+
+impl Limiter {
+    fn keys(addr: &str, username: &str) -> [(String, u32); 2] {
+        [(format!("{addr}|{}", username.trim().to_lowercase()), MAX_PER_USER), (addr.to_string(), MAX_PER_ADDRESS)]
+    }
+
+    /// Conta subito il tentativo, così richieste contemporanee non aggirano il limite. Errore se il limite è superato.
+    pub fn attempt(&self, addr: &str, username: &str) -> Result<(), String> {
+        let mut m = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        m.retain(|_, (_, t)| t.elapsed() < LOCK);
+        let keys = Self::keys(addr, username);
+        if keys.iter().any(|(k, max)| m.get(k).is_some_and(|(n, _)| n >= max)) {
+            crate::support::log("WARN", &format!("Accesso bloccato per troppi tentativi da {addr}"));
+            return Err(tr("troppi_tentativi"));
+        }
+        for (k, _) in keys {
+            let e = m.entry(k).or_insert((0, std::time::Instant::now()));
+            *e = (e.0 + 1, std::time::Instant::now());
+        }
+        Ok(())
+    }
+
+    /// Accesso riuscito: il tentativo non conta più.
+    pub fn success(&self, addr: &str, username: &str) {
+        let mut m = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        let [(user, _), (addr, _)] = Self::keys(addr, username);
+        m.remove(&user);
+        if let Some(e) = m.get_mut(&addr) {
+            e.0 = e.0.saturating_sub(1);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -222,6 +264,25 @@ mod tests {
         assert!(verify_password("segreta123", &h));
         assert!(!verify_password("sbagliata", &h));
         assert_eq!(new_token().len(), 64);
+    }
+
+    #[test]
+    fn limiter() {
+        let l = Limiter::default();
+        for _ in 0..5 {
+            assert!(l.attempt("10.0.0.2", "admin").is_ok());
+        }
+        assert!(l.attempt("10.0.0.2", " ADMIN ").is_err());
+        assert!(l.attempt("10.0.0.3", "admin").is_ok(), "gli altri computer non restano bloccati");
+        l.success("10.0.0.3", "admin");
+        for i in 0..15 {
+            assert!(l.attempt("10.0.0.2", &format!("u{i}")).is_ok());
+        }
+        assert!(l.attempt("10.0.0.2", "altro").is_err(), "limite per indirizzo");
+        for _ in 0..50 {
+            assert!(l.attempt("10.0.0.4", "ok").is_ok());
+            l.success("10.0.0.4", "ok");
+        }
     }
 
     #[tokio::test]

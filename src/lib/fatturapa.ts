@@ -56,28 +56,28 @@ export function xmlFileName(company: Company, progressivo: number): string {
 /** Controlli bloccanti prima di generare l'XML. Restituisce l'elenco degli errori nella lingua dell'interfaccia. */
 export function checkInvoice(d: Doc, company: Company, party: Party, oggi = today()): string[] {
   const e: string[] = [];
-  if (d.tipo !== "fattura" && d.tipo !== "nota_credito") e.push(t("Solo fatture e note di credito generano XML.", "Only invoices and credit notes generate XML."));
-  if (!company.piva || !isValidPartitaIva(company.piva)) e.push(t("Partita IVA dell'azienda mancante o non valida (Impostazioni).", "Company VAT number missing or invalid (Settings)."));
-  if (!company.denominazione && !(company.nome && company.cognome)) e.push(t("Ragione sociale (o nome e cognome) dell'azienda mancante.", "Company name (or first and last name) missing."));
-  if (!company.indirizzo || !company.cap || !company.comune) e.push(t("Indirizzo, CAP o comune dell'azienda mancanti.", "Company address, postcode or town missing."));
-  if (!company.regime_fiscale) e.push(t("Regime fiscale dell'azienda mancante.", "Company tax regime missing."));
+  if (d.tipo !== "fattura" && d.tipo !== "nota_credito") e.push(t("solo_fatture_e_note_di_credito"));
+  if (!company.piva || !isValidPartitaIva(company.piva)) e.push(t("partita_iva_dell_azienda_mancante_o"));
+  if (!company.denominazione && !(company.nome && company.cognome)) e.push(t("ragione_sociale_o_nome_e_cognome"));
+  if (!company.indirizzo || !company.cap || !company.comune) e.push(t("indirizzo_cap_o_comune_dell_azienda"));
+  if (!company.regime_fiscale) e.push(t("regime_fiscale_dell_azienda_mancante"));
   if (company.regime_fiscale === "RF21" && oggi < DATA_SPECIFICHE_1_10)
-    e.push(t("Il regime RF21 è accettato dallo SDI solo dall'11/01/2027.", "SDI accepts tax regime RF21 only from 11/01/2027."));
-  if (!party.denominazione && !(party.nome && party.cognome)) e.push(t("Il cliente deve avere ragione sociale oppure nome e cognome.", "The customer needs a company name or first and last name."));
+    e.push(t("il_regime_rf21_e_accettato_dallo"));
+  if (!party.denominazione && !(party.nome && party.cognome)) e.push(t("il_cliente_deve_avere_ragione_sociale"));
   const estero = party.nazione && party.nazione !== "IT";
   if (!estero) {
-    if (!party.piva && !party.cf) e.push(t("Il cliente deve avere partita IVA o codice fiscale.", "The customer needs a VAT number or tax code."));
-    if (party.piva && !isValidPartitaIva(party.piva)) e.push(t("Partita IVA del cliente non valida.", "Customer VAT number is invalid."));
-    if (party.cf && !isValidCodiceFiscale(party.cf)) e.push(t("Codice fiscale del cliente non valido.", "Customer tax code is invalid."));
-    if (!/^\d{5}$/.test(party.cap)) e.push(t("CAP del cliente non valido.", "Customer postcode is invalid."));
+    if (!party.piva && !party.cf) e.push(t("il_cliente_deve_avere_partita_iva"));
+    if (party.piva && !isValidPartitaIva(party.piva)) e.push(t("partita_iva_del_cliente_non_valida"));
+    if (party.cf && !isValidCodiceFiscale(party.cf)) e.push(t("codice_fiscale_del_cliente_non_valido"));
+    if (!/^\d{5}$/.test(party.cap)) e.push(t("cap_del_cliente_non_valido"));
   }
-  if (!party.indirizzo || !party.comune) e.push(t("Indirizzo o comune del cliente mancanti.", "Customer address or town missing."));
-  if (party.codice_destinatario && !/^[A-Z0-9]{7}$/i.test(party.codice_destinatario)) e.push(t("Codice destinatario del cliente non valido (7 caratteri).", "Customer SDI recipient code is invalid (7 characters)."));
+  if (!party.indirizzo || !party.comune) e.push(t("indirizzo_o_comune_del_cliente_mancanti"));
+  if (party.codice_destinatario && !/^[A-Z0-9]{7}$/i.test(party.codice_destinatario)) e.push(t("codice_destinatario_del_cliente_non_valido"));
   for (const [i, l] of d.lines.entries()) {
-    if (!l.descrizione.trim()) e.push(t(`Riga ${i + 1}: descrizione mancante.`, `Line ${i + 1}: description missing.`));
-    if (l.aliquota_iva === 0 && !l.natura) e.push(t(`Riga ${i + 1}: con IVA 0% va indicata la natura (es. N2.2).`, `Line ${i + 1}: with 0% VAT you must choose the nature code (e.g. N2.2).`));
+    if (!l.descrizione.trim()) e.push(t("riga_descrizione_mancante", { v: i + 1 }));
+    if (l.aliquota_iva === 0 && !l.natura) e.push(t("riga_con_iva_0_va_indicata", { v: i + 1 }));
   }
-  if (d.tipo === "nota_credito" && !d.fattura_collegata) e.push(t("Indica la fattura a cui si riferisce la nota di credito.", "Enter the invoice this credit note refers to."));
+  if (d.tipo === "nota_credito" && !d.fattura_collegata) e.push(t("indica_la_fattura_a_cui_si"));
   return e;
 }
 

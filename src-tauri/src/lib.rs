@@ -9,6 +9,7 @@ mod telemetry;
 use auth::{User, UserInput};
 use base64::Engine;
 use config::{normalize_url, AppConfig, Mode};
+use i18n::{tr, trf};
 use serde::Serialize;
 use serde_json::{json, Value};
 use sqlx::SqlitePool;
@@ -20,7 +21,7 @@ use tokio::sync::Mutex;
 
 const MAX_AUTO_BACKUPS: usize = 15;
 /// Versione del testo di licenza/condizioni beta: se cambia, va accettato di nuovo.
-const EULA_VERSION: u32 = 1;
+const EULA_VERSION: u32 = 2;
 
 /// Dove sono i dati: database su questo PC oppure server remoto.
 enum Backend {
@@ -34,6 +35,7 @@ struct AppState {
     backend: Mutex<Backend>,
     user: Mutex<Option<User>>,
     server_error: Mutex<Option<String>>,
+    limiter: auth::Limiter,
 }
 
 type CmdResult<T> = Result<T, String>;
@@ -67,7 +69,10 @@ fn db_path(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
 
 /// Crea la cartella e controlla che si possa scrivere.
 fn ensure_writable(dir: &Path) -> CmdResult<()> {
-    let err = |e: std::io::Error| crate::i18n::tr(&format!("Non posso usare la cartella {}: {e}", dir.display()), &format!("Cannot use the folder {}: {e}", dir.display()));
+    let err = |e: std::io::Error| {
+        support::log("ERROR", &format!("Cartella {}: {e}", dir.display()));
+        trf("cartella_non_utilizzabile", "p", &dir.display().to_string())
+    };
     fs::create_dir_all(dir).map_err(err)?;
     let probe = dir.join(".prova-scrittura");
     fs::write(&probe, b"ok").map_err(err)?;
@@ -94,13 +99,13 @@ async fn remote_call(client: &reqwest::Client, url: &str, token: Option<&str>, m
     let res = req
         .send()
         .await
-        .map_err(|_| crate::i18n::tr(&format!("Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete."), &format!("Server unreachable ({url}). Check that the server PC is on and connected to the network.")))?;
+        .map_err(|_| trf("server_non_raggiungibile", "url", url))?;
     let status = res.status();
     let v: Value = res.json().await.unwrap_or(Value::Null);
     if status.is_success() {
         Ok(v)
     } else {
-        Err(v.get("error").and_then(|e| e.as_str()).unwrap_or(&crate::i18n::tr("Errore del server", "Server error")).to_string())
+        Err(v.get("error").and_then(|e| e.as_str()).map_or_else(|| tr("errore_del_server"), String::from))
     }
 }
 
@@ -124,13 +129,13 @@ async fn open_backend(app: &AppHandle, cfg: &AppConfig) -> CmdResult<(Backend, O
 }
 
 fn require_user(u: &Option<User>) -> CmdResult<User> {
-    u.clone().ok_or_else(|| crate::i18n::tr("Accesso richiesto.", "Login required."))
+    u.clone().ok_or_else(|| tr("accesso_richiesto"))
 }
 
 fn require_admin(u: &Option<User>) -> CmdResult<User> {
     let u = require_user(u)?;
     if !u.is_admin() {
-        return Err(crate::i18n::tr("Operazione riservata agli amministratori.", "Administrators only."));
+        return Err(tr("solo_amministratori"));
     }
     Ok(u)
 }
@@ -202,7 +207,7 @@ async fn test_server(url: String) -> CmdResult<String> {
     let url = normalize_url(&url);
     let v = remote_call(&http_client(), &url, None, reqwest::Method::GET, "/api/ping", None).await?;
     if v.get("app").and_then(|a| a.as_str()) != Some("gestionale-base") {
-        return Err(crate::i18n::tr("All'indirizzo indicato non risponde un server Gestionale Base.", "No Basic Business Manager server answers at this address."));
+        return Err(tr("nessun_server"));
     }
     Ok(url)
 }
@@ -345,18 +350,10 @@ async fn set_install_stats(app: AppHandle, state: State<'_, AppState>, enabled: 
 
 // ---------- Lingua, log, assistenza, aggiornamenti ----------
 
-/// Titolo della finestra nella lingua attiva ("Basic Business Manager" è il nome inglese di Gestionale Base).
-fn set_window_title(app: &AppHandle) {
-    if let Some(w) = app.get_webview_window("main") {
-        let _ = w.set_title(&i18n::tr("Gestionale Base BETA · by wolmuti", "Basic Business Manager BETA · by wolmuti"));
-    }
-}
-
 #[tauri::command]
 async fn set_language(app: AppHandle, state: State<'_, AppState>, lang: String) -> CmdResult<()> {
-    let lang = if lang == "it" || lang == "en" { lang } else { String::new() };
+    let lang = i18n::known(&lang).unwrap_or("").to_string();
     i18n::set(if lang.is_empty() { i18n::system_lang() } else { &lang });
-    set_window_title(&app);
     let mut c = state.config.lock().await;
     if c.lang != lang {
         c.lang = lang;
@@ -400,10 +397,7 @@ async fn feedback_send(state: State<'_, AppState>, feedback: support::Feedback) 
     let mode = mode_name(&state.config.lock().await.mode);
     support::send(&feedback, mode).await.map_err(|e| {
         support::log("WARN", &format!("Invio segnalazione non riuscito: {e}"));
-        i18n::tr(
-            "Invio non riuscito (sei collegato a Internet?). Puoi inviarla con il tuo programma di posta.",
-            "Sending failed (are you online?). You can send it with your email program instead.",
-        )
+        tr("invio_non_riuscito")
     })
 }
 
@@ -424,9 +418,9 @@ async fn check_update() -> Option<support::UpdateInfo> {
 #[tauri::command]
 async fn create_first_admin(state: State<'_, AppState>, username: String, nome: String, password: String) -> CmdResult<User> {
     let backend = state.backend.lock().await;
-    let Backend::Local(pool) = &*backend else { return Err(crate::i18n::tr("Non disponibile in modalità client.", "Not available in client mode.")) };
+    let Backend::Local(pool) = &*backend else { return Err(tr("non_da_postazione")) };
     if auth::count_users(pool).await? > 0 {
-        return Err(crate::i18n::tr("Esiste già un amministratore.", "An administrator already exists."));
+        return Err(tr("amministratore_esistente"));
     }
     let input = UserInput { id: None, username: username.clone(), nome, ruolo: "amministratore".into(), attivo: true, password: Some(password.clone()) };
     auth::save_user(pool, input).await?;
@@ -439,8 +433,13 @@ async fn create_first_admin(state: State<'_, AppState>, username: String, nome: 
 async fn login(state: State<'_, AppState>, username: String, password: String) -> CmdResult<User> {
     let mut backend = state.backend.lock().await;
     let user = match &mut *backend {
-        Backend::None => return Err(crate::i18n::tr("Configurazione non completata.", "Setup not completed.")),
-        Backend::Local(pool) => auth::login(pool, &username, &password).await?,
+        Backend::None => return Err(tr("configurazione_incompleta")),
+        Backend::Local(pool) => {
+            state.limiter.attempt("locale", &username)?;
+            let u = auth::login(pool, &username, &password).await?;
+            state.limiter.success("locale", &username);
+            u
+        }
         Backend::Remote { url, token, client } => {
             let v = remote_call(client, url, None, reqwest::Method::POST, "/api/login", Some(json!({ "username": username, "password": password }))).await?;
             *token = v.get("token").and_then(|t| t.as_str()).map(String::from);
@@ -474,7 +473,7 @@ where
     let (pool, remote) = {
         let backend = state.backend.lock().await;
         match &*backend {
-            Backend::None => return Err(crate::i18n::tr("Configurazione non completata.", "Setup not completed.")),
+            Backend::None => return Err(tr("configurazione_incompleta")),
             Backend::Local(p) => (Some(p.clone()), None),
             Backend::Remote { url, token, client } => (None, Some((url.clone(), token.clone(), client.clone()))),
         }
@@ -489,16 +488,16 @@ where
 
 #[tauri::command]
 async fn db_select(state: State<'_, AppState>, sql: String, params: Vec<Value>) -> CmdResult<Vec<serde_json::Map<String, Value>>> {
-    require_user(&*state.user.lock().await)?;
-    db::guard_sql(&sql)?;
+    let u = require_user(&*state.user.lock().await)?;
+    db::guard_sql(&sql, db::Access::Read, u.is_admin())?;
     let body = json!({ "sql": sql, "params": params });
     with_backend(&state, |p| async move { db::select(&p, &sql, &params).await }, "/api/select", body).await
 }
 
 #[tauri::command]
 async fn db_execute(state: State<'_, AppState>, sql: String, params: Vec<Value>) -> CmdResult<Value> {
-    require_user(&*state.user.lock().await)?;
-    db::guard_sql(&sql)?;
+    let u = require_user(&*state.user.lock().await)?;
+    db::guard_sql(&sql, db::Access::Write, u.is_admin())?;
     let body = json!({ "sql": sql, "params": params });
     with_backend(&state, |p| async move { db::execute(&p, &sql, &params).await.map(|r| json!(r)) }, "/api/execute", body).await
 }
@@ -513,7 +512,7 @@ where
 {
     let backend = state.backend.lock().await;
     match &*backend {
-        Backend::None => Err(crate::i18n::tr("Configurazione non completata.", "Setup not completed.")),
+        Backend::None => Err(tr("configurazione_incompleta")),
         Backend::Local(p) => {
             let p = p.clone();
             drop(backend);
@@ -565,15 +564,28 @@ async fn change_password(state: State<'_, AppState>, old: String, new: String) -
 // ---------- File, stampa, backup ----------
 
 #[tauri::command]
-fn write_text_file(path: String, contents: String) -> CmdResult<()> {
-    fs::write(&path, contents).map_err(|e| crate::i18n::tr(&format!("Impossibile scrivere {path}: {e}"), &format!("Cannot write {path}: {e}")))
+async fn write_text_file(state: State<'_, AppState>, path: String, contents: String) -> CmdResult<()> {
+    require_user(&*state.user.lock().await)?;
+    fs::write(&path, contents).map_err(|e| {
+        support::log("ERROR", &format!("Scrittura di {path}: {e}"));
+        trf("file_non_scrivibile", "p", &path)
+    })
 }
 
+/// Logo aziendale: solo file immagine.
 #[tauri::command]
-fn read_file_base64(path: String) -> CmdResult<String> {
-    let bytes = fs::read(&path).map_err(|e| crate::i18n::tr(&format!("Impossibile leggere {path}: {e}"), &format!("Cannot read {path}: {e}")))?;
+async fn read_file_base64(state: State<'_, AppState>, path: String) -> CmdResult<String> {
+    require_user(&*state.user.lock().await)?;
+    let ext = Path::new(&path).extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    if !["png", "jpg", "jpeg", "svg", "webp"].contains(&ext.as_str()) {
+        return Err(tr("file_non_immagine"));
+    }
+    let bytes = fs::read(&path).map_err(|e| {
+        support::log("ERROR", &format!("Lettura di {path}: {e}"));
+        trf("file_non_leggibile", "p", &path)
+    })?;
     if bytes.len() > 2 * 1024 * 1024 {
-        return Err(crate::i18n::tr("Il file è troppo grande (massimo 2 MB).", "The file is too large (max 2 MB)."));
+        return Err(tr("file_troppo_grande"));
     }
     Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
@@ -592,19 +604,25 @@ fn backup_folder(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
 async fn local_pool(state: &State<'_, AppState>) -> CmdResult<SqlitePool> {
     match &*state.backend.lock().await {
         Backend::Local(p) => Ok(p.clone()),
-        _ => Err(crate::i18n::tr("Il backup si fa sul PC server.", "Backups are made on the server PC.")),
+        _ => Err(tr("backup_sul_server")),
     }
-}
-
-async fn vacuum_into(pool: &SqlitePool, path: &str) -> CmdResult<()> {
-    let _ = fs::remove_file(path);
-    db::execute(pool, "VACUUM INTO ?", &[Value::from(path)]).await.map(|_| ())
 }
 
 #[tauri::command]
 async fn backup_to(state: State<'_, AppState>, path: String) -> CmdResult<()> {
     require_admin(&*state.user.lock().await)?;
-    vacuum_into(&local_pool(&state).await?, &path).await
+    db::copy_to(&local_pool(&state).await?, Path::new(&path)).await
+}
+
+/// Copia dei dati prima di installare una nuova versione, per poter tornare indietro.
+/// Su una postazione collegata a un server non c'è nulla da copiare.
+#[tauri::command]
+async fn backup_before_update(app: AppHandle, state: State<'_, AppState>) -> CmdResult<()> {
+    let Ok(pool) = local_pool(&state).await else { return Ok(()) };
+    let dir = backup_folder(&app, &*state.config.lock().await)?;
+    db::copy_to(&pool, &dir.join(format!("prima-dell-aggiornamento-{}.db", env!("CARGO_PKG_VERSION")))).await?;
+    support::log("INFO", "Copia dei dati prima dell'aggiornamento");
+    Ok(())
 }
 
 /// Backup automatico giornaliero (solo PC locale o server); conserva gli ultimi 15.
@@ -616,7 +634,7 @@ async fn auto_backup(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Op
     let mut files: Vec<PathBuf> = fs::read_dir(&dir)
         .map_err(|e| e.to_string())?
         .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "db"))
+        .filter(|p| p.extension().is_some_and(|x| x == "db") && p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("gestionale-")))
         .collect();
     if files.iter().any(|f| f.file_name().is_some_and(|n| n.to_string_lossy().contains(&today))) {
         return Ok(None);
@@ -625,9 +643,9 @@ async fn auto_backup(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Op
     while files.len() >= MAX_AUTO_BACKUPS {
         let _ = fs::remove_file(files.remove(0));
     }
-    let target = dir.join(format!("gestionale-{today}.db")).to_string_lossy().into_owned();
-    vacuum_into(&pool, &target).await?;
-    Ok(Some(target))
+    let target = dir.join(format!("gestionale-{today}.db"));
+    db::copy_to(&pool, &target).await?;
+    Ok(Some(target.to_string_lossy().into_owned()))
 }
 
 /// Data di oggi AAAA-MM-GG.
@@ -673,9 +691,9 @@ async fn move_data(app: AppHandle, state: State<'_, AppState>, target: String) -
     ensure_writable(&new)?;
     let new_db = new.join(db::DB_FILE);
     if new_db.exists() {
-        return Err(crate::i18n::tr("Nella cartella scelta c'è già un archivio del gestionale: scegli una cartella vuota.", "The selected folder already contains a program archive: choose an empty folder."));
+        return Err(tr("archivio_gia_presente"));
     }
-    vacuum_into(&pool, &new_db.to_string_lossy()).await?;
+    db::copy_to(&pool, &new_db).await?;
     let old_backup = old.join("backup");
     if let Ok(entries) = fs::read_dir(&old_backup) {
         let dest = new.join("backup");
@@ -695,7 +713,7 @@ async fn restore_db(app: AppHandle, state: State<'_, AppState>, source: String) 
     require_admin(&*state.user.lock().await)?;
     let bytes = fs::read(&source).map_err(|e| e.to_string())?;
     if !bytes.starts_with(b"SQLite format 3\0") {
-        return Err(crate::i18n::tr("Il file scelto non è un backup valido.", "The selected file is not a valid backup."));
+        return Err(tr("backup_non_valido"));
     }
     let pool = local_pool(&state).await?;
     pool.close().await;
@@ -732,7 +750,6 @@ pub fn run() {
                 let _ = cfg.save(&cfg_dir);
             }
             i18n::set(if cfg.lang.is_empty() { i18n::system_lang() } else { &cfg.lang });
-            set_window_title(&handle);
             let (backend, server_error) = tauri::async_runtime::block_on(open_backend(&handle, &cfg))
                 .unwrap_or_else(|e| (Backend::None, Some(e)));
             app.manage(AppState {
@@ -740,6 +757,7 @@ pub fn run() {
                 backend: Mutex::new(backend),
                 user: Mutex::new(None),
                 server_error: Mutex::new(server_error),
+                limiter: auth::Limiter::default(),
             });
             tauri::async_runtime::spawn(daily_ping(handle.clone()));
             tauri::async_runtime::spawn(install_event(handle.clone()));
@@ -772,6 +790,7 @@ pub fn run() {
             read_file_base64,
             print_window,
             backup_to,
+            backup_before_update,
             auto_backup,
             backup_dir,
             move_data,

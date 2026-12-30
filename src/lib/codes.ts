@@ -1,27 +1,27 @@
-import { t } from "../i18n";
+import { t, tIt } from "../i18n";
 
 // Tabelle dei codici FatturaPA (specifiche tecniche AdE, schema FPR12).
 export const REGIMI_FISCALI: Record<string, string> = {
-  RF01: t("Ordinario", "Ordinary"),
-  RF02: t("Contribuenti minimi", "Minimum taxpayers"),
-  RF04: t("Agricoltura e attività connesse e pesca", "Agriculture and fishing"),
-  RF05: t("Vendita sali e tabacchi", "Sale of salt and tobacco"),
-  RF06: t("Commercio fiammiferi", "Match trade"),
-  RF07: t("Editoria", "Publishing"),
-  RF08: t("Gestione servizi telefonia pubblica", "Public telephony services"),
-  RF09: t("Rivendita documenti di trasporto pubblico e di sosta", "Resale of public transport and parking documents"),
-  RF10: t("Intrattenimenti, giochi e altre attività", "Entertainment, gaming and other activities"),
-  RF11: t("Agenzie viaggi e turismo", "Travel and tourism agencies"),
-  RF12: t("Agriturismo", "Farm holidays"),
-  RF13: t("Vendite a domicilio", "Door-to-door sales"),
-  RF14: t("Rivendita beni usati, oggetti d'arte, antiquariato", "Resale of used goods, art, antiques"),
-  RF15: t("Agenzie di vendite all'asta di oggetti d'arte", "Art auction agencies"),
-  RF16: t("IVA per cassa P.A.", "Cash accounting VAT (public administration)"),
-  RF17: t("IVA per cassa", "Cash accounting VAT"),
-  RF18: t("Altro", "Other"),
-  RF19: t("Regime forfettario", "Flat-rate scheme (forfettario)"),
-  RF20: t("Regime transfrontaliero di franchigia IVA", "Cross-border VAT exemption scheme"),
-  RF21: t("Regime forfettario ODV e APS, art. 86 D.Lgs. 117/2017 (dall'11/01/2027)", "Flat-rate scheme for ODV/APS non-profits (from 11/01/2027)"),
+  RF01: t("ordinario"),
+  RF02: t("contribuenti_minimi"),
+  RF04: t("agricoltura_e_attivita_connesse_e_pesca"),
+  RF05: t("vendita_sali_e_tabacchi"),
+  RF06: t("commercio_fiammiferi"),
+  RF07: t("editoria"),
+  RF08: t("gestione_servizi_telefonia_pubblica"),
+  RF09: t("rivendita_documenti_di_trasporto_pubblico_e"),
+  RF10: t("intrattenimenti_giochi_e_altre_attivita"),
+  RF11: t("agenzie_viaggi_e_turismo"),
+  RF12: t("agriturismo"),
+  RF13: t("vendite_a_domicilio"),
+  RF14: t("rivendita_beni_usati_oggetti_d_arte"),
+  RF15: t("agenzie_di_vendite_all_asta_di"),
+  RF16: t("iva_per_cassa_p_a"),
+  RF17: t("iva_per_cassa"),
+  RF18: t("altro"),
+  RF19: t("regime_forfettario"),
+  RF20: t("regime_transfrontaliero_di_franchigia_iva"),
+  RF21: t("regime_forfettario_odv_e_aps_art"),
 };
 
 /** Regimi senza IVA in fattura: le righe nuove partono con natura N2.2. */
@@ -33,27 +33,27 @@ export const DATA_TESTO_UNICO_IVA = "2027-01-01";
 export const DATA_SPECIFICHE_1_10 = "2027-01-11";
 
 export const NATURE: Record<string, string> = {
-  N1: t("Escluse (art. 29 T.U. IVA, già art. 15)", "Excluded (art. 29 VAT code, formerly art. 15)"),
-  "N2.1": t("Non soggette - fuori campo per territorialità (già artt. da 7 a 7-septies)", "Not subject - outside Italian territory (formerly arts. 7 to 7-septies)"),
-  "N2.2": t("Non soggette - altri casi (es. forfettari)", "Not subject - other cases (e.g. flat-rate)"),
-  "N3.1": t("Non imponibili - esportazioni", "Non-taxable - exports"),
-  "N3.2": t("Non imponibili - cessioni intracomunitarie", "Non-taxable - intra-EU supplies"),
-  "N3.3": t("Non imponibili - cessioni verso San Marino", "Non-taxable - supplies to San Marino"),
-  "N3.4": t("Non imponibili - operazioni assimilate alle esportazioni", "Non-taxable - transactions treated as exports"),
-  "N3.5": t("Non imponibili - a seguito di dichiarazioni d'intento", "Non-taxable - declarations of intent"),
-  "N3.6": t("Non imponibili - altre operazioni", "Non-taxable - other transactions"),
-  N4: t("Esenti", "Exempt"),
-  N5: t("Regime del margine / IVA non esposta", "Margin scheme / VAT not shown"),
-  "N6.1": t("Reverse charge - rottami", "Reverse charge - scrap"),
-  "N6.2": t("Reverse charge - oro e argento", "Reverse charge - gold and silver"),
-  "N6.3": t("Reverse charge - subappalto edilizia", "Reverse charge - construction subcontracting"),
-  "N6.4": t("Reverse charge - cessione fabbricati", "Reverse charge - sale of buildings"),
-  "N6.5": t("Reverse charge - telefoni cellulari", "Reverse charge - mobile phones"),
-  "N6.6": t("Reverse charge - prodotti elettronici", "Reverse charge - electronic products"),
-  "N6.7": t("Reverse charge - comparto edile e settori connessi", "Reverse charge - construction and related sectors"),
-  "N6.8": t("Reverse charge - settore energetico", "Reverse charge - energy sector"),
-  "N6.9": t("Reverse charge - altri casi", "Reverse charge - other cases"),
-  N7: t("IVA assolta in altro stato UE", "VAT paid in another EU state"),
+  N1: t("escluse_art_29_t_u_iva"),
+  "N2.1": t("non_soggette_fuori_campo_per_territorialita"),
+  "N2.2": t("non_soggette_altri_casi_es_forfettari"),
+  "N3.1": t("non_imponibili_esportazioni"),
+  "N3.2": t("non_imponibili_cessioni_intracomunitarie"),
+  "N3.3": t("non_imponibili_cessioni_verso_san_marino"),
+  "N3.4": t("non_imponibili_operazioni_assimilate_alle_esportazioni"),
+  "N3.5": t("non_imponibili_a_seguito_di_dichiarazioni"),
+  "N3.6": t("non_imponibili_altre_operazioni"),
+  N4: t("esenti"),
+  N5: t("regime_del_margine_iva_non_esposta"),
+  "N6.1": t("reverse_charge_rottami"),
+  "N6.2": t("reverse_charge_oro_e_argento"),
+  "N6.3": t("reverse_charge_subappalto_edilizia"),
+  "N6.4": t("reverse_charge_cessione_fabbricati"),
+  "N6.5": t("reverse_charge_telefoni_cellulari"),
+  "N6.6": t("reverse_charge_prodotti_elettronici"),
+  "N6.7": t("reverse_charge_comparto_edile_e_settori"),
+  "N6.8": t("reverse_charge_settore_energetico"),
+  "N6.9": t("reverse_charge_altri_casi"),
+  N7: t("iva_assolta_in_altro_stato_ue"),
 };
 
 /** Descrizioni in italiano usate nell'XML FatturaPA, con i riferimenti in vigore fino al 31/12/2026. */
@@ -103,44 +103,50 @@ export function notaForfettario(regime: string, data: string): string {
         "Operazione senza applicazione dell'IVA e non soggetta a ritenuta d'acconto.";
 }
 
-export const MODALITA_PAGAMENTO: Record<string, string> = {
-  MP01: t("Contanti", "Cash"),
-  MP02: t("Assegno", "Cheque"),
-  MP03: t("Assegno circolare", "Banker's draft"),
-  MP05: t("Bonifico", "Bank transfer"),
-  MP08: t("Carta di pagamento", "Payment card"),
-  MP12: t("RIBA", "RIBA"),
-  MP19: t("SEPA Direct Debit", "SEPA Direct Debit"),
-  MP23: t("PagoPA", "PagoPA"),
-};
+const modalita = (t: typeof tIt): Record<string, string> => ({
+  MP01: t("contanti"),
+  MP02: t("assegno"),
+  MP03: t("assegno_circolare"),
+  MP05: t("bonifico"),
+  MP08: t("carta_di_pagamento"),
+  MP12: t("riba"),
+  MP19: t("sepa_direct_debit"),
+  MP23: t("pagopa"),
+});
+export const MODALITA_PAGAMENTO = modalita(t);
+/** In italiano, per i documenti stampati. */
+export const MODALITA_PAGAMENTO_IT = modalita(tIt);
 
 export const ALIQUOTE_IVA = [22, 10, 5, 4, 0];
 
-export const TIPI_DOCUMENTO: Record<TipoDocumento, { label: string; plurale: string; nuovo: string }> = {
-  preventivo: { label: t("Preventivo", "Quote"), plurale: t("Preventivi", "Quotes"), nuovo: t("Nuovo preventivo", "New quote") },
-  ddt: { label: t("DDT", "Delivery note"), plurale: t("DDT", "Delivery notes"), nuovo: t("Nuovo DDT", "New delivery note") },
-  fattura: { label: t("Fattura", "Invoice"), plurale: t("Fatture", "Invoices"), nuovo: t("Nuova fattura", "New invoice") },
-  nota_credito: { label: t("Nota di credito", "Credit note"), plurale: t("Note di credito", "Credit notes"), nuovo: t("Nuova nota di credito", "New credit note") },
-};
+const tipi = (t: typeof tIt): Record<TipoDocumento, { label: string; plurale: string; nuovo: string }> => ({
+  preventivo: { label: t("preventivo"), plurale: t("preventivi"), nuovo: t("nuovo_preventivo") },
+  ddt: { label: t("ddt_2"), plurale: t("ddt"), nuovo: t("nuovo_ddt") },
+  fattura: { label: t("fattura"), plurale: t("fatture"), nuovo: t("nuova_fattura") },
+  nota_credito: { label: t("nota_di_credito"), plurale: t("note_di_credito"), nuovo: t("nuova_nota_di_credito") },
+});
+export const TIPI_DOCUMENTO = tipi(t);
+/** In italiano, per i documenti stampati e i dati salvati. */
+export const TIPI_DOCUMENTO_IT = tipi(tIt);
 
 export type TipoDocumento = "preventivo" | "ddt" | "fattura" | "nota_credito";
 
 export const STATI_SDI: Record<string, string> = {
-  "": t("Non generata", "Not generated"),
-  generata: t("XML generato", "XML generated"),
-  inviata: t("Inviata", "Sent"),
-  consegnata: t("Consegnata", "Delivered"),
-  scartata: t("Scartata", "Rejected"),
+  "": t("non_generata"),
+  generata: t("xml_generato"),
+  inviata: t("inviata"),
+  consegnata: t("consegnata"),
+  scartata: t("scartata"),
 };
 
 /** Etichetta e colore dello stato di un documento. */
 export const STATI_DOCUMENTO: Record<string, [string, "" | "ok" | "warn" | "danger"]> = {
-  bozza: [t("aperto", "open"), ""],
-  inviato: [t("inviato", "sent"), "warn"],
-  accettato: [t("accettato", "accepted"), "ok"],
-  rifiutato: [t("rifiutato", "rejected"), "danger"],
-  evaso: [t("evaso", "fulfilled"), "ok"],
-  emesso: [t("emesso", "issued"), ""],
-  emessa: [t("emessa", "issued"), "warn"],
-  pagata: [t("pagata", "paid"), "ok"],
+  bozza: [t("aperto"), ""],
+  inviato: [t("inviato"), "warn"],
+  accettato: [t("accettato"), "ok"],
+  rifiutato: [t("rifiutato"), "danger"],
+  evaso: [t("evaso"), "ok"],
+  emesso: [t("emesso"), ""],
+  emessa: [t("emessa"), "warn"],
+  pagata: [t("pagata"), "ok"],
 };

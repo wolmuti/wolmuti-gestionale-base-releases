@@ -13,60 +13,60 @@ export default function Parties({ tipo }: { tipo: "cliente" | "fornitore" }) {
   const [list, reload, loadErr] = useLoad(() => listParties(tipo, search), [tipo, search]);
   const [edit, setEdit] = useState<Party | null>(null);
   const [error, setError] = useState("");
-  const titolo = tipo === "cliente" ? t("Clienti", "Customers") : t("Fornitori", "Suppliers");
+  const titolo = tipo === "cliente" ? t("clienti") : t("fornitori");
 
   const exportCsv = async () => {
     if (!list) return;
     await saveTextFile(`${titolo.toLowerCase()}.csv`, toCsv(list as never, [
-      { key: "denominazione", label: t("Ragione sociale", "Company name") }, { key: "nome", label: t("Nome", "First name") }, { key: "cognome", label: t("Cognome", "Last name") },
-      { key: "piva", label: t("Partita IVA", "VAT number") }, { key: "cf", label: t("Codice fiscale", "Tax code") }, { key: "indirizzo", label: t("Indirizzo", "Address") },
-      { key: "cap", label: t("CAP", "Postcode") }, { key: "comune", label: t("Comune", "Town") }, { key: "provincia", label: t("Provincia", "Province") },
-      { key: "codice_destinatario", label: t("Codice SDI", "SDI code") }, { key: "pec", label: "PEC" }, { key: "email", label: "Email" },
-      { key: "telefono", label: t("Telefono", "Phone") },
+      { key: "denominazione", label: t("ragione_sociale") }, { key: "nome", label: t("nome_2") }, { key: "cognome", label: t("cognome") },
+      { key: "piva", label: t("partita_iva") }, { key: "cf", label: t("codice_fiscale") }, { key: "indirizzo", label: t("indirizzo") },
+      { key: "cap", label: t("cap") }, { key: "comune", label: t("comune") }, { key: "provincia", label: t("provincia") },
+      { key: "codice_destinatario", label: t("codice_sdi") }, { key: "pec", label: "PEC" }, { key: "email", label: t("email") },
+      { key: "telefono", label: t("telefono") },
     ]), { name: "CSV", extensions: ["csv"] });
   };
 
   if (edit)
-    return <PartyForm party={edit} titolo={titolo} onClose={() => (setEdit(null), reload())} />;
+    return <PartyForm party={edit} tipo={tipo} onClose={() => (setEdit(null), reload())} />;
 
   return (
     <>
       <h1>{titolo}</h1>
       <ErrorBox error={error || loadErr} />
       <div className="toolbar">
-        <input style={{ maxWidth: 320 }} placeholder={t("Cerca per nome, P.IVA, comune…", "Search by name, VAT no., town…")} value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input style={{ maxWidth: 320 }} aria-label={t("cerca_per_nome_p_iva_comune")} placeholder={t("cerca_per_nome_p_iva_comune")} value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="spacer" />
-        <button onClick={exportCsv}>{t("Esporta CSV", "Export CSV")}</button>
-        <button className="primary" onClick={() => setEdit(emptyParty(tipo))}>{tipo === "cliente" ? t("+ Nuovo cliente", "+ New customer") : t("+ Nuovo fornitore", "+ New supplier")}</button>
+        <button onClick={exportCsv}>{t("esporta_csv")}</button>
+        <button className="primary" onClick={() => setEdit(emptyParty(tipo))}>{tipo === "cliente" ? t("nuovo_cliente") : t("nuovo_fornitore")}</button>
       </div>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>{t("Nome", "Name")}</th><th>{t("P.IVA / CF", "VAT / Tax code")}</th><th>{t("Comune", "Town")}</th><th>{t("Contatti", "Contacts")}</th><th /></tr></thead>
+          <thead><tr><th>{t("nome")}</th><th>{t("p_iva_cf")}</th><th>{t("comune")}</th><th>{t("contatti")}</th><th /></tr></thead>
           <tbody>
             {list?.map((p) => (
               <tr key={p.id} className="clickable" onClick={() => setEdit(p)}>
-                <td><strong>{partyName(p)}</strong>{p.tipo === "entrambi" && <span className="badge" style={{ marginLeft: 6 }}>{t("cliente e fornitore", "customer and supplier")}</span>}</td>
+                <td><button className="link"><strong>{partyName(p)}</strong></button>{p.tipo === "entrambi" && <span className="badge" style={{ marginLeft: 6 }}>{t("cliente_e_fornitore")}</span>}</td>
                 <td>{p.piva || p.cf}</td>
                 <td>{p.comune}{p.provincia && ` (${p.provincia})`}</td>
                 <td className="muted">{p.email || p.pec || p.telefono}</td>
                 <td className="num">
                   <button className="small danger" onClick={async (e) => {
                     e.stopPropagation();
-                    if (!(await confirmAsk(t(`Eliminare ${partyName(p)}?`, `Delete ${partyName(p)}?`)))) return;
+                    if (!(await confirmAsk(t("eliminare_2", { p: partyName(p) })))) return;
                     try { await deleteParty(p.id!); reload(); } catch (err) { setError(errMsg(err)); }
-                  }}>{t("Elimina", "Delete")}</button>
+                  }}>{t("elimina")}</button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {list?.length === 0 && <div className="empty">{tipo === "cliente" ? t("Nessun cliente trovato.", "No customers found.") : t("Nessun fornitore trovato.", "No suppliers found.")}</div>}
+        {list?.length === 0 && <div className="empty">{tipo === "cliente" ? t("nessun_cliente_trovato") : t("nessun_fornitore_trovato")}</div>}
       </div>
     </>
   );
 }
 
-function PartyForm({ party, titolo, onClose }: { party: Party; titolo: string; onClose: () => void }) {
+function PartyForm({ party, tipo, onClose }: { party: Party; tipo: "cliente" | "fornitore"; onClose: () => void }) {
   const [p, setP] = useState(party);
   const [error, setError] = useState("");
   const set = (k: keyof Party) => (v: string) => setP({ ...p, [k]: k === "giorni_pagamento" ? Number(v) : v });
@@ -74,12 +74,12 @@ function PartyForm({ party, titolo, onClose }: { party: Party; titolo: string; o
 
   const save = async () => {
     const errs: string[] = [];
-    if (!p.denominazione && !(p.nome && p.cognome)) errs.push(t("Inserisci la ragione sociale oppure nome e cognome.", "Enter a company name or first and last name."));
-    if (!estero && p.piva && !isValidPartitaIva(p.piva)) errs.push(t("Partita IVA non valida.", "Invalid VAT number."));
-    if (!estero && p.cf && !isValidCodiceFiscale(p.cf)) errs.push(t("Codice fiscale non valido.", "Invalid tax code."));
-    if (p.codice_destinatario && !isValidCodiceDestinatario(p.codice_destinatario)) errs.push(t("Il codice destinatario SDI deve avere 7 caratteri.", "The SDI recipient code must be 7 characters."));
-    if (p.email && !isValidEmail(p.email)) errs.push(t("Email non valida.", "Invalid email."));
-    if (p.pec && !isValidEmail(p.pec)) errs.push(t("PEC non valida.", "Invalid PEC."));
+    if (!p.denominazione && !(p.nome && p.cognome)) errs.push(t("inserisci_la_ragione_sociale_oppure_nome"));
+    if (!estero && p.piva && !isValidPartitaIva(p.piva)) errs.push(t("partita_iva_non_valida"));
+    if (!estero && p.cf && !isValidCodiceFiscale(p.cf)) errs.push(t("codice_fiscale_non_valido"));
+    if (p.codice_destinatario && !isValidCodiceDestinatario(p.codice_destinatario)) errs.push(t("il_codice_destinatario_sdi_deve_avere"));
+    if (p.email && !isValidEmail(p.email)) errs.push(t("email_non_valida"));
+    if (p.pec && !isValidEmail(p.pec)) errs.push(t("pec_non_valida"));
     if (errs.length) return setError(errs.join("\n"));
     try {
       await saveParty({ ...p, codice_destinatario: p.codice_destinatario.toUpperCase(), cf: p.cf.toUpperCase(), provincia: p.provincia.toUpperCase() });
@@ -91,34 +91,34 @@ function PartyForm({ party, titolo, onClose }: { party: Party; titolo: string; o
 
   return (
     <>
-      <h1>{p.id ? partyName(p) : t(`Nuovo in ${titolo}`, `New in ${titolo}`)}</h1>
+      <h1>{p.id ? partyName(p) : tipo === "cliente" ? t("nuovo_cliente_2") : t("nuovo_fornitore_2")}</h1>
       <ErrorBox error={error} />
       <div className="panel">
         <div className="grid">
-          <Select label={t("Tipo", "Type")} value={p.tipo} onChange={set("tipo")} options={{ cliente: t("Cliente", "Customer"), fornitore: t("Fornitore", "Supplier"), entrambi: t("Cliente e fornitore", "Customer and supplier") }} />
-          <Field className="span2" label={t("Ragione sociale (aziende)", "Company name (businesses)")} value={p.denominazione} onChange={set("denominazione")} />
-          <Select label={t("Nazione", "Country")} value={p.nazione} onChange={set("nazione")} options={{ IT: t("Italia", "Italy"), SM: "San Marino", DE: t("Germania", "Germany"), FR: t("Francia", "France"), ES: t("Spagna", "Spain"), AT: "Austria", CH: t("Svizzera", "Switzerland"), GB: t("Regno Unito", "United Kingdom"), US: t("Stati Uniti", "United States"), ...(["IT", "SM", "DE", "FR", "ES", "AT", "CH", "GB", "US"].includes(p.nazione) ? {} : { [p.nazione]: p.nazione }) }} />
-          <Field label={t("Nome (privati)", "First name (individuals)")} value={p.nome} onChange={set("nome")} />
-          <Field label={t("Cognome (privati)", "Last name (individuals)")} value={p.cognome} onChange={set("cognome")} />
-          <Field label={t("Partita IVA", "VAT number")} value={p.piva} onChange={set("piva")} invalid={!estero && !!p.piva && !isValidPartitaIva(p.piva)} />
-          <Field label={t("Codice fiscale", "Tax code")} value={p.cf} onChange={set("cf")} invalid={!estero && !!p.cf && !isValidCodiceFiscale(p.cf)} />
-          <Field className="span2" label={t("Indirizzo", "Address")} value={p.indirizzo} onChange={set("indirizzo")} />
-          <Field label={t("CAP", "Postcode")} value={p.cap} onChange={set("cap")} maxLength={5} />
-          <Field label={t("Comune", "Town")} value={p.comune} onChange={set("comune")} />
-          <Field label={t("Provincia (sigla)", "Province (code)")} value={p.provincia} onChange={set("provincia")} maxLength={2} />
-          <Field label={t("Codice destinatario SDI", "SDI recipient code")} value={p.codice_destinatario} onChange={set("codice_destinatario")} maxLength={7} placeholder="0000000" />
+          <Select label={t("tipo")} value={p.tipo} onChange={set("tipo")} options={{ cliente: t("cliente"), fornitore: t("fornitore"), entrambi: t("cliente_e_fornitore_2") }} />
+          <Field className="span2" label={t("ragione_sociale_aziende")} value={p.denominazione} onChange={set("denominazione")} />
+          <Select label={t("nazione")} value={p.nazione} onChange={set("nazione")} options={{ IT: t("italia"), SM: "San Marino", DE: t("germania"), FR: t("francia"), ES: t("spagna"), AT: "Austria", CH: t("svizzera"), GB: t("regno_unito"), US: t("stati_uniti"), ...(["IT", "SM", "DE", "FR", "ES", "AT", "CH", "GB", "US"].includes(p.nazione) ? {} : { [p.nazione]: p.nazione }) }} />
+          <Field label={t("nome_privati")} value={p.nome} onChange={set("nome")} />
+          <Field label={t("cognome_privati")} value={p.cognome} onChange={set("cognome")} />
+          <Field label={t("partita_iva")} value={p.piva} onChange={set("piva")} invalid={!estero && !!p.piva && !isValidPartitaIva(p.piva)} />
+          <Field label={t("codice_fiscale")} value={p.cf} onChange={set("cf")} invalid={!estero && !!p.cf && !isValidCodiceFiscale(p.cf)} />
+          <Field className="span2" label={t("indirizzo")} value={p.indirizzo} onChange={set("indirizzo")} />
+          <Field label={t("cap")} value={p.cap} onChange={set("cap")} maxLength={5} />
+          <Field label={t("comune")} value={p.comune} onChange={set("comune")} />
+          <Field label={t("provincia_sigla")} value={p.provincia} onChange={set("provincia")} maxLength={2} />
+          <Field label={t("codice_destinatario_sdi")} value={p.codice_destinatario} onChange={set("codice_destinatario")} maxLength={7} placeholder="0000000" />
           <Field className="span2" label="PEC" value={p.pec} onChange={set("pec")} />
-          <Field label="Email" value={p.email} onChange={set("email")} />
-          <Field label={t("Telefono", "Phone")} value={p.telefono} onChange={set("telefono")} />
+          <Field label={t("email")} value={p.email} onChange={set("email")} />
+          <Field label={t("telefono")} value={p.telefono} onChange={set("telefono")} />
           <Field className="span2" label="IBAN" value={p.iban} onChange={set("iban")} />
-          <Select label={t("Pagamento predefinito", "Default payment")} value={p.modalita_pagamento} onChange={set("modalita_pagamento")} options={MODALITA_PAGAMENTO} />
-          <Field label={t("Giorni per il pagamento", "Payment days")} type="number" value={p.giorni_pagamento} onChange={set("giorni_pagamento")} />
-          <label className="field span4">{t("Note", "Notes")}<textarea rows={3} value={p.note} onChange={(e) => set("note")(e.target.value)} /></label>
+          <Select label={t("pagamento_predefinito")} value={p.modalita_pagamento} onChange={set("modalita_pagamento")} options={MODALITA_PAGAMENTO} />
+          <Field label={t("giorni_per_il_pagamento")} type="number" value={p.giorni_pagamento} onChange={set("giorni_pagamento")} />
+          <label className="field span4">{t("note")}<textarea rows={3} value={p.note} onChange={(e) => set("note")(e.target.value)} /></label>
         </div>
       </div>
       <div className="toolbar">
-        <button className="primary" onClick={save}>{t("Salva", "Save")}</button>
-        <button onClick={onClose}>{t("Annulla", "Cancel")}</button>
+        <button className="primary" onClick={save}>{t("salva")}</button>
+        <button onClick={onClose}>{t("annulla")}</button>
       </div>
     </>
   );

@@ -62,6 +62,10 @@ export const changePassword = (oldPw: string, newPw: string) => invoke<void>("ch
 export const setTelemetry = (enabled: boolean) => invoke<void>("set_telemetry", { enabled });
 export const acceptEula = (telemetryDaily: boolean) => invoke<void>("accept_eula", { telemetryDaily });
 export const setInstallStats = (enabled: boolean) => invoke<void>("set_install_stats", { enabled });
+export const closeApp = async () => {
+  const { exit } = await import("@tauri-apps/plugin-process");
+  await exit(0);
+};
 export const setLanguage = (lang: string) => invoke<void>("set_language", { lang });
 export const logWrite = (level: "error" | "warn" | "info", message: string) => invoke<void>("log_write", { level, message });
 export const logRead = () => invoke<string>("log_read");

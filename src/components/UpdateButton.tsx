@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { t } from "../i18n";
+import { paginaProgramma, t } from "../i18n";
 import { installUpdate } from "../lib/updater";
 import { errMsg } from "./ui";
 
 /** Pulsante «Aggiorna ora»: scarica e installa la nuova versione, poi riavvia. Se non si può, rimanda al sito. */
-export function UpdateButton({ pagina, label }: { pagina?: string; label?: string }) {
+export function UpdateButton({ label }: { label?: string }) {
   const [state, setState] = useState<"idle" | "busy" | "none" | "error">("idle");
   const [percent, setPercent] = useState<number | null>(null);
   const [error, setError] = useState("");
@@ -23,16 +23,16 @@ export function UpdateButton({ pagina, label }: { pagina?: string; label?: strin
 
   return (
     <span style={{ display: "inline-flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-      <button className="primary small" disabled={state === "busy"} onClick={run}>
+      <button className="small" disabled={state === "busy"} onClick={run}>
         {state === "busy"
-          ? percent === null ? t("Aggiornamento…", "Updating…") : t(`Download ${percent}%…`, `Downloading ${percent}%…`)
-          : label ?? t("Aggiorna ora", "Update now")}
+          ? percent === null ? t("aggiornamento") : t("download", { percent })
+          : label ?? t("aggiorna_ora")}
       </button>
-      {state === "none" && <span className="muted">{t("Hai già la versione più recente.", "You already have the latest version.")}</span>}
+      {state === "none" && <span className="muted">{t("hai_gia_la_versione_piu_recente")}</span>}
       {state === "error" && (
-        <span className="muted">
-          {t("Aggiornamento automatico non riuscito", "Automatic update failed")} ({error}).{" "}
-          {pagina && <a href={pagina} target="_blank" rel="noreferrer">{t("Scaricalo da wolmuti.com", "Download it from wolmuti.com")}</a>}
+        <span className="bad">
+          {t("aggiornamento_automatico_non_riuscito")} ({error}).{" "}
+          <a href={paginaProgramma()} target="_blank" rel="noreferrer">{t("scaricalo_da_wolmuti_com")}</a>
         </span>
       )}
     </span>

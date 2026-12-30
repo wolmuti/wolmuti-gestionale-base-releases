@@ -1,0 +1,54 @@
+{
+  "0.5.0-beta.1": {
+    "it": [
+      "Nuovo nome: Wolmuti Gestionale Base. I tuoi dati restano dove sono.",
+      "Cinque lingue: italiano, inglese, francese, portoghese e spagnolo.",
+      "Nuova grafica con tema chiaro e scuro, registro delle operazioni e guida rapida.",
+      "Esporta tutti i dati in un file JSON aperto.",
+      "Più sicurezza in rete: limite ai tentativi di accesso e controlli più severi sui permessi degli operatori.",
+      "Una copia dei dati prima di ogni aggiornamento.",
+      "Nuove condizioni d'uso, con il titolare del programma: vanno accettate di nuovo.",
+      "Se lavori in rete, aggiorna insieme il server e tutte le postazioni."
+    ],
+    "en": [
+      "New name: Wolmuti Gestionale Base. Your data stays where it is.",
+      "Five languages: Italian, English, French, Portuguese and Spanish.",
+      "New look with light and dark theme, operations log and quick guide.",
+      "Export all your data to an open JSON file.",
+      "Better network security: a limit on login attempts and stricter checks on operators' permissions.",
+      "A copy of the data before every update.",
+      "New terms of use naming the owner of the program: they must be accepted again.",
+      "If you work over a network, update the server and all workstations together."
+    ],
+    "fr": [
+      "Nouveau nom : Wolmuti Gestionale Base. Tes données restent où elles sont.",
+      "Cinq langues : italien, anglais, français, portugais et espagnol.",
+      "Nouvelle présentation avec thème clair et sombre, journal des opérations et guide rapide.",
+      "Exporte toutes les données dans un fichier JSON ouvert.",
+      "Réseau plus sûr : limite des tentatives de connexion et contrôles plus stricts des droits des opérateurs.",
+      "Une copie des données avant chaque mise à jour.",
+      "Nouvelles conditions d'utilisation, avec le titulaire du programme : il faut les accepter à nouveau.",
+      "Si tu travailles en réseau, mets à jour ensemble le serveur et tous les postes."
+    ],
+    "pt": [
+      "Novo nome: Wolmuti Gestionale Base. Os teus dados ficam onde estão.",
+      "Cinco idiomas: italiano, inglês, francês, português e espanhol.",
+      "Novo aspeto com tema claro e escuro, registo das operações e guia rápido.",
+      "Exporta todos os dados para um ficheiro JSON aberto.",
+      "Mais segurança em rede: limite de tentativas de acesso e controlos mais rigorosos das permissões dos operadores.",
+      "Uma cópia dos dados antes de cada atualização.",
+      "Novas condições de utilização, com o titular do programa: têm de ser aceites novamente.",
+      "Se trabalhas em rede, atualiza ao mesmo tempo o servidor e todos os postos."
+    ],
+    "es": [
+      "Nuevo nombre: Wolmuti Gestionale Base. Tus datos se quedan donde están.",
+      "Cinco idiomas: italiano, inglés, francés, portugués y español.",
+      "Nuevo aspecto con tema claro y oscuro, registro de operaciones y guía rápida.",
+      "Exporta todos los datos a un archivo JSON abierto.",
+      "Más seguridad en red: límite de intentos de acceso y controles más estrictos de los permisos de los operadores.",
+      "Una copia de los datos antes de cada actualización.",
+      "Nuevas condiciones de uso, con el titular del programa: hay que aceptarlas de nuevo.",
+      "Si trabajas en red, actualiza a la vez el servidor y todos los puestos."
+    ]
+  }
+}

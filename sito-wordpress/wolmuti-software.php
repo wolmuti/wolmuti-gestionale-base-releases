@@ -37,7 +37,7 @@ function wolmuti_sw_default_config() {
 			'nome_en'  => 'Basic Business Manager',
 			'versione' => '0.4.0-beta.2',
 			'data'     => '2026-12-21',
-			'repo'     => 'wolmuti/gestionale-base-releases',
+			'repo'     => 'wolmuti/wolmuti-gestionale-base-releases',
 			'tag'      => 'v0.4.0-beta.2',
 			'pagina'   => 'https://wolmuti.com/gestionale-base/',
 			'youtube_it' => 'https://youtu.be/z6w1X27iUWw',

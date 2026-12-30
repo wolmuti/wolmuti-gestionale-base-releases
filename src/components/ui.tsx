@@ -22,8 +22,10 @@ export function Field(props: {
         step={props.step}
         maxLength={props.maxLength}
         placeholder={props.placeholder}
+        aria-invalid={props.invalid || undefined}
         onChange={(e) => props.onChange(e.target.value)}
       />
+      {props.invalid && <span className="hint">× {t("valore_non_valido")}</span>}
     </label>
   );
 }
@@ -69,8 +71,8 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]): [T | undefine
   return [data, () => setTick((t) => t + 1), error];
 }
 
-export const ErrorBox = ({ error }: { error: string }) => (error ? <div className="error">{error}</div> : null);
-export const Notice = ({ children }: { children: ReactNode }) => (children ? <div className="notice">{children}</div> : null);
+export const ErrorBox = ({ error }: { error: string }) => (error ? <div className="error" role="alert">{error}</div> : null);
+export const Notice = ({ children }: { children: ReactNode }) => (children ? <div className="notice" role="status">{children}</div> : null);
 
 export const errMsg = (e: unknown) => {
   logError("Operazione non riuscita", e);
@@ -81,7 +83,7 @@ export const errMsg = (e: unknown) => {
 export async function confirmAsk(message: string): Promise<boolean> {
   if ("__TAURI_INTERNALS__" in window) {
     const { ask } = await import("@tauri-apps/plugin-dialog");
-    return ask(message, { title: t("Conferma", "Confirm"), kind: "warning", okLabel: t("Sì", "Yes"), cancelLabel: "No" });
+    return ask(message, { title: t("conferma"), kind: "warning", okLabel: t("si"), cancelLabel: t("no") });
   }
   return window.confirm(message);
 }

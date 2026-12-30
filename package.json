@@ -1,7 +1,7 @@
 {
   "name": "gestionale-base",
   "private": true,
-  "version": "0.4.0-beta.4",
+  "version": "0.5.0-beta.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -22,6 +22,8 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/montserrat": "^6.0.1",
     "@tauri-apps/cli": "^2",
     "@types/better-sqlite3": "^9.6.0",
     "@types/react": "^19.1.8",
