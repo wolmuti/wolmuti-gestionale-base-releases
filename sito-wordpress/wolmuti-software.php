@@ -33,8 +33,8 @@ const WOLMUTI_SW_SUPPORT = 'support@wolmuti.com';
 function wolmuti_sw_default_config() {
 	return [
 		'gestionale-base' => [
-			'nome'     => 'Gestionale Base',
-			'nome_en'  => 'Basic Business Manager',
+			'nome'     => 'Wolmuti Gestionale Base',
+			'nome_en'  => 'Wolmuti Gestionale Base',
 			'versione' => '0.4.0-beta.2',
 			'data'     => '2026-12-21',
 			'repo'     => 'wolmuti/wolmuti-gestionale-base-releases',
@@ -518,7 +518,7 @@ add_shortcode('wolmuti_download', function ($atts) {
 			.wolmuti-dl .wd-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 			.wolmuti-dl small{color:#667085}
 		</style>
-		<h2><?php echo esc_html($nome); ?> <span class="wd-beta">BETA</span> <small><?php echo esc_html($L('versione', 'version') . ' ' . $c['versione'] . ' · by wolmuti'); ?></small></h2>
+		<h2><?php echo esc_html($nome); ?> <span class="wd-beta">BETA</span> <small><?php echo esc_html($L('versione', 'version') . ' ' . $c['versione']); ?></small></h2>
 		<p><?php echo esc_html((!empty($c[$en ? 'descrizione_en' : 'descrizione_it']) ? $c[$en ? 'descrizione_en' : 'descrizione_it'] : $L(
 			'Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano e inglese.',
 			'Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian and English.'
