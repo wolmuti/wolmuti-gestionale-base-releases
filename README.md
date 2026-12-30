@@ -5,10 +5,10 @@ Installers of **Gestionale Base**, the free management software for micro and sm
 
 **Scarica dal sito / Download from: https://wolmuti.com/it/gestionale-base/**
 
-I file di ogni versione sono nelle [Releases](../../releases). / Each version's files are in [Releases](../../releases).
+I file della versione attuale sono nella cartella [`v0.4.0-beta.4`](v0.4.0-beta.4). / The current version's files are in the [`v0.4.0-beta.4`](v0.4.0-beta.4) folder.
 
-> **BETA**: versione di prova gratuita, fornita senza garanzie; può contenere errori. Il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale. Licenza e condizioni nel file `LICENZA-LICENSE.txt` di ogni release e al primo avvio.
+> **BETA**: versione di prova gratuita, fornita senza garanzie; può contenere errori. Il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale. Licenza e condizioni nel file `LICENZA-LICENSE.txt` dentro ogni file `.zip` e al primo avvio.
 >
-> **BETA**: free test version, provided without warranty; it may contain bugs. The program is not digitally signed yet: signing will come with the official release. License and terms in each release's `LICENZA-LICENSE.txt` and on first launch.
+> **BETA**: free test version, provided without warranty; it may contain bugs. The program is not digitally signed yet: signing will come with the official release. License and terms in `LICENZA-LICENSE.txt` inside each `.zip` file and on first launch.
 
 Assistenza / Support: support@wolmuti.com
