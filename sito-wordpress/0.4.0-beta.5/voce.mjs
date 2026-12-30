@@ -51,5 +51,5 @@ const voce = {
     "darwin-x86_64": agg(P + "macos_universal.app.tar.gz"),
   },
 };
-if (process.argv[4] === "senza-firma") voce.aggiornamento = {};
+if (process.argv[4] === "senza-firma") voce.aggiornamento = [];
 console.log(JSON.stringify(voce, null, 1));
