@@ -1,5 +1,6 @@
 // Prepara la voce "gestionale-base" di Software wolmuti dai file della cartella v<versione>.
-// Uso: node voce.mjs <cartella con installer, .sig e manuali> > voce.json
+// Uso: node voce.mjs <cartella con installer, .sig e manuali> <data> [senza-firma] > voce.json
+// Con "senza-firma" il sito pubblica i file ma non propone l'aggiornamento automatico.
 import { readdirSync, readFileSync } from "node:fs";
 const V = "0.4.0-beta.5", P = `WolmutiGestionaleBase_${V}_`, dir = process.argv[2];
 const presenti = new Set(readdirSync(dir));
@@ -9,7 +10,7 @@ const f = (os, nome, it, en, extra = {}) => {
 };
 const m = (lingua, nome, testo) => f("manuale", nome, testo, testo, { lingua });
 const M = `Wolmuti-Gestionale-Base-${V}-`;
-const agg = (nome) => ({ file: nome, sig: readFileSync(`${dir}/${nome}.sig`, "utf8").trim() });
+const agg = (nome) => process.argv[4] === "senza-firma" ? null : ({ file: nome, sig: readFileSync(`${dir}/${nome}.sig`, "utf8").trim() });
 const corpo = {
   it: "Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano, inglese, francese, portoghese e spagnolo.",
   en: "Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian, English, French, Portuguese and Spanish.",
@@ -50,4 +51,5 @@ const voce = {
     "darwin-x86_64": agg(P + "macos_universal.app.tar.gz"),
   },
 };
+if (process.argv[4] === "senza-firma") voce.aggiornamento = {};
 console.log(JSON.stringify(voce, null, 1));
