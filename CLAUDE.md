@@ -3,6 +3,7 @@
 Gestionale desktop per micro imprese italiane (Tauri 2, React/TypeScript, Rust, SQLite). Con Alex si parla in italiano.
 
 ## Regole
+- La repository è pubblica: niente chiavi, dati personali o di clienti nei commit. Note di sviluppo in `SVILUPPO.md`; `README.md` è per chi scarica. Le cartelle `v*` contengono i file già pubblicati.
 - Valgono le policy Wolmuti: https://claude.ai/artifact/8S5HisVaovg9Sp9y5Gu7rC, scheda «Regole per i progetti». Si modificano solo nel progetto POLICY WOLMUTI.
 - Pubblicare o cambiare qualcosa sul sito solo dopo il sì di Alex. Le versioni pubblicate non si modificano: si pubblica un numero nuovo.
 - Chiavi e password mai nel codice o in chat (`scripts/segreti.sh` controlla).
