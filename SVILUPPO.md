@@ -69,6 +69,7 @@ Durante la beta gli installer non sono firmati: Windows SmartScreen e macOS most
 - `src-tauri/` parte nativa (Rust): database e migrazioni (`migrations/`), utenti, server HTTP per la rete locale, file, stampa, backup.
 - `tests/` test automatici.
 - `legal/` licenza e condizioni beta in cinque lingue, file unico, componenti di altri (`THIRD-PARTY.txt`), istruzioni. `node scripts/legale.mjs` rigenera i file derivati.
+- `manuali/` manuali PDF e demo nelle cinque lingue: testi in `manuali/testi`, schermate e file creati dagli script (istruzioni in cima a ogni script).
 - `scripts/` preparazione dei pacchetti, prova dell'installer, ricerca di segreti.
 - `SECURITY.md` come segnalare un problema di sicurezza.
 - `sito-wordpress/wolmuti-software.php` modulo per wolmuti.com (WordPress, installato con Code Snippets): API per statistiche, segnalazioni e versione, download `/scarica/<file>` con i file presi da GitHub Releases, pannello *Bacheca › Software wolmuti* (statistiche, segnalazioni, CSV, impostazioni).

@@ -14,6 +14,8 @@ Gestionale desktop per micro imprese italiane (Tauri 2, React/TypeScript, Rust, 
 - Nel codice `t("chiave", { segnaposto })`. Documenti fiscali stampati e dati salvati usano `tIt`, sempre in italiano.
 - `tests/i18n.test.ts` blocca se manca una traduzione, una chiave non è usata o un testo è scritto nel codice.
 
+- Manuali e demo: `manuali/testi`, stessa struttura in ogni lingua (`tests/manuali.test.ts`); i pulsanti si citano con `{chiave}` dei testi del programma.
+
 ## Quando cambia…
 - la licenza: tutte le lingue, il numero di versione alla terza riga, `EULA_VERSION` in `src-tauri/src/lib.rs`, poi `node scripts/legale.mjs`.
 - una libreria: `node scripts/legale.mjs` rigenera `legal/THIRD-PARTY.txt`.
