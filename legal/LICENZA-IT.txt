@@ -1,8 +1,8 @@
-GESTIONALE BASE (BETA) by wolmuti
+﻿WOLMUTI GESTIONALE BASE (BETA)
 LICENZA D'USO E CONDIZIONI DELLA VERSIONE BETA
 Versione delle condizioni: 1 - dicembre 2026
 
-Installando, avviando o usando Gestionale Base (il "Software") accetti queste condizioni. Se non le accetti, non installare e non usare il Software.
+Installando, avviando o usando Wolmuti Gestionale Base, prima chiamato "Gestionale Base" (il "Software"), accetti queste condizioni. Se non le accetti, non installare e non usare il Software.
 
 1. TITOLARE
 Il Software è sviluppato e distribuito da wolmuti ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.

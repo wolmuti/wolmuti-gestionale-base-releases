@@ -53,7 +53,7 @@ export default function Items() {
                   <td className="num">
                     <button className="small danger" onClick={async (e) => {
                       e.stopPropagation();
-                      if (!(await confirmAsk(t(`Eliminare l'articolo ${i.codice} e i suoi movimenti?`, `Delete item ${i.codice} and its movements?`)))) return;
+                      if (!(await confirmAsk(t("Eliminare l'articolo {codice} e i suoi movimenti?", "Delete item {codice} and its movements?", { codice: i.codice })))) return;
                       try { await deleteItem(i.id!); reload(); } catch (err) { setError(errMsg(err)); }
                     }}>{t("Elimina", "Delete")}</button>
                   </td>

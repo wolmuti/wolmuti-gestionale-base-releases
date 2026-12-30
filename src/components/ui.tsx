@@ -81,7 +81,7 @@ export const errMsg = (e: unknown) => {
 export async function confirmAsk(message: string): Promise<boolean> {
   if ("__TAURI_INTERNALS__" in window) {
     const { ask } = await import("@tauri-apps/plugin-dialog");
-    return ask(message, { title: t("Conferma", "Confirm"), kind: "warning", okLabel: t("Sì", "Yes"), cancelLabel: "No" });
+    return ask(message, { title: t("Conferma", "Confirm"), kind: "warning", okLabel: t("Sì", "Yes"), cancelLabel: t("No", "No") });
   }
   return window.confirm(message);
 }

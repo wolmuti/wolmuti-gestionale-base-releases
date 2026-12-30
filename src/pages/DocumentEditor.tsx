@@ -89,7 +89,7 @@ export default function DocumentEditor() {
     try {
       const path = await exportXml(sid, (name, content) => saveTextFile(name, content, { name: "FatturaPA XML", extensions: ["xml"] }));
       if (path) {
-        setNotice(t(`XML salvato in ${path}. Caricalo sul portale "Fatture e Corrispettivi" dell'Agenzia delle Entrate o invialo tramite il tuo intermediario.`, `XML saved to ${path}. Upload it to the Revenue Agency "Fatture e Corrispettivi" portal or send it through your intermediary.`));
+        setNotice(t('XML salvato in {path}. Caricalo sul portale "Fatture e Corrispettivi" dell\'Agenzia delle Entrate o invialo tramite il tuo intermediario.', 'XML saved to {path}. Upload it to the Revenue Agency "Fatture e Corrispettivi" portal or send it through your intermediary.', { path }));
         setDoc((await getDocument(sid))!);
       }
     } catch (e) {
@@ -98,7 +98,7 @@ export default function DocumentEditor() {
   };
 
   const remove = async () => {
-    if (!doc.id || !(await confirmAsk(t(`Eliminare ${info.label.toLowerCase()} ${doc.numero}/${doc.anno}?`, `Delete ${info.label.toLowerCase()} ${doc.numero}/${doc.anno}?`)))) return;
+    if (!doc.id || !(await confirmAsk(t("Eliminare {tipo} {numero}/{anno}?", "Delete {tipo} {numero}/{anno}?", { tipo: info.label.toLowerCase(), numero: doc.numero, anno: doc.anno })))) return;
     try {
       await deleteDocument(doc.id);
       nav(`/documenti/${tipo}`);

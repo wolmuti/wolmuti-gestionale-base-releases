@@ -67,7 +67,7 @@ fn db_path(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
 
 /// Crea la cartella e controlla che si possa scrivere.
 fn ensure_writable(dir: &Path) -> CmdResult<()> {
-    let err = |e: std::io::Error| crate::i18n::tr(&format!("Non posso usare la cartella {}: {e}", dir.display()), &format!("Cannot use the folder {}: {e}", dir.display()));
+    let err = |e: std::io::Error| crate::i18n::trf("Non posso usare la cartella {p}: {e}", "Cannot use the folder {p}: {e}", &[("p", &dir.display()), ("e", &e)]);
     fs::create_dir_all(dir).map_err(err)?;
     let probe = dir.join(".prova-scrittura");
     fs::write(&probe, b"ok").map_err(err)?;
@@ -94,7 +94,7 @@ async fn remote_call(client: &reqwest::Client, url: &str, token: Option<&str>, m
     let res = req
         .send()
         .await
-        .map_err(|_| crate::i18n::tr(&format!("Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete."), &format!("Server unreachable ({url}). Check that the server PC is on and connected to the network.")))?;
+        .map_err(|_| crate::i18n::trf("Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete.", "Server unreachable ({url}). Check that the server PC is on and connected to the network.", &[("url", &url)]))?;
     let status = res.status();
     let v: Value = res.json().await.unwrap_or(Value::Null);
     if status.is_success() {
@@ -202,7 +202,7 @@ async fn test_server(url: String) -> CmdResult<String> {
     let url = normalize_url(&url);
     let v = remote_call(&http_client(), &url, None, reqwest::Method::GET, "/api/ping", None).await?;
     if v.get("app").and_then(|a| a.as_str()) != Some("gestionale-base") {
-        return Err(crate::i18n::tr("All'indirizzo indicato non risponde un server Gestionale Base.", "No Basic Business Manager server answers at this address."));
+        return Err(crate::i18n::tr("All'indirizzo indicato non risponde un server Wolmuti Gestionale Base.", "No Wolmuti Gestionale Base server answers at this address."));
     }
     Ok(url)
 }
@@ -345,16 +345,16 @@ async fn set_install_stats(app: AppHandle, state: State<'_, AppState>, enabled: 
 
 // ---------- Lingua, log, assistenza, aggiornamenti ----------
 
-/// Titolo della finestra nella lingua attiva ("Basic Business Manager" è il nome inglese di Gestionale Base).
+/// Titolo della finestra, uguale in tutte le lingue.
 fn set_window_title(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
-        let _ = w.set_title(&i18n::tr("Gestionale Base BETA · by wolmuti", "Basic Business Manager BETA · by wolmuti"));
+        let _ = w.set_title("Wolmuti Gestionale Base BETA");
     }
 }
 
 #[tauri::command]
 async fn set_language(app: AppHandle, state: State<'_, AppState>, lang: String) -> CmdResult<()> {
-    let lang = if lang == "it" || lang == "en" { lang } else { String::new() };
+    let lang = if i18n::LANGS.contains(&lang.as_str()) { lang } else { String::new() };
     i18n::set(if lang.is_empty() { i18n::system_lang() } else { &lang });
     set_window_title(&app);
     let mut c = state.config.lock().await;
@@ -566,12 +566,12 @@ async fn change_password(state: State<'_, AppState>, old: String, new: String) -
 
 #[tauri::command]
 fn write_text_file(path: String, contents: String) -> CmdResult<()> {
-    fs::write(&path, contents).map_err(|e| crate::i18n::tr(&format!("Impossibile scrivere {path}: {e}"), &format!("Cannot write {path}: {e}")))
+    fs::write(&path, contents).map_err(|e| crate::i18n::trf("Impossibile scrivere {path}: {e}", "Cannot write {path}: {e}", &[("path", &path), ("e", &e)]))
 }
 
 #[tauri::command]
 fn read_file_base64(path: String) -> CmdResult<String> {
-    let bytes = fs::read(&path).map_err(|e| crate::i18n::tr(&format!("Impossibile leggere {path}: {e}"), &format!("Cannot read {path}: {e}")))?;
+    let bytes = fs::read(&path).map_err(|e| crate::i18n::trf("Impossibile leggere {path}: {e}", "Cannot read {path}: {e}", &[("path", &path), ("e", &e)]))?;
     if bytes.len() > 2 * 1024 * 1024 {
         return Err(crate::i18n::tr("Il file è troppo grande (massimo 2 MB).", "The file is too large (max 2 MB)."));
     }

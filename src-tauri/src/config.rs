@@ -31,7 +31,7 @@ pub struct AppConfig {
     /// Giorno (AAAAMMGG) dell'ultimo ping inviato.
     #[serde(default)]
     pub last_ping: String,
-    /// Lingua scelta ("it"/"en"); vuota = lingua del sistema.
+    /// Lingua scelta ("it", "en", "fr", "pt", "es"); vuota = lingua del sistema.
     #[serde(default)]
     pub lang: String,
     /// Versione della licenza accettata (0 = non ancora accettata).

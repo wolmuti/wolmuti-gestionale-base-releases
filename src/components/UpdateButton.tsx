@@ -25,7 +25,7 @@ export function UpdateButton({ pagina, label }: { pagina?: string; label?: strin
     <span style={{ display: "inline-flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
       <button className="primary small" disabled={state === "busy"} onClick={run}>
         {state === "busy"
-          ? percent === null ? t("Aggiornamento…", "Updating…") : t(`Download ${percent}%…`, `Downloading ${percent}%…`)
+          ? percent === null ? t("Aggiornamento…", "Updating…") : t("Download {percent}%…", "Downloading {percent}%…", { percent })
           : label ?? t("Aggiorna ora", "Update now")}
       </button>
       {state === "none" && <span className="muted">{t("Hai già la versione più recente.", "You already have the latest version.")}</span>}

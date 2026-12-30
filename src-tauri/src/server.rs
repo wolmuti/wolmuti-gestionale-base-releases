@@ -157,7 +157,7 @@ pub fn router(pool: SqlitePool) -> Router {
 pub async fn serve(pool: SqlitePool, port: u16) -> Result<(), String> {
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port))
         .await
-        .map_err(|e| crate::i18n::tr(&format!("Impossibile avviare il server sulla porta {port}: {e}"), &format!("Cannot start the server on port {port}: {e}")))?;
+        .map_err(|e| crate::i18n::trf("Impossibile avviare il server sulla porta {port}: {e}", "Cannot start the server on port {port}: {e}", &[("port", &port), ("e", &e)]))?;
     tokio::spawn(async move {
         if let Err(e) = axum::serve(listener, router(pool)).await {
             eprintln!("Server interrotto: {e}");

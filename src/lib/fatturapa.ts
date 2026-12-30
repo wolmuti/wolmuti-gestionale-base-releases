@@ -71,8 +71,8 @@ export function checkInvoice(d: Doc, company: Company, party: Party): string[] {
   if (!party.indirizzo || !party.comune) e.push(t("Indirizzo o comune del cliente mancanti.", "Customer address or town missing."));
   if (party.codice_destinatario && !/^[A-Z0-9]{7}$/i.test(party.codice_destinatario)) e.push(t("Codice destinatario del cliente non valido (7 caratteri).", "Customer SDI recipient code is invalid (7 characters)."));
   for (const [i, l] of d.lines.entries()) {
-    if (!l.descrizione.trim()) e.push(t(`Riga ${i + 1}: descrizione mancante.`, `Line ${i + 1}: description missing.`));
-    if (l.aliquota_iva === 0 && !l.natura) e.push(t(`Riga ${i + 1}: con IVA 0% va indicata la natura (es. N2.2).`, `Line ${i + 1}: with 0% VAT you must choose the nature code (e.g. N2.2).`));
+    if (!l.descrizione.trim()) e.push(t("Riga {v}: descrizione mancante.", "Line {v}: description missing.", { v: i + 1 }));
+    if (l.aliquota_iva === 0 && !l.natura) e.push(t("Riga {v}: con IVA 0% va indicata la natura (es. N2.2).", "Line {v}: with 0% VAT you must choose the nature code (e.g. N2.2).", { v: i + 1 }));
   }
   if (d.tipo === "nota_credito" && !d.fattura_collegata) e.push(t("Indica la fattura a cui si riferisce la nota di credito.", "Enter the invoice this credit note refers to."));
   return e;

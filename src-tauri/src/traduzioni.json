@@ -1,0 +1,152 @@
+{
+ "Accesso richiesto.": {
+  "fr": "Connexion requise.",
+  "pt": "É necessário iniciar sessão.",
+  "es": "Es necesario acceder."
+ },
+ "All'indirizzo indicato non risponde un server Wolmuti Gestionale Base.": {
+  "fr": "Aucun serveur Wolmuti Gestionale Base ne répond à cette adresse.",
+  "pt": "Nenhum servidor Wolmuti Gestionale Base responde neste endereço.",
+  "es": "Ningún servidor Wolmuti Gestionale Base responde en esta dirección."
+ },
+ "Configurazione non completata.": {
+  "fr": "Configuration non terminée.",
+  "pt": "Configuração não concluída.",
+  "es": "Configuración sin completar."
+ },
+ "Deve restare almeno un amministratore attivo.": {
+  "fr": "Il doit rester au moins un administrateur actif.",
+  "pt": "Deve ficar pelo menos um administrador ativo.",
+  "es": "Debe quedar al menos un administrador activo."
+ },
+ "Errore del server": {
+  "fr": "Erreur du serveur",
+  "pt": "Erro do servidor",
+  "es": "Error del servidor"
+ },
+ "Esiste già un amministratore.": {
+  "fr": "Il existe déjà un administrateur.",
+  "pt": "Já existe um administrador.",
+  "es": "Ya existe un administrador."
+ },
+ "Esiste già un utente con questo nome.": {
+  "fr": "Un utilisateur portant ce nom existe déjà.",
+  "pt": "Já existe um utilizador com este nome.",
+  "es": "Ya existe un usuario con este nombre."
+ },
+ "Il backup si fa sul PC server.": {
+  "fr": "La sauvegarde se fait sur le PC serveur.",
+  "pt": "A cópia de segurança faz-se no PC servidor.",
+  "es": "La copia de seguridad se hace en el PC servidor."
+ },
+ "Il file scelto non è un backup valido.": {
+  "fr": "Le fichier choisi n'est pas une sauvegarde valide.",
+  "pt": "O ficheiro escolhido não é uma cópia de segurança válida.",
+  "es": "El archivo elegido no es una copia de seguridad válida."
+ },
+ "Il file è troppo grande (massimo 2 MB).": {
+  "fr": "Le fichier est trop volumineux (2 Mo maximum).",
+  "pt": "O ficheiro é demasiado grande (máximo 2 MB).",
+  "es": "El archivo es demasiado grande (máximo 2 MB)."
+ },
+ "Il nome utente deve avere almeno 3 caratteri e nessuno spazio.": {
+  "fr": "Le nom d'utilisateur doit contenir au moins 3 caractères et aucun espace.",
+  "pt": "O nome de utilizador deve ter pelo menos 3 caracteres e nenhum espaço.",
+  "es": "El nombre de usuario debe tener al menos 3 caracteres y ningún espacio."
+ },
+ "Impossibile aprire il database: {e}": {
+  "fr": "Impossible d'ouvrir la base de données : {e}",
+  "pt": "Não é possível abrir a base de dados: {e}",
+  "es": "No se puede abrir la base de datos: {e}"
+ },
+ "Impossibile avviare il server sulla porta {port}: {e}": {
+  "fr": "Impossible de démarrer le serveur sur le port {port} : {e}",
+  "pt": "Não é possível iniciar o servidor na porta {port}: {e}",
+  "es": "No se puede iniciar el servidor en el puerto {port}: {e}"
+ },
+ "Impossibile leggere {path}: {e}": {
+  "fr": "Impossible de lire {path} : {e}",
+  "pt": "Não é possível ler {path}: {e}",
+  "es": "No se puede leer {path}: {e}"
+ },
+ "Impossibile scrivere {path}: {e}": {
+  "fr": "Impossible d'écrire {path} : {e}",
+  "pt": "Não é possível escrever {path}: {e}",
+  "es": "No se puede escribir {path}: {e}"
+ },
+ "Invio non riuscito (sei collegato a Internet?). Puoi inviarla con il tuo programma di posta.": {
+  "fr": "Échec de l'envoi (es-tu connecté à Internet ?). Tu peux l'envoyer avec ton logiciel de messagerie.",
+  "pt": "O envio falhou (estás ligado à Internet?). Podes enviá-la com o teu programa de email.",
+  "es": "El envío ha fallado (¿estás conectado a Internet?). Puedes enviarlo con tu programa de correo."
+ },
+ "La password attuale non è corretta.": {
+  "fr": "Le mot de passe actuel est incorrect.",
+  "pt": "A palavra-passe atual não está correta.",
+  "es": "La contraseña actual no es correcta."
+ },
+ "La password deve avere almeno 8 caratteri.": {
+  "fr": "Le mot de passe doit contenir au moins 8 caractères.",
+  "pt": "A palavra-passe deve ter pelo menos 8 caracteres.",
+  "es": "La contraseña debe tener al menos 8 caracteres."
+ },
+ "Nella cartella scelta c'è già un archivio del gestionale: scegli una cartella vuota.": {
+  "fr": "Le dossier choisi contient déjà une archive du programme : choisis un dossier vide.",
+  "pt": "A pasta escolhida já contém um arquivo do programa: escolhe uma pasta vazia.",
+  "es": "La carpeta elegida ya contiene un archivo del programa: elige una carpeta vacía."
+ },
+ "Nome utente o password non corretti.": {
+  "fr": "Nom d'utilisateur ou mot de passe incorrect.",
+  "pt": "Nome de utilizador ou palavra-passe incorretos.",
+  "es": "Nombre de usuario o contraseña incorrectos."
+ },
+ "Non disponibile in modalità client.": {
+  "fr": "Non disponible sur un poste connecté à un serveur.",
+  "pt": "Não disponível num posto ligado a um servidor.",
+  "es": "No disponible en un puesto conectado a un servidor."
+ },
+ "Non posso usare la cartella {p}: {e}": {
+  "fr": "Impossible d'utiliser le dossier {p} : {e}",
+  "pt": "Não é possível usar a pasta {p}: {e}",
+  "es": "No se puede usar la carpeta {p}: {e}"
+ },
+ "Non puoi eliminare l'utente con cui sei collegato.": {
+  "fr": "Tu ne peux pas supprimer l'utilisateur avec lequel tu es connecté.",
+  "pt": "Não podes eliminar o utilizador com que estás ligado.",
+  "es": "No puedes eliminar el usuario con el que has accedido."
+ },
+ "Operazione non consentita.": {
+  "fr": "Opération non autorisée.",
+  "pt": "Operação não permitida.",
+  "es": "Operación no permitida."
+ },
+ "Operazione riservata agli amministratori.": {
+  "fr": "Opération réservée aux administrateurs.",
+  "pt": "Operação reservada aos administradores.",
+  "es": "Operación reservada a los administradores."
+ },
+ "Questo utente è disattivato.": {
+  "fr": "Cet utilisateur est désactivé.",
+  "pt": "Este utilizador está desativado.",
+  "es": "Este usuario está desactivado."
+ },
+ "Ruolo non valido.": {
+  "fr": "Rôle non valide.",
+  "pt": "Função inválida.",
+  "es": "Rol no válido."
+ },
+ "Scrivi almeno qualche parola.": {
+  "fr": "Écris au moins quelques mots.",
+  "pt": "Escreve pelo menos algumas palavras.",
+  "es": "Escribe al menos unas palabras."
+ },
+ "Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete.": {
+  "fr": "Serveur injoignable ({url}). Vérifie que le PC serveur est allumé et connecté au réseau.",
+  "pt": "Servidor inacessível ({url}). Verifica se o PC servidor está ligado e na rede.",
+  "es": "Servidor no accesible ({url}). Comprueba que el PC servidor está encendido y conectado a la red."
+ },
+ "Sessione scaduta: accedi di nuovo.": {
+  "fr": "Session expirée : reconnecte-toi.",
+  "pt": "Sessão expirada: inicia sessão novamente.",
+  "es": "Sesión caducada: accede de nuevo."
+ }
+}

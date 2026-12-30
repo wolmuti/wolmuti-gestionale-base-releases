@@ -52,7 +52,7 @@ export default function Parties({ tipo }: { tipo: "cliente" | "fornitore" }) {
                 <td className="num">
                   <button className="small danger" onClick={async (e) => {
                     e.stopPropagation();
-                    if (!(await confirmAsk(t(`Eliminare ${partyName(p)}?`, `Delete ${partyName(p)}?`)))) return;
+                    if (!(await confirmAsk(t("Eliminare {p}?", "Delete {p}?", { p: partyName(p) })))) return;
                     try { await deleteParty(p.id!); reload(); } catch (err) { setError(errMsg(err)); }
                   }}>{t("Elimina", "Delete")}</button>
                 </td>
@@ -91,7 +91,7 @@ function PartyForm({ party, titolo, onClose }: { party: Party; titolo: string; o
 
   return (
     <>
-      <h1>{p.id ? partyName(p) : t(`Nuovo in ${titolo}`, `New in ${titolo}`)}</h1>
+      <h1>{p.id ? partyName(p) : t("Nuovo in {titolo}", "New in {titolo}", { titolo })}</h1>
       <ErrorBox error={error} />
       <div className="panel">
         <div className="grid">

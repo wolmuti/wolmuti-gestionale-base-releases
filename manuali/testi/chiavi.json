@@ -1,0 +1,278 @@
+{
+ "accedi": [
+  "Accedi",
+  "Log in"
+ ],
+ "accetto_e_continuo": [
+  "Accetto e continuo",
+  "Accept and continue"
+ ],
+ "aggiorna_ora": [
+  "Aggiorna ora",
+  "Update now"
+ ],
+ "aggiungi": [
+  "Aggiungi",
+  "Add"
+ ],
+ "aggiungi_riga": [
+  "+ Aggiungi riga",
+  "+ Add line"
+ ],
+ "approvo_specificamente_ai_sensi_degli_artt": [
+  "Approvo specificamente, ai sensi degli artt. 1341 e 1342 c.c., le clausole 3, 4, 5, 6, 8, 11, 12 e 13.",
+  "I specifically approve, under articles 1341 and 1342 of the Italian Civil Code, clauses 3, 4, 5, 6, 8, 11, 12 and 13."
+ ],
+ "apri_cartella_backup_automatici": [
+  "Apri cartella backup automatici",
+  "Open automatic backups folder"
+ ],
+ "apri_cartella_del_registro": [
+  "Apri cartella del registro",
+  "Open log folder"
+ ],
+ "articoli": [
+  "Articoli",
+  "Items"
+ ],
+ "assistenza_e_feedback": [
+  "Assistenza e feedback",
+  "Support & feedback"
+ ],
+ "automatica": [
+  "Automatica",
+  "Automatic"
+ ],
+ "backup": [
+  "Backup",
+  "Backup"
+ ],
+ "cambia_la_tua_password": [
+  "Cambia la tua password",
+  "Change your password"
+ ],
+ "cerca_e_installa_aggiornamenti": [
+  "Cerca e installa aggiornamenti",
+  "Check for and install updates"
+ ],
+ "cliente_e_fornitore_2": [
+  "Cliente e fornitore",
+  "Customer and supplier"
+ ],
+ "clienti": [
+  "Clienti",
+  "Customers"
+ ],
+ "continua": [
+  "Continua",
+  "Continue"
+ ],
+ "crea_backup_ora": [
+  "Crea backup ora…",
+  "Back up now…"
+ ],
+ "crea_ddt": [
+  "Crea DDT",
+  "Create delivery note"
+ ],
+ "crea_e_accedi": [
+  "Crea e accedi",
+  "Create and log in"
+ ],
+ "crea_fattura": [
+  "Crea fattura",
+  "Create invoice"
+ ],
+ "crea_nota_di_credito": [
+  "Crea nota di credito",
+  "Create credit note"
+ ],
+ "dashboard": [
+  "Dashboard",
+  "Dashboard"
+ ],
+ "dati_aziendali": [
+  "Dati aziendali",
+  "Company details"
+ ],
+ "ddt": [
+  "DDT",
+  "Delivery notes"
+ ],
+ "elenco": [
+  "← Elenco",
+  "← List"
+ ],
+ "esci": [
+  "Esci",
+  "Log out"
+ ],
+ "esporta_csv": [
+  "Esporta CSV",
+  "Export CSV"
+ ],
+ "fatture": [
+  "Fatture",
+  "Invoices"
+ ],
+ "fornitori": [
+  "Fornitori",
+  "Suppliers"
+ ],
+ "genera_xml_fatturapa": [
+  "Genera XML FatturaPA",
+  "Generate FatturaPA XML"
+ ],
+ "ho_letto_e_accetto_la_licenza": [
+  "Ho letto e accetto la licenza d'uso e le condizioni della versione beta.",
+  "I have read and accept the license and the beta terms."
+ ],
+ "il_mio_account": [
+  "Il mio account",
+  "My account"
+ ],
+ "impostazioni": [
+  "Impostazioni",
+  "Settings"
+ ],
+ "informazioni": [
+  "Informazioni",
+  "About"
+ ],
+ "invia_a_wolmuti": [
+  "Invia a wolmuti",
+  "Send to wolmuti"
+ ],
+ "lingua": [
+  "Lingua",
+  "Language"
+ ],
+ "logo_e_colori": [
+  "Logo e colori",
+  "Logo and colours"
+ ],
+ "modifica": [
+  "Modifica",
+  "Edit"
+ ],
+ "mostra_registro": [
+  "Mostra registro",
+  "Show log"
+ ],
+ "movimenti": [
+  "Movimenti",
+  "Stock movements"
+ ],
+ "note_di_credito": [
+  "Note di credito",
+  "Credit notes"
+ ],
+ "nuovo_articolo": [
+  "+ Nuovo articolo",
+  "+ New item"
+ ],
+ "nuovo_cliente": [
+  "+ Nuovo cliente",
+  "+ New customer"
+ ],
+ "nuovo_utente": [
+  "+ Nuovo utente",
+  "+ New user"
+ ],
+ "postazione_collegata_a_un_server": [
+  "Postazione collegata a un server",
+  "Workstation connected to a server"
+ ],
+ "preventivi": [
+  "Preventivi",
+  "Quotes"
+ ],
+ "registra_movimento": [
+  "Registra movimento",
+  "Record movement"
+ ],
+ "rete": [
+  "Rete",
+  "Network"
+ ],
+ "riapri": [
+  "Riapri",
+  "Reopen"
+ ],
+ "ripristina_da_backup": [
+  "Ripristina da backup…",
+  "Restore from backup…"
+ ],
+ "salva": [
+  "Salva",
+  "Save"
+ ],
+ "salva_impostazioni": [
+  "Salva impostazioni",
+  "Save settings"
+ ],
+ "salva_su_file": [
+  "Salva su file…",
+  "Save to file…"
+ ],
+ "salva_utente": [
+  "Salva utente",
+  "Save user"
+ ],
+ "scadenzario": [
+  "Scadenzario",
+  "Due dates"
+ ],
+ "scegli_logo": [
+  "Scegli logo…",
+  "Choose logo…"
+ ],
+ "segna_saldato": [
+  "Segna saldato",
+  "Mark as paid"
+ ],
+ "server_per_piu_postazioni": [
+  "Server per più postazioni",
+  "Server for several workstations"
+ ],
+ "sfoglia": [
+  "Sfoglia…",
+  "Browse…"
+ ],
+ "sposta_i_dati_in_un_altra": [
+  "Sposta i dati in un'altra cartella…",
+  "Move data to another folder…"
+ ],
+ "stampa_o_salva_pdf": [
+  "Stampa o salva PDF",
+  "Print or save PDF"
+ ],
+ "stampa_pdf": [
+  "Stampa / PDF",
+  "Print / PDF"
+ ],
+ "statistiche": [
+  "Statistiche",
+  "Statistics"
+ ],
+ "stato_invio_sdi": [
+  "Stato invio SDI",
+  "SDI status"
+ ],
+ "tipo": [
+  "Tipo",
+  "Type"
+ ],
+ "trasforma_questo_pc_in_server": [
+  "Trasforma questo PC in server",
+  "Turn this PC into a server"
+ ],
+ "uso_su_un_solo_computer": [
+  "Uso su un solo computer",
+  "Single computer"
+ ],
+ "utenti": [
+  "Utenti",
+  "Users"
+ ]
+}

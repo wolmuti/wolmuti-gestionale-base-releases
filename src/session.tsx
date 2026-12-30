@@ -1,8 +1,11 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ErrorBox, errMsg } from "./components/ui";
-import { appName, lang, setLang, t, type Lang } from "./i18n";
+import { appName, lang, LINGUE, setLang, t, type Lang } from "./i18n";
 import licenzaIt from "../legal/LICENZA-IT.txt?raw";
-import licenseEn from "../legal/LICENSE-EN.txt?raw";
+import licenzaEn from "../legal/LICENZA-EN.txt?raw";
+import licenzaFr from "../legal/LICENZA-FR.txt?raw";
+import licenzaPt from "../legal/LICENZA-PT.txt?raw";
+import licenzaEs from "../legal/LICENZA-ES.txt?raw";
 import * as api from "./lib/session";
 import { pickFolder } from "./lib/native";
 import type { AppStatus, Mode, User } from "./lib/session";
@@ -37,8 +40,9 @@ export function LangSwitch() {
   const choose = (l: Lang) => () => l !== lang() && setLang(l);
   return (
     <span className="lang-switch">
-      <button type="button" className={lang() === "it" ? "active" : ""} onClick={choose("it")}>IT</button>
-      <button type="button" className={lang() === "en" ? "active" : ""} onClick={choose("en")}>EN</button>
+      {(Object.keys(LINGUE) as Lang[]).map((l) => (
+        <button key={l} type="button" title={LINGUE[l]} className={lang() === l ? "active" : ""} onClick={choose(l)}>{l.toUpperCase()}</button>
+      ))}
     </span>
   );
 }
@@ -48,7 +52,7 @@ function Centered({ children, title, wide }: { children: ReactNode; title?: stri
     <div className="auth-wrap">
       <div className={`auth-box ${wide ? "wide-box" : ""}`}>
         <div className="auth-logo">
-          {appName()} <span className="beta">BETA</span> <span className="auth-by">by wolmuti</span>
+          {appName()} <span className="beta">BETA</span>
           <LangSwitch />
         </div>
         {title && <h1>{title}</h1>}
@@ -70,7 +74,7 @@ export const INSTALL_STATS_INFO = () =>
     "On every installation or update the program sends wolmuti an anonymous message for internal statistics: version, operating system, architecture, language and the country set on the computer (the IP address is not recorded). No identifiers and no business data.",
   );
 
-export const licenseText = () => (lang() === "it" ? licenzaIt : licenseEn);
+export const licenseText = () => ({ it: licenzaIt, en: licenzaEn, fr: licenzaFr, pt: licenzaPt, es: licenzaEs })[lang()].trim();
 
 /** Primo avvio (e ogni nuova versione delle condizioni): licenza, condizioni beta, informativa statistiche. */
 function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void }) {
@@ -87,7 +91,7 @@ function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void })
     }
   };
   return (
-    <Centered wide title={t("Benvenuto nella beta di Gestionale Base", "Welcome to the Basic Business Manager beta")}>
+    <Centered wide title={t("Benvenuto nella beta di Wolmuti Gestionale Base", "Welcome to the Wolmuti Gestionale Base beta")}>
       <ErrorBox error={error} />
       <p style={{ marginTop: 0 }}>
         {t(
@@ -250,7 +254,7 @@ function Login({ status, onDone }: { status: AppStatus; onDone: () => void }) {
       <form onSubmit={submit} className="stack">
         <ErrorBox error={error || status.server_error || ""} />
         <label className="field">{t("Nome utente", "Username")}<input autoFocus={!username} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
-        <label className="field">Password<input autoFocus={!!username} type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+        <label className="field">{t("Password", "Password")}<input autoFocus={!!username} type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         <button className="primary wide" disabled={busy || !username || !password}>{busy ? t("Accesso…", "Logging in…") : t("Accedi", "Log in")}</button>
       </form>
       {status.mode === "client" && (

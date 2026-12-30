@@ -119,7 +119,7 @@ export default function Settings() {
       <TelemetryPanel />
 
       {status.mode !== "client" && <div className="panel">
-        <h2 style={{ marginTop: 0 }}>Backup</h2>
+        <h2 style={{ marginTop: 0 }}>{t("Backup", "Backup")}</h2>
         <p className="muted" style={{ marginTop: 0 }}>
           {t(
             "Ogni giorno, all'apertura, viene fatto un backup automatico (si conservano gli ultimi 15). Ti consigliamo di copiare periodicamente un backup anche su una chiavetta o un servizio cloud.",
@@ -131,11 +131,11 @@ export default function Settings() {
           <button disabled={!isTauri()} onClick={run(async () => {
             const d = await pickFolder(status.data_dir);
             if (!d) return;
-            if (await confirmAsk(t(`Spostare database e backup in ${d}? Il programma si riavvierà. I file nella cartella attuale restano come copia di sicurezza.`, `Move database and backups to ${d}? The program will restart. The files in the current folder are kept as a safety copy.`))) await moveData(d);
+            if (await confirmAsk(t("Spostare database e backup in {d}? Il programma si riavvierà. I file nella cartella attuale restano come copia di sicurezza.", "Move database and backups to {d}? The program will restart. The files in the current folder are kept as a safety copy.", { d }))) await moveData(d);
           })}>{t("Sposta i dati in un'altra cartella…", "Move data to another folder…")}</button>
         </div>
         <div className="toolbar">
-          <button onClick={run(async () => { const p = await backupManual(); if (p) setNotice(t(`Backup salvato in ${p}`, `Backup saved to ${p}`)); })} disabled={!isTauri()}>{t("Crea backup ora…", "Back up now…")}</button>
+          <button onClick={run(async () => { const p = await backupManual(); if (p) setNotice(t("Backup salvato in {p}", "Backup saved to {p}", { p })); })} disabled={!isTauri()}>{t("Crea backup ora…", "Back up now…")}</button>
           <button onClick={run(openBackupDir)} disabled={!isTauri()}>{t("Apri cartella backup automatici", "Open automatic backups folder")}</button>
           <button className="danger" disabled={!isTauri()} onClick={run(async () => {
             if (await confirmAsk(t("Il ripristino sostituisce TUTTI i dati attuali con quelli del backup. Continuare?", "Restoring replaces ALL current data with the backup. Continue?"))) await restoreFromFile();

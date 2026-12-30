@@ -25,7 +25,7 @@ pub fn init_log(dir: PathBuf) {
         log("PANIC", &info.to_string());
         prev(info);
     }));
-    log("INFO", &format!("Avvio Gestionale Base {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH));
+    log("INFO", &format!("Avvio Wolmuti Gestionale Base {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH));
 }
 
 pub fn log_path() -> Option<PathBuf> {
@@ -80,7 +80,7 @@ pub struct Report {
 /// Testo completo della segnalazione (usato per l'invio, per il file da allegare e per l'email).
 pub fn build_report(f: &Feedback, mode: &str) -> Report {
     let log = if f.includi_log { log_path().map(|p| read_tail(&p, LOG_TAIL_BYTES)).unwrap_or_default() } else { String::new() };
-    let oggetto = format!("[Gestionale Base {} BETA] {}", env!("CARGO_PKG_VERSION"), f.tipo);
+    let oggetto = format!("[Wolmuti Gestionale Base {} BETA] {}", env!("CARGO_PKG_VERSION"), f.tipo);
     let testo = format!(
         "Tipo: {}\nNome: {}\nEmail di risposta: {}\nVersione: {} (beta)\nSistema: {} {}\nModalità: {mode}\nLingua: {}\n\n{}\n{}",
         f.tipo,

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // Funzioni che usano il sistema operativo tramite Tauri (file, stampa, backup).
 import { invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
@@ -10,7 +11,7 @@ export async function saveTextFile(defaultName: string, contents: string, ext: {
 }
 
 export async function pickImageDataUrl(): Promise<string | null> {
-  const path = await open({ multiple: false, filters: [{ name: "Immagini", extensions: ["png", "jpg", "jpeg", "svg", "webp"] }] });
+  const path = await open({ multiple: false, filters: [{ name: t("Immagini", "Images"), extensions: ["png", "jpg", "jpeg", "svg", "webp"] }] });
   if (!path || Array.isArray(path)) return null;
   const b64 = await invoke<string>("read_file_base64", { path });
   const ext = path.split(".").pop()!.toLowerCase();
@@ -29,7 +30,7 @@ export async function printWindow() {
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 
 export async function backupManual(): Promise<string | null> {
-  const path = await save({ defaultPath: `gestionale-backup-${stamp()}.db`, filters: [{ name: "Backup", extensions: ["db"] }] });
+  const path = await save({ defaultPath: `gestionale-backup-${stamp()}.db`, filters: [{ name: t("Backup", "Backup"), extensions: ["db"] }] });
   if (!path) return null;
   await invoke("backup_to", { path });
   return path;
@@ -45,7 +46,7 @@ export const openBackupDir = async () => {
 };
 
 export async function restoreFromFile(): Promise<boolean> {
-  const path = await open({ multiple: false, filters: [{ name: "Backup", extensions: ["db"] }] });
+  const path = await open({ multiple: false, filters: [{ name: t("Backup", "Backup"), extensions: ["db"] }] });
   if (!path || Array.isArray(path)) return false;
   await invoke("restore_db", { source: path });
   return true;

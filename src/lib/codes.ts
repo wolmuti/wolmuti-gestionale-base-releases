@@ -1,4 +1,4 @@
-import { t } from "../i18n";
+import { t, tDoc } from "../i18n";
 
 // Tabelle dei codici FatturaPA (specifiche tecniche AdE, schema FPR12).
 export const REGIMI_FISCALI: Record<string, string> = {
@@ -48,6 +48,31 @@ export const NATURE: Record<string, string> = {
   N7: t("IVA assolta in altro stato UE", "VAT paid in another EU state"),
 };
 
+/** Le stesse voci per i documenti stampati. */
+export const NATURE_STAMPA: Record<string, string> = {
+  N1: tDoc("Escluse ex art. 15", "Excluded (art. 15)"),
+  "N2.1": tDoc("Non soggette - artt. da 7 a 7-septies", "Not subject - arts. 7 to 7-septies"),
+  "N2.2": tDoc("Non soggette - altri casi (es. forfettari)", "Not subject - other cases (e.g. flat-rate)"),
+  "N3.1": tDoc("Non imponibili - esportazioni", "Non-taxable - exports"),
+  "N3.2": tDoc("Non imponibili - cessioni intracomunitarie", "Non-taxable - intra-EU supplies"),
+  "N3.3": tDoc("Non imponibili - cessioni verso San Marino", "Non-taxable - supplies to San Marino"),
+  "N3.4": tDoc("Non imponibili - operazioni assimilate alle esportazioni", "Non-taxable - transactions treated as exports"),
+  "N3.5": tDoc("Non imponibili - a seguito di dichiarazioni d'intento", "Non-taxable - declarations of intent"),
+  "N3.6": tDoc("Non imponibili - altre operazioni", "Non-taxable - other transactions"),
+  N4: tDoc("Esenti", "Exempt"),
+  N5: tDoc("Regime del margine / IVA non esposta", "Margin scheme / VAT not shown"),
+  "N6.1": tDoc("Reverse charge - rottami", "Reverse charge - scrap"),
+  "N6.2": tDoc("Reverse charge - oro e argento", "Reverse charge - gold and silver"),
+  "N6.3": tDoc("Reverse charge - subappalto edilizia", "Reverse charge - construction subcontracting"),
+  "N6.4": tDoc("Reverse charge - cessione fabbricati", "Reverse charge - sale of buildings"),
+  "N6.5": tDoc("Reverse charge - telefoni cellulari", "Reverse charge - mobile phones"),
+  "N6.6": tDoc("Reverse charge - prodotti elettronici", "Reverse charge - electronic products"),
+  "N6.7": tDoc("Reverse charge - comparto edile e settori connessi", "Reverse charge - construction and related sectors"),
+  "N6.8": tDoc("Reverse charge - settore energetico", "Reverse charge - energy sector"),
+  "N6.9": tDoc("Reverse charge - altri casi", "Reverse charge - other cases"),
+  N7: tDoc("IVA assolta in altro stato UE", "VAT paid in another EU state"),
+};
+
 /** Descrizioni ufficiali in italiano, usate nell'XML FatturaPA. */
 export const NATURE_IT: Record<string, string> = {
   N1: "Escluse ex art. 15",
@@ -84,13 +109,25 @@ export const MODALITA_PAGAMENTO: Record<string, string> = {
   MP23: t("PagoPA", "PagoPA"),
 };
 
+/** Le stesse voci per i documenti stampati. */
+export const MODALITA_PAGAMENTO_STAMPA: Record<string, string> = {
+  MP01: tDoc("Contanti", "Cash"),
+  MP02: tDoc("Assegno", "Cheque"),
+  MP03: tDoc("Assegno circolare", "Banker's draft"),
+  MP05: tDoc("Bonifico", "Bank transfer"),
+  MP08: tDoc("Carta di pagamento", "Payment card"),
+  MP12: tDoc("RIBA", "RIBA"),
+  MP19: tDoc("SEPA Direct Debit", "SEPA Direct Debit"),
+  MP23: tDoc("PagoPA", "PagoPA"),
+};
+
 export const ALIQUOTE_IVA = [22, 10, 5, 4, 0];
 
-export const TIPI_DOCUMENTO: Record<TipoDocumento, { label: string; plurale: string; nuovo: string }> = {
-  preventivo: { label: t("Preventivo", "Quote"), plurale: t("Preventivi", "Quotes"), nuovo: t("Nuovo preventivo", "New quote") },
-  ddt: { label: t("DDT", "Delivery note"), plurale: t("DDT", "Delivery notes"), nuovo: t("Nuovo DDT", "New delivery note") },
-  fattura: { label: t("Fattura", "Invoice"), plurale: t("Fatture", "Invoices"), nuovo: t("Nuova fattura", "New invoice") },
-  nota_credito: { label: t("Nota di credito", "Credit note"), plurale: t("Note di credito", "Credit notes"), nuovo: t("Nuova nota di credito", "New credit note") },
+export const TIPI_DOCUMENTO: Record<TipoDocumento, { label: string; stampa: string; plurale: string; nuovo: string }> = {
+  preventivo: { label: t("Preventivo", "Quote"), stampa: tDoc("Preventivo", "Quote"), plurale: t("Preventivi", "Quotes"), nuovo: t("Nuovo preventivo", "New quote") },
+  ddt: { label: t("DDT", "Delivery note"), stampa: tDoc("DDT", "Delivery note"), plurale: t("DDT", "Delivery notes"), nuovo: t("Nuovo DDT", "New delivery note") },
+  fattura: { label: t("Fattura", "Invoice"), stampa: tDoc("Fattura", "Invoice"), plurale: t("Fatture", "Invoices"), nuovo: t("Nuova fattura", "New invoice") },
+  nota_credito: { label: t("Nota di credito", "Credit note"), stampa: tDoc("Nota di credito", "Credit note"), plurale: t("Note di credito", "Credit notes"), nuovo: t("Nuova nota di credito", "New credit note") },
 };
 
 export type TipoDocumento = "preventivo" | "ddt" | "fattura" | "nota_credito";

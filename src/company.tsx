@@ -11,7 +11,7 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
   useEffect(reload, []);
   useEffect(() => {
     document.documentElement.style.setProperty("--primary", company.colore || "#0f766e");
-    document.title = company.denominazione ? `${company.denominazione} - ${appName()}` : `${appName()} BETA · by wolmuti`;
+    document.title = company.denominazione ? `${company.denominazione} - ${appName()}` : `${appName()} BETA`;
   }, [company]);
   return <Ctx.Provider value={{ company, reload }}>{children}</Ctx.Provider>;
 }

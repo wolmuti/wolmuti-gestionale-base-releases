@@ -36,7 +36,7 @@ pub async fn open(path: &Path) -> Result<SqlitePool, String> {
         .max_connections(1) // una sola connessione: scritture serializzate e niente conflitti tra utenti
         .connect_with(opts)
         .await
-        .map_err(|e| crate::i18n::tr(&format!("Impossibile aprire il database: {e}"), &format!("Cannot open the database: {e}")))?;
+        .map_err(|e| crate::i18n::trf("Impossibile aprire il database: {e}", "Cannot open the database: {e}", &[("e", &e)]))?;
     migrate(&pool).await?;
     Ok(pool)
 }

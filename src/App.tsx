@@ -28,7 +28,7 @@ function Sidebar() {
         <span>{company.denominazione || appName()}</span>
       </div>
       <nav>
-        <NavLink to="/" end>Dashboard</NavLink>
+        <NavLink to="/" end>{t("Dashboard", "Dashboard")}</NavLink>
         <div className="section">{t("Anagrafiche", "Contacts")}</div>
         <NavLink to="/clienti">{t("Clienti", "Customers")}</NavLink>
         <NavLink to="/fornitori">{t("Fornitori", "Suppliers")}</NavLink>
@@ -59,7 +59,7 @@ function Sidebar() {
       <div className="by-wolmuti">
         {appName()} <span className="beta">BETA</span>
         <br />
-        v{status.version} · by <strong>wolmuti</strong>
+        v{status.version} · wolmuti
       </div>
     </aside>
   );
@@ -89,8 +89,7 @@ function TopBars() {
       </div>
       {update && (
         <div className="update-banner no-print">
-          {t("È disponibile la versione", "Version")} <strong>{update.versione}</strong>
-          {t("", " is available")}.
+          <strong>{t("È disponibile la versione {versione}.", "Version {versione} is available.", { versione: update.versione })}</strong>
           <UpdateButton pagina={update.pagina} />
           <button className="small" style={{ marginLeft: "auto" }} onClick={() => setUpdate(null)}>✕</button>
         </div>

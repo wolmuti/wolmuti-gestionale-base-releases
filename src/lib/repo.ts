@@ -1,6 +1,6 @@
 import { getDb } from "./db";
 import { TIPI_DOCUMENTO, type TipoDocumento } from "./codes";
-import { t } from "../i18n";
+import { t, tDoc } from "../i18n";
 import { addDays, round2, today } from "./format";
 import { computeTotals } from "./totals";
 import {
@@ -190,7 +190,7 @@ export function newDocument(tipo: TipoDocumento, party: Party | null): Doc {
     tipo, numero: 0, anno: Number(data.slice(0, 4)), data, party_id: party?.id ?? 0, stato: "bozza", origine_id: null,
     causale: "", note: "", modalita_pagamento: party?.modalita_pagamento ?? "MP05",
     scadenza: party ? addDays(data, party.giorni_pagamento) : data, bollo_virtuale: 0, fattura_collegata: "",
-    trasporto_causale: tipo === "ddt" ? t("Vendita", "Sale") : "", trasporto_colli: 0, trasporto_aspetto: "",
+    trasporto_causale: tipo === "ddt" ? tDoc("Vendita", "Sale") : "", trasporto_colli: 0, trasporto_aspetto: "",
     trasporto_porto: "", imponibile: 0, iva: 0, totale: 0, sdi_stato: "", sdi_file: "", lines: [],
   };
 }
@@ -229,7 +229,7 @@ export async function saveDocument(d: Doc): Promise<number> {
     `SELECT id FROM documents WHERE anno = ? AND numero = ? AND tipo IN (${tipi.map(() => "?").join(",")}) AND id <> ?`,
     [d.anno, d.numero, ...tipi, d.id ?? 0],
   );
-  if (dup.length) throw new Error(t(`Il numero ${d.numero}/${d.anno} è già usato.`, `Number ${d.numero}/${d.anno} is already used.`));
+  if (dup.length) throw new Error(t("Il numero {numero}/{anno} è già usato.", "Number {numero}/{anno} is already used.", { numero: d.numero, anno: d.anno }));
 
   const values = DOC_FIELDS.map((f) => d[f]);
   let id = d.id;

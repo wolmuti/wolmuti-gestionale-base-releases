@@ -16,7 +16,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <h1>Dashboard</h1>
+      <h1>{t("Dashboard", "Dashboard")}</h1>
       <ErrorBox error={error} />
       {!company.piva && (
         <div className="notice">
@@ -27,7 +27,7 @@ export default function Dashboard() {
       {s && (
         <>
           <div className="cards">
-            <div className="card"><div className="label">{t(`Fatturato ${anno} (imponibile)`, `Turnover ${anno} (net)`)}</div><div className="value">{euro(s.fatturatoAnno)}</div></div>
+            <div className="card"><div className="label">{t("Fatturato {anno} (imponibile)", "Turnover {anno} (net)", { anno })}</div><div className="value">{euro(s.fatturatoAnno)}</div></div>
             <div className="card"><div className="label">{t("Fatturato del mese", "Turnover this month")}</div><div className="value">{euro(s.fatturatoMese)}</div></div>
             <div className="card"><div className="label">{t("Da incassare", "To collect")}</div><div className="value">{euro(s.daIncassare)}</div></div>
             <div className="card"><div className="label">{t("Incassi scaduti", "Overdue receivables")}</div><div className="value" style={{ color: s.scaduti ? "var(--danger)" : undefined }}>{euro(s.scaduti)}</div></div>

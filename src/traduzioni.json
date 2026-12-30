@@ -1,0 +1,2292 @@
+{
+ "Dashboard": {
+  "fr": "Tableau de bord",
+  "pt": "Painel",
+  "es": "Panel"
+ },
+ "Anagrafiche": {
+  "fr": "Contacts",
+  "pt": "Contactos",
+  "es": "Contactos"
+ },
+ "Clienti": {
+  "fr": "Clients",
+  "pt": "Clientes",
+  "es": "Clientes"
+ },
+ "Fornitori": {
+  "fr": "Fournisseurs",
+  "pt": "Fornecedores",
+  "es": "Proveedores"
+ },
+ "Magazzino": {
+  "fr": "Stock",
+  "pt": "Armazém",
+  "es": "Almacén"
+ },
+ "Articoli": {
+  "fr": "Articles",
+  "pt": "Artigos",
+  "es": "Artículos"
+ },
+ "Movimenti": {
+  "fr": "Mouvements",
+  "pt": "Movimentos",
+  "es": "Movimientos"
+ },
+ "Vendite": {
+  "fr": "Ventes",
+  "pt": "Vendas",
+  "es": "Ventas"
+ },
+ "Preventivi": {
+  "fr": "Devis",
+  "pt": "Orçamentos",
+  "es": "Presupuestos"
+ },
+ "DDT|Delivery notes": {
+  "fr": "Bons de livraison",
+  "pt": "Guias de transporte",
+  "es": "Albaranes"
+ },
+ "DDT|Delivery note": {
+  "fr": "Bon de livraison",
+  "pt": "Guia de transporte",
+  "es": "Albarán"
+ },
+ "Fatture": {
+  "fr": "Factures",
+  "pt": "Faturas",
+  "es": "Facturas"
+ },
+ "Note di credito": {
+  "fr": "Avoirs",
+  "pt": "Notas de crédito",
+  "es": "Notas de crédito"
+ },
+ "Amministrazione": {
+  "fr": "Administration",
+  "pt": "Administração",
+  "es": "Administración"
+ },
+ "Scadenzario": {
+  "fr": "Échéancier",
+  "pt": "Vencimentos",
+  "es": "Vencimientos"
+ },
+ "Impostazioni": {
+  "fr": "Paramètres",
+  "pt": "Definições",
+  "es": "Ajustes"
+ },
+ "Il mio account": {
+  "fr": "Mon compte",
+  "pt": "A minha conta",
+  "es": "Mi cuenta"
+ },
+ "Assistenza e feedback": {
+  "fr": "Assistance et avis",
+  "pt": "Assistência e opiniões",
+  "es": "Asistencia y opiniones"
+ },
+ "amministratore": {
+  "fr": "administrateur",
+  "pt": "administrador",
+  "es": "administrador"
+ },
+ "operatore": {
+  "fr": "opérateur",
+  "pt": "operador",
+  "es": "operador"
+ },
+ " · in rete": {
+  "fr": " · en réseau",
+  "pt": " · em rede",
+  "es": " · en red"
+ },
+ "Esci": {
+  "fr": "Se déconnecter",
+  "pt": "Terminar sessão",
+  "es": "Cerrar sesión"
+ },
+ "Versione di prova gratuita: può contenere errori. Fai backup regolari.": {
+  "fr": "Version d'essai gratuite : elle peut contenir des erreurs. Fais des sauvegardes régulières.",
+  "pt": "Versão de teste gratuita: pode conter erros. Faz cópias de segurança regulares.",
+  "es": "Versión de prueba gratuita: puede contener errores. Haz copias de seguridad regulares."
+ },
+ "Segnala un problema": {
+  "fr": "Signaler un problème",
+  "pt": "Comunicar um problema",
+  "es": "Informar de un problema"
+ },
+ "È disponibile la versione {versione}.": {
+  "fr": "La version {versione} est disponible.",
+  "pt": "A versão {versione} está disponível.",
+  "es": "La versión {versione} está disponible."
+ },
+ "Aggiornamento…": {
+  "fr": "Mise à jour…",
+  "pt": "A atualizar…",
+  "es": "Actualizando…"
+ },
+ "Download {percent}%…": {
+  "fr": "Téléchargement {percent} %…",
+  "pt": "Transferência {percent}%…",
+  "es": "Descarga {percent} %…"
+ },
+ "Aggiorna ora": {
+  "fr": "Mettre à jour",
+  "pt": "Atualizar agora",
+  "es": "Actualizar ahora"
+ },
+ "Hai già la versione più recente.": {
+  "fr": "Tu as déjà la version la plus récente.",
+  "pt": "Já tens a versão mais recente.",
+  "es": "Ya tienes la versión más reciente."
+ },
+ "Aggiornamento automatico non riuscito": {
+  "fr": "Échec de la mise à jour automatique",
+  "pt": "A atualização automática falhou",
+  "es": "La actualización automática ha fallado"
+ },
+ "Scaricalo da wolmuti.com": {
+  "fr": "Télécharge-le sur wolmuti.com",
+  "pt": "Transfere-o de wolmuti.com",
+  "es": "Descárgalo de wolmuti.com"
+ },
+ "Conferma": {
+  "fr": "Confirmation",
+  "pt": "Confirmar",
+  "es": "Confirmar"
+ },
+ "Sì": {
+  "fr": "Oui",
+  "pt": "Sim",
+  "es": "Sí"
+ },
+ "No": {
+  "fr": "Non",
+  "pt": "Não",
+  "es": "No"
+ },
+ "Ordinario": {
+  "fr": "Ordinaire",
+  "pt": "Normal",
+  "es": "Ordinario"
+ },
+ "Contribuenti minimi": {
+  "fr": "Contribuables minimes",
+  "pt": "Contribuintes mínimos",
+  "es": "Contribuyentes mínimos"
+ },
+ "Agricoltura e attività connesse e pesca": {
+  "fr": "Agriculture, activités connexes et pêche",
+  "pt": "Agricultura, atividades conexas e pesca",
+  "es": "Agricultura, actividades conexas y pesca"
+ },
+ "Vendita sali e tabacchi": {
+  "fr": "Vente de sel et de tabac",
+  "pt": "Venda de sal e tabaco",
+  "es": "Venta de sal y tabaco"
+ },
+ "Commercio fiammiferi": {
+  "fr": "Commerce d'allumettes",
+  "pt": "Comércio de fósforos",
+  "es": "Comercio de cerillas"
+ },
+ "Editoria": {
+  "fr": "Édition",
+  "pt": "Edição",
+  "es": "Edición"
+ },
+ "Gestione servizi telefonia pubblica": {
+  "fr": "Services de téléphonie publique",
+  "pt": "Serviços de telefonia pública",
+  "es": "Servicios de telefonía pública"
+ },
+ "Rivendita documenti di trasporto pubblico e di sosta": {
+  "fr": "Revente de titres de transport public et de stationnement",
+  "pt": "Revenda de títulos de transporte público e estacionamento",
+  "es": "Reventa de títulos de transporte público y aparcamiento"
+ },
+ "Intrattenimenti, giochi e altre attività": {
+  "fr": "Divertissements, jeux et autres activités",
+  "pt": "Entretenimento, jogos e outras atividades",
+  "es": "Espectáculos, juegos y otras actividades"
+ },
+ "Agenzie viaggi e turismo": {
+  "fr": "Agences de voyages et de tourisme",
+  "pt": "Agências de viagens e turismo",
+  "es": "Agencias de viajes y turismo"
+ },
+ "Agriturismo": {
+  "fr": "Agritourisme",
+  "pt": "Agroturismo",
+  "es": "Agroturismo"
+ },
+ "Vendite a domicilio": {
+  "fr": "Ventes à domicile",
+  "pt": "Vendas ao domicílio",
+  "es": "Ventas a domicilio"
+ },
+ "Rivendita beni usati, oggetti d'arte, antiquariato": {
+  "fr": "Revente de biens d'occasion, objets d'art, antiquités",
+  "pt": "Revenda de bens usados, objetos de arte, antiguidades",
+  "es": "Reventa de bienes usados, objetos de arte, antigüedades"
+ },
+ "Agenzie di vendite all'asta di oggetti d'arte": {
+  "fr": "Agences de vente aux enchères d'objets d'art",
+  "pt": "Leiloeiras de objetos de arte",
+  "es": "Agencias de subastas de objetos de arte"
+ },
+ "IVA per cassa P.A.": {
+  "fr": "TVA sur encaissements (administration publique)",
+  "pt": "IVA de caixa (administração pública)",
+  "es": "IVA de caja (administración pública)"
+ },
+ "IVA per cassa": {
+  "fr": "TVA sur encaissements",
+  "pt": "IVA de caixa",
+  "es": "IVA de caja"
+ },
+ "Altro": {
+  "fr": "Autre",
+  "pt": "Outro",
+  "es": "Otro"
+ },
+ "Regime forfettario": {
+  "fr": "Régime forfaitaire (forfettario)",
+  "pt": "Regime forfetário (forfettario)",
+  "es": "Régimen a tanto alzado (forfettario)"
+ },
+ "Regime transfrontaliero di franchigia IVA": {
+  "fr": "Régime transfrontalier de franchise de TVA",
+  "pt": "Regime transfronteiriço de isenção de IVA",
+  "es": "Régimen transfronterizo de franquicia de IVA"
+ },
+ "Regime forfettario terzo settore (dal 2027)": {
+  "fr": "Régime forfaitaire du tiers secteur (à partir de 2027)",
+  "pt": "Regime simplificado do terceiro setor (a partir de 2027)",
+  "es": "Régimen simplificado del tercer sector (desde 2027)"
+ },
+ "Escluse ex art. 15": {
+  "fr": "Exclues (art. 15)",
+  "pt": "Excluídas (art. 15)",
+  "es": "Excluidas (art. 15)"
+ },
+ "Non soggette - artt. da 7 a 7-septies": {
+  "fr": "Non soumises - art. 7 à 7-septies",
+  "pt": "Não sujeitas - art. 7 a 7-septies",
+  "es": "No sujetas - arts. 7 a 7-septies"
+ },
+ "Non soggette - altri casi (es. forfettari)": {
+  "fr": "Non soumises - autres cas (ex. régime forfaitaire)",
+  "pt": "Não sujeitas - outros casos (ex. regime forfetário)",
+  "es": "No sujetas - otros casos (p. ej. a tanto alzado)"
+ },
+ "Non imponibili - esportazioni": {
+  "fr": "Non imposables - exportations",
+  "pt": "Não tributáveis - exportações",
+  "es": "No imponibles - exportaciones"
+ },
+ "Non imponibili - cessioni intracomunitarie": {
+  "fr": "Non imposables - livraisons intracommunautaires",
+  "pt": "Não tributáveis - transmissões intracomunitárias",
+  "es": "No imponibles - entregas intracomunitarias"
+ },
+ "Non imponibili - cessioni verso San Marino": {
+  "fr": "Non imposables - livraisons vers Saint-Marin",
+  "pt": "Não tributáveis - transmissões para São Marinho",
+  "es": "No imponibles - entregas a San Marino"
+ },
+ "Non imponibili - operazioni assimilate alle esportazioni": {
+  "fr": "Non imposables - opérations assimilées aux exportations",
+  "pt": "Não tributáveis - operações equiparadas a exportações",
+  "es": "No imponibles - operaciones asimiladas a exportaciones"
+ },
+ "Non imponibili - a seguito di dichiarazioni d'intento": {
+  "fr": "Non imposables - avec déclaration d'intention",
+  "pt": "Não tributáveis - com declaração de intenção",
+  "es": "No imponibles - con declaración de intenciones"
+ },
+ "Non imponibili - altre operazioni": {
+  "fr": "Non imposables - autres opérations",
+  "pt": "Não tributáveis - outras operações",
+  "es": "No imponibles - otras operaciones"
+ },
+ "Esenti": {
+  "fr": "Exonérées",
+  "pt": "Isentas",
+  "es": "Exentas"
+ },
+ "Regime del margine / IVA non esposta": {
+  "fr": "Régime de la marge / TVA non indiquée",
+  "pt": "Regime da margem / IVA não discriminado",
+  "es": "Régimen del margen / IVA no indicado"
+ },
+ "Reverse charge - rottami": {
+  "fr": "Autoliquidation - ferraille",
+  "pt": "Autoliquidação - sucata",
+  "es": "Inversión del sujeto pasivo - chatarra"
+ },
+ "Reverse charge - oro e argento": {
+  "fr": "Autoliquidation - or et argent",
+  "pt": "Autoliquidação - ouro e prata",
+  "es": "Inversión del sujeto pasivo - oro y plata"
+ },
+ "Reverse charge - subappalto edilizia": {
+  "fr": "Autoliquidation - sous-traitance du bâtiment",
+  "pt": "Autoliquidação - subempreitada de construção",
+  "es": "Inversión del sujeto pasivo - subcontratas de construcción"
+ },
+ "Reverse charge - cessione fabbricati": {
+  "fr": "Autoliquidation - vente d'immeubles",
+  "pt": "Autoliquidação - venda de edifícios",
+  "es": "Inversión del sujeto pasivo - venta de edificios"
+ },
+ "Reverse charge - telefoni cellulari": {
+  "fr": "Autoliquidation - téléphones portables",
+  "pt": "Autoliquidação - telemóveis",
+  "es": "Inversión del sujeto pasivo - teléfonos móviles"
+ },
+ "Reverse charge - prodotti elettronici": {
+  "fr": "Autoliquidation - produits électroniques",
+  "pt": "Autoliquidação - produtos eletrónicos",
+  "es": "Inversión del sujeto pasivo - productos electrónicos"
+ },
+ "Reverse charge - comparto edile e settori connessi": {
+  "fr": "Autoliquidation - bâtiment et secteurs connexes",
+  "pt": "Autoliquidação - construção e setores conexos",
+  "es": "Inversión del sujeto pasivo - construcción y sectores conexos"
+ },
+ "Reverse charge - settore energetico": {
+  "fr": "Autoliquidation - secteur de l'énergie",
+  "pt": "Autoliquidação - setor energético",
+  "es": "Inversión del sujeto pasivo - sector energético"
+ },
+ "Reverse charge - altri casi": {
+  "fr": "Autoliquidation - autres cas",
+  "pt": "Autoliquidação - outros casos",
+  "es": "Inversión del sujeto pasivo - otros casos"
+ },
+ "IVA assolta in altro stato UE": {
+  "fr": "TVA payée dans un autre État de l'UE",
+  "pt": "IVA pago noutro Estado da UE",
+  "es": "IVA pagado en otro Estado de la UE"
+ },
+ "Contanti": {
+  "fr": "Espèces",
+  "pt": "Numerário",
+  "es": "Efectivo"
+ },
+ "Assegno": {
+  "fr": "Chèque",
+  "pt": "Cheque",
+  "es": "Cheque"
+ },
+ "Assegno circolare": {
+  "fr": "Chèque de banque",
+  "pt": "Cheque bancário",
+  "es": "Cheque bancario"
+ },
+ "Bonifico": {
+  "fr": "Virement",
+  "pt": "Transferência bancária",
+  "es": "Transferencia bancaria"
+ },
+ "Carta di pagamento": {
+  "fr": "Carte de paiement",
+  "pt": "Cartão de pagamento",
+  "es": "Tarjeta de pago"
+ },
+ "RIBA": {
+  "fr": "RIBA",
+  "pt": "RIBA",
+  "es": "RIBA"
+ },
+ "SEPA Direct Debit": {
+  "fr": "Prélèvement SEPA",
+  "pt": "Débito direto SEPA",
+  "es": "Adeudo directo SEPA"
+ },
+ "PagoPA": {
+  "fr": "PagoPA",
+  "pt": "PagoPA",
+  "es": "PagoPA"
+ },
+ "Preventivo": {
+  "fr": "Devis",
+  "pt": "Orçamento",
+  "es": "Presupuesto"
+ },
+ "Nuovo preventivo": {
+  "fr": "Nouveau devis",
+  "pt": "Novo orçamento",
+  "es": "Nuevo presupuesto"
+ },
+ "Nuovo DDT": {
+  "fr": "Nouveau bon de livraison",
+  "pt": "Nova guia de transporte",
+  "es": "Nuevo albarán"
+ },
+ "Fattura": {
+  "fr": "Facture",
+  "pt": "Fatura",
+  "es": "Factura"
+ },
+ "Nuova fattura": {
+  "fr": "Nouvelle facture",
+  "pt": "Nova fatura",
+  "es": "Nueva factura"
+ },
+ "Nota di credito": {
+  "fr": "Avoir",
+  "pt": "Nota de crédito",
+  "es": "Nota de crédito"
+ },
+ "Nuova nota di credito": {
+  "fr": "Nouvel avoir",
+  "pt": "Nova nota de crédito",
+  "es": "Nueva nota de crédito"
+ },
+ "Non generata": {
+  "fr": "Non générée",
+  "pt": "Não gerada",
+  "es": "No generada"
+ },
+ "XML generato": {
+  "fr": "XML généré",
+  "pt": "XML gerado",
+  "es": "XML generado"
+ },
+ "Inviata": {
+  "fr": "Envoyée",
+  "pt": "Enviada",
+  "es": "Enviada"
+ },
+ "Consegnata": {
+  "fr": "Remise",
+  "pt": "Entregue",
+  "es": "Entregada"
+ },
+ "Scartata": {
+  "fr": "Rejetée",
+  "pt": "Rejeitada",
+  "es": "Rechazada"
+ },
+ "aperto": {
+  "fr": "ouvert",
+  "pt": "aberto",
+  "es": "abierto"
+ },
+ "inviato": {
+  "fr": "envoyé",
+  "pt": "enviado",
+  "es": "enviado"
+ },
+ "accettato": {
+  "fr": "accepté",
+  "pt": "aceite",
+  "es": "aceptado"
+ },
+ "rifiutato": {
+  "fr": "refusé",
+  "pt": "recusado",
+  "es": "rechazado"
+ },
+ "evaso": {
+  "fr": "traité",
+  "pt": "concluído",
+  "es": "completado"
+ },
+ "emesso": {
+  "fr": "émis",
+  "pt": "emitido",
+  "es": "emitido"
+ },
+ "emessa": {
+  "fr": "émise",
+  "pt": "emitida",
+  "es": "emitida"
+ },
+ "pagata": {
+  "fr": "payée",
+  "pt": "paga",
+  "es": "pagada"
+ },
+ "La fattura non può essere generata:": {
+  "fr": "La facture ne peut pas être générée :",
+  "pt": "A fatura não pode ser gerada:",
+  "es": "No se puede generar la factura:"
+ },
+ "Documento non trovato": {
+  "fr": "Document introuvable",
+  "pt": "Documento não encontrado",
+  "es": "Documento no encontrado"
+ },
+ "Cliente non trovato": {
+  "fr": "Client introuvable",
+  "pt": "Cliente não encontrado",
+  "es": "Cliente no encontrado"
+ },
+ "Solo fatture e note di credito generano XML.": {
+  "fr": "Seuls les factures et les avoirs génèrent un XML.",
+  "pt": "Só as faturas e as notas de crédito geram XML.",
+  "es": "Solo las facturas y las notas de crédito generan XML."
+ },
+ "Partita IVA dell'azienda mancante o non valida (Impostazioni).": {
+  "fr": "Numéro de TVA de l'entreprise absent ou non valide (Paramètres).",
+  "pt": "Número de IVA da empresa em falta ou inválido (Definições).",
+  "es": "Falta el número de IVA de la empresa o no es válido (Ajustes)."
+ },
+ "Ragione sociale (o nome e cognome) dell'azienda mancante.": {
+  "fr": "Raison sociale (ou prénom et nom) de l'entreprise manquante.",
+  "pt": "Falta a designação social (ou nome e apelido) da empresa.",
+  "es": "Falta la razón social (o nombre y apellidos) de la empresa."
+ },
+ "Indirizzo, CAP o comune dell'azienda mancanti.": {
+  "fr": "Adresse, code postal ou commune de l'entreprise manquants.",
+  "pt": "Faltam morada, código postal ou localidade da empresa.",
+  "es": "Faltan la dirección, el código postal o el municipio de la empresa."
+ },
+ "Regime fiscale dell'azienda mancante.": {
+  "fr": "Régime fiscal de l'entreprise manquant.",
+  "pt": "Falta o regime fiscal da empresa.",
+  "es": "Falta el régimen fiscal de la empresa."
+ },
+ "Il cliente deve avere ragione sociale oppure nome e cognome.": {
+  "fr": "Le client doit avoir une raison sociale ou un prénom et un nom.",
+  "pt": "O cliente deve ter designação social ou nome e apelido.",
+  "es": "El cliente debe tener razón social o nombre y apellidos."
+ },
+ "Il cliente deve avere partita IVA o codice fiscale.": {
+  "fr": "Le client doit avoir un numéro de TVA ou un code fiscal.",
+  "pt": "O cliente deve ter número de IVA ou código fiscal.",
+  "es": "El cliente debe tener número de IVA o código fiscal."
+ },
+ "Partita IVA del cliente non valida.": {
+  "fr": "Numéro de TVA du client non valide.",
+  "pt": "Número de IVA do cliente inválido.",
+  "es": "El número de IVA del cliente no es válido."
+ },
+ "Codice fiscale del cliente non valido.": {
+  "fr": "Code fiscal du client non valide.",
+  "pt": "Código fiscal do cliente inválido.",
+  "es": "El código fiscal del cliente no es válido."
+ },
+ "CAP del cliente non valido.": {
+  "fr": "Code postal du client non valide.",
+  "pt": "Código postal do cliente inválido.",
+  "es": "El código postal del cliente no es válido."
+ },
+ "Indirizzo o comune del cliente mancanti.": {
+  "fr": "Adresse ou commune du client manquante.",
+  "pt": "Faltam a morada ou a localidade do cliente.",
+  "es": "Faltan la dirección o el municipio del cliente."
+ },
+ "Codice destinatario del cliente non valido (7 caratteri).": {
+  "fr": "Code destinataire du client non valide (7 caractères).",
+  "pt": "Código de destinatário do cliente inválido (7 caracteres).",
+  "es": "El código de destinatario del cliente no es válido (7 caracteres)."
+ },
+ "Riga {v}: descrizione mancante.": {
+  "fr": "Ligne {v} : description manquante.",
+  "pt": "Linha {v}: falta a descrição.",
+  "es": "Línea {v}: falta la descripción."
+ },
+ "Riga {v}: con IVA 0% va indicata la natura (es. N2.2).": {
+  "fr": "Ligne {v} : avec une TVA à 0 %, indique la nature (ex. N2.2).",
+  "pt": "Linha {v}: com IVA a 0%, indica a natureza (ex. N2.2).",
+  "es": "Línea {v}: con IVA del 0 % indica la naturaleza (p. ej. N2.2)."
+ },
+ "Indica la fattura a cui si riferisce la nota di credito.": {
+  "fr": "Indique la facture à laquelle se rapporte l'avoir.",
+  "pt": "Indica a fatura a que se refere a nota de crédito.",
+  "es": "Indica la factura a la que se refiere la nota de crédito."
+ },
+ "Immagini": {
+  "fr": "Images",
+  "pt": "Imagens",
+  "es": "Imágenes"
+ },
+ "Backup": {
+  "fr": "Sauvegarde",
+  "pt": "Cópia de segurança",
+  "es": "Copia de seguridad"
+ },
+ "Impossibile eliminare: ci sono documenti collegati a questa anagrafica.": {
+  "fr": "Suppression impossible : des documents sont liés à cette fiche.",
+  "pt": "Não é possível eliminar: há documentos ligados a esta ficha.",
+  "es": "No se puede eliminar: hay documentos vinculados a esta ficha."
+ },
+ "Seleziona un cliente.": {
+  "fr": "Sélectionne un client.",
+  "pt": "Seleciona um cliente.",
+  "es": "Selecciona un cliente."
+ },
+ "Inserisci almeno una riga.": {
+  "fr": "Ajoute au moins une ligne.",
+  "pt": "Adiciona pelo menos uma linha.",
+  "es": "Añade al menos una línea."
+ },
+ "Il numero {numero}/{anno} è già usato.": {
+  "fr": "Le numéro {numero}/{anno} est déjà utilisé.",
+  "pt": "O número {numero}/{anno} já está a ser usado.",
+  "es": "El número {numero}/{anno} ya está en uso."
+ },
+ "Una fattura già inviata allo SDI non può essere eliminata: emetti una nota di credito.": {
+  "fr": "Une facture déjà envoyée au SDI ne peut pas être supprimée : émets un avoir.",
+  "pt": "Uma fatura já enviada ao SDI não pode ser eliminada: emite uma nota de crédito.",
+  "es": "Una factura ya enviada al SDI no se puede eliminar: emite una nota de crédito."
+ },
+ "Le due password non coincidono.": {
+  "fr": "Les deux mots de passe ne correspondent pas.",
+  "pt": "As duas palavras-passe não coincidem.",
+  "es": "Las dos contraseñas no coinciden."
+ },
+ "Password cambiata.": {
+  "fr": "Mot de passe modifié.",
+  "pt": "Palavra-passe alterada.",
+  "es": "Contraseña cambiada."
+ },
+ "Cambia la tua password": {
+  "fr": "Changer ton mot de passe",
+  "pt": "Alterar a tua palavra-passe",
+  "es": "Cambiar tu contraseña"
+ },
+ "Password attuale": {
+  "fr": "Mot de passe actuel",
+  "pt": "Palavra-passe atual",
+  "es": "Contraseña actual"
+ },
+ "Nuova password (min. 8)": {
+  "fr": "Nouveau mot de passe (min. 8)",
+  "pt": "Nova palavra-passe (mín. 8)",
+  "es": "Nueva contraseña (mín. 8)"
+ },
+ "Ripeti nuova password": {
+  "fr": "Répéter le nouveau mot de passe",
+  "pt": "Repetir a nova palavra-passe",
+  "es": "Repetir la nueva contraseña"
+ },
+ "Cambia password": {
+  "fr": "Changer le mot de passe",
+  "pt": "Alterar palavra-passe",
+  "es": "Cambiar contraseña"
+ },
+ "Utenti": {
+  "fr": "Utilisateurs",
+  "pt": "Utilizadores",
+  "es": "Usuarios"
+ },
+ "+ Nuovo utente": {
+  "fr": "+ Nouvel utilisateur",
+  "pt": "+ Novo utilizador",
+  "es": "+ Nuevo usuario"
+ },
+ "Gli amministratori gestiscono impostazioni, utenti e backup. Gli operatori lavorano su anagrafiche, magazzino e documenti.": {
+  "fr": "Les administrateurs gèrent les paramètres, les utilisateurs et les sauvegardes. Les opérateurs travaillent sur les fiches, le stock et les documents.",
+  "pt": "Os administradores gerem definições, utilizadores e cópias de segurança. Os operadores trabalham com fichas, armazém e documentos.",
+  "es": "Los administradores gestionan los ajustes, los usuarios y las copias de seguridad. Los operadores trabajan con fichas, almacén y documentos."
+ },
+ "Nome utente": {
+  "fr": "Nom d'utilisateur",
+  "pt": "Nome de utilizador",
+  "es": "Nombre de usuario"
+ },
+ "Nome e cognome": {
+  "fr": "Prénom et nom",
+  "pt": "Nome e apelido",
+  "es": "Nombre y apellidos"
+ },
+ "Ruolo": {
+  "fr": "Rôle",
+  "pt": "Função",
+  "es": "Rol"
+ },
+ "Operatore": {
+  "fr": "Opérateur",
+  "pt": "Operador",
+  "es": "Operador"
+ },
+ "Amministratore": {
+  "fr": "Administrateur",
+  "pt": "Administrador",
+  "es": "Administrador"
+ },
+ "Nuova password (vuoto = invariata)": {
+  "fr": "Nouveau mot de passe (vide = inchangé)",
+  "pt": "Nova palavra-passe (vazio = inalterada)",
+  "es": "Nueva contraseña (vacío = sin cambios)"
+ },
+ "Password (min. 8)": {
+  "fr": "Mot de passe (min. 8)",
+  "pt": "Palavra-passe (mín. 8)",
+  "es": "Contraseña (mín. 8)"
+ },
+ "Attivo": {
+  "fr": "Actif",
+  "pt": "Ativo",
+  "es": "Activo"
+ },
+ "Salva utente": {
+  "fr": "Enregistrer l'utilisateur",
+  "pt": "Guardar utilizador",
+  "es": "Guardar usuario"
+ },
+ "Annulla": {
+  "fr": "Annuler",
+  "pt": "Cancelar",
+  "es": "Cancelar"
+ },
+ "Utente": {
+  "fr": "Utilisateur",
+  "pt": "Utilizador",
+  "es": "Usuario"
+ },
+ "Nome|Name": {
+  "fr": "Nom",
+  "pt": "Nome",
+  "es": "Nombre"
+ },
+ "Nome|First name": {
+  "fr": "Prénom",
+  "pt": "Nome próprio",
+  "es": "Nombre"
+ },
+ "Ultimo accesso": {
+  "fr": "Dernière connexion",
+  "pt": "Último acesso",
+  "es": "Último acceso"
+ },
+ "disattivato": {
+  "fr": "désactivé",
+  "pt": "desativado",
+  "es": "desactivado"
+ },
+ "Modifica": {
+  "fr": "Modifier",
+  "pt": "Editar",
+  "es": "Editar"
+ },
+ "Eliminare l'utente {username}?": {
+  "fr": "Supprimer l'utilisateur {username} ?",
+  "pt": "Eliminar o utilizador {username}?",
+  "es": "¿Eliminar el usuario {username}?"
+ },
+ "Elimina": {
+  "fr": "Supprimer",
+  "pt": "Eliminar",
+  "es": "Eliminar"
+ },
+ "Uso su un solo computer": {
+  "fr": "Utilisation sur un seul ordinateur",
+  "pt": "Uso num só computador",
+  "es": "Uso en un solo ordenador"
+ },
+ "Server per più postazioni": {
+  "fr": "Serveur pour plusieurs postes",
+  "pt": "Servidor para vários postos",
+  "es": "Servidor para varios puestos"
+ },
+ "Postazione collegata a un server": {
+  "fr": "Poste connecté à un serveur",
+  "pt": "Posto ligado a um servidor",
+  "es": "Puesto conectado a un servidor"
+ },
+ "Confermi? L'app verrà riavviata.": {
+  "fr": "Tu confirmes ? Le programme va redémarrer.",
+  "pt": "Confirmas? O programa vai reiniciar.",
+  "es": "¿Confirmas? El programa se reiniciará."
+ },
+ "Rete": {
+  "fr": "Réseau",
+  "pt": "Rede",
+  "es": "Red"
+ },
+ "Modalità attuale": {
+  "fr": "Mode actuel",
+  "pt": "Modo atual",
+  "es": "Modo actual"
+ },
+ "Sugli altri computer installa il gestionale, scegli «Postazione collegata a un server» e inserisci:": {
+  "fr": "Sur les autres ordinateurs, installe le programme, choisis « Poste connecté à un serveur » et saisis :",
+  "pt": "Nos outros computadores instala o programa, escolhe «Posto ligado a um servidor» e introduz:",
+  "es": "En los otros ordenadores instala el programa, elige «Puesto conectado a un servidor» y escribe:"
+ },
+ "  oppure  ": {
+  "fr": "  ou  ",
+  "pt": "  ou  ",
+  "es": "  o  "
+ },
+ "indirizzo di questo PC, porta {port}": {
+  "fr": "adresse de ce PC, port {port}",
+  "pt": "endereço deste PC, porta {port}",
+  "es": "dirección de este PC, puerto {port}"
+ },
+ "Al primo avvio Windows può chiedere di consentire l'accesso alla rete: rispondi Consenti (reti private).": {
+  "fr": "Au premier démarrage, Windows peut demander d'autoriser l'accès au réseau : réponds Autoriser (réseaux privés).",
+  "pt": "No primeiro arranque, o Windows pode pedir para permitir o acesso à rede: responde Permitir (redes privadas).",
+  "es": "En el primer inicio, Windows puede pedir permiso para acceder a la red: responde Permitir (redes privadas)."
+ },
+ "Server": {
+  "fr": "Serveur",
+  "pt": "Servidor",
+  "es": "Servidor"
+ },
+ "Passa a uso su un solo computer": {
+  "fr": "Passer à un seul ordinateur",
+  "pt": "Mudar para um só computador",
+  "es": "Cambiar a un solo ordenador"
+ },
+ "Trasforma questo PC in server": {
+  "fr": "Transformer ce PC en serveur",
+  "pt": "Transformar este PC em servidor",
+  "es": "Convertir este PC en servidor"
+ },
+ "indirizzo del server, es. 192.168.1.10": {
+  "fr": "adresse du serveur, ex. 192.168.1.10",
+  "pt": "endereço do servidor, ex. 192.168.1.10",
+  "es": "dirección del servidor, p. ej. 192.168.1.10"
+ },
+ "Collega questo PC a un server": {
+  "fr": "Connecter ce PC à un serveur",
+  "pt": "Ligar este PC a um servidor",
+  "es": "Conectar este PC a un servidor"
+ },
+ "es. 192.168.1.10": {
+  "fr": "ex. 192.168.1.10",
+  "pt": "ex. 192.168.1.10",
+  "es": "p. ej. 192.168.1.10"
+ },
+ "Cambia indirizzo del server": {
+  "fr": "Changer l'adresse du serveur",
+  "pt": "Alterar endereço do servidor",
+  "es": "Cambiar la dirección del servidor"
+ },
+ "Collegandoti a un server lavorerai sui dati del server; i dati salvati finora su questo PC non vengono cancellati, ma non saranno più visibili finché non torni all'uso su un solo computer.": {
+  "fr": "En te connectant à un serveur, tu travailles sur ses données. Les données enregistrées sur ce PC ne sont pas supprimées, mais elles ne seront plus visibles tant que tu ne reviens pas à un seul ordinateur.",
+  "pt": "Ao ligares-te a um servidor, trabalhas com os dados dele. Os dados guardados neste PC não são apagados, mas só voltam a aparecer quando regressares a um só computador.",
+  "es": "Al conectarte a un servidor trabajas con sus datos. Los datos guardados en este PC no se borran, pero no se verán hasta que vuelvas a un solo ordenador."
+ },
+ "Il passaggio da postazione a server va fatto reinstallando, per non creare due archivi separati.": {
+  "fr": "Pour passer de poste à serveur, il faut réinstaller, afin de ne pas créer deux archives séparées.",
+  "pt": "Para passar de posto a servidor é preciso reinstalar, para não criar dois arquivos separados.",
+  "es": "Para pasar de puesto a servidor hay que reinstalar, para no crear dos archivos separados."
+ },
+ "Statistiche": {
+  "fr": "Statistiques",
+  "pt": "Estatísticas",
+  "es": "Estadísticas"
+ },
+ "Installazioni e aggiornamenti": {
+  "fr": "Installations et mises à jour",
+  "pt": "Instalações e atualizações",
+  "es": "Instalaciones y actualizaciones"
+ },
+ "attive": {
+  "fr": "activées",
+  "pt": "ativas",
+  "es": "activadas"
+ },
+ "disattivate": {
+  "fr": "désactivées",
+  "pt": "desativadas",
+  "es": "desactivadas"
+ },
+ "Disattiva": {
+  "fr": "Désactiver",
+  "pt": "Desativar",
+  "es": "Desactivar"
+ },
+ "Attiva": {
+  "fr": "Activer",
+  "pt": "Ativar",
+  "es": "Activar"
+ },
+ "Statistiche d'uso giornaliere": {
+  "fr": "Statistiques d'utilisation quotidiennes",
+  "pt": "Estatísticas de uso diárias",
+  "es": "Estadísticas de uso diarias"
+ },
+ "attive. Grazie!": {
+  "fr": "activées. Merci !",
+  "pt": "ativas. Obrigado!",
+  "es": "activadas. ¡Gracias!"
+ },
+ "disattivate (non viene inviato nulla).": {
+  "fr": "désactivées (rien n'est envoyé).",
+  "pt": "desativadas (nada é enviado).",
+  "es": "desactivadas (no se envía nada)."
+ },
+ "Disattivandole chiediamo anche la cancellazione dei dati già inviati da questo computer.": {
+  "fr": "En les désactivant, nous demandons aussi la suppression des données déjà envoyées par cet ordinateur.",
+  "pt": "Ao desativá-las, pedimos também a eliminação dos dados já enviados por este computador.",
+  "es": "Al desactivarlas, pedimos también que se borren los datos ya enviados desde este ordenador."
+ },
+ "Disattiva statistiche d'uso": {
+  "fr": "Désactiver les statistiques d'utilisation",
+  "pt": "Desativar estatísticas de uso",
+  "es": "Desactivar las estadísticas de uso"
+ },
+ "Attiva statistiche d'uso": {
+  "fr": "Activer les statistiques d'utilisation",
+  "pt": "Ativar estatísticas de uso",
+  "es": "Activar las estadísticas de uso"
+ },
+ "Lingua": {
+  "fr": "Langue",
+  "pt": "Idioma",
+  "es": "Idioma"
+ },
+ "Lingua del programma": {
+  "fr": "Langue du programme",
+  "pt": "Idioma do programa",
+  "es": "Idioma del programa"
+ },
+ "Automatica": {
+  "fr": "Automatique",
+  "pt": "Automático",
+  "es": "Automático"
+ },
+ "Informazioni": {
+  "fr": "À propos",
+  "pt": "Informações",
+  "es": "Información"
+ },
+ "Versione": {
+  "fr": "Version",
+  "pt": "Versão",
+  "es": "Versión"
+ },
+ "Versione BETA gratuita, fornita senza garanzie: wolmuti non è responsabile di problemi o danni al computer o ai dati, nei limiti previsti dalla legge. Il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale.": {
+  "fr": "Version BÊTA gratuite, fournie sans garantie : wolmuti n'est pas responsable des problèmes ou dommages causés à l'ordinateur ou aux données, dans les limites de la loi. Le programme n'est pas encore signé numériquement : la signature arrivera avec la version officielle.",
+  "pt": "Versão BETA gratuita, fornecida sem garantias: a wolmuti não é responsável por problemas ou danos no computador ou nos dados, nos limites da lei. O programa ainda não tem assinatura digital: chegará com a versão oficial.",
+  "es": "Versión BETA gratuita, sin garantías: wolmuti no se hace responsable de problemas o daños en el ordenador o en los datos, dentro de los límites de la ley. El programa aún no está firmado digitalmente: la firma llegará con la versión oficial."
+ },
+ "Cerca e installa aggiornamenti": {
+  "fr": "Rechercher et installer les mises à jour",
+  "pt": "Procurar e instalar atualizações",
+  "es": "Buscar e instalar actualizaciones"
+ },
+ "Nascondi licenza": {
+  "fr": "Masquer la licence",
+  "pt": "Ocultar a licença",
+  "es": "Ocultar la licencia"
+ },
+ "Leggi licenza e condizioni beta": {
+  "fr": "Lire la licence et les conditions de la bêta",
+  "pt": "Ler a licença e as condições da beta",
+  "es": "Leer la licencia y las condiciones de la beta"
+ },
+ "Gen Feb Mar Apr Mag Giu Lug Ago Set Ott Nov Dic": {
+  "fr": "Janv Févr Mars Avr Mai Juin Juil Août Sept Oct Nov Déc",
+  "pt": "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez",
+  "es": "Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic"
+ },
+ "Benvenuto! Inizia inserendo i dati della tua azienda e il logo in": {
+  "fr": "Bienvenue ! Commence par saisir les données de ton entreprise et le logo dans",
+  "pt": "Damos-te as boas-vindas! Começa por introduzir os dados da tua empresa e o logótipo em",
+  "es": "¡Te damos la bienvenida! Empieza introduciendo los datos de tu empresa y el logotipo en"
+ },
+ "Fatturato {anno} (imponibile)": {
+  "fr": "Chiffre d'affaires {anno} (HT)",
+  "pt": "Faturação {anno} (sem IVA)",
+  "es": "Facturación {anno} (sin IVA)"
+ },
+ "Fatturato del mese": {
+  "fr": "Chiffre d'affaires du mois",
+  "pt": "Faturação do mês",
+  "es": "Facturación del mes"
+ },
+ "Da incassare": {
+  "fr": "À encaisser",
+  "pt": "A receber",
+  "es": "Por cobrar"
+ },
+ "Incassi scaduti": {
+  "fr": "Encaissements en retard",
+  "pt": "Recebimentos em atraso",
+  "es": "Cobros vencidos"
+ },
+ "Da pagare ai fornitori": {
+  "fr": "À payer aux fournisseurs",
+  "pt": "A pagar a fornecedores",
+  "es": "Por pagar a proveedores"
+ },
+ "Preventivi aperti": {
+  "fr": "Devis ouverts",
+  "pt": "Orçamentos abertos",
+  "es": "Presupuestos abiertos"
+ },
+ "Fatturato mensile": {
+  "fr": "Chiffre d'affaires mensuel",
+  "pt": "Faturação mensal",
+  "es": "Facturación mensual"
+ },
+ "Articoli sotto scorta": {
+  "fr": "Articles sous le stock minimum",
+  "pt": "Artigos abaixo do stock mínimo",
+  "es": "Artículos por debajo del stock mínimo"
+ },
+ "Nessun articolo sotto la scorta minima.": {
+  "fr": "Aucun article sous le stock minimum.",
+  "pt": "Nenhum artigo abaixo do stock mínimo.",
+  "es": "Ningún artículo por debajo del stock mínimo."
+ },
+ "Codice": {
+  "fr": "Code",
+  "pt": "Código",
+  "es": "Código"
+ },
+ "Descrizione": {
+  "fr": "Description",
+  "pt": "Descrição",
+  "es": "Descripción"
+ },
+ "Giacenza": {
+  "fr": "Stock",
+  "pt": "Stock",
+  "es": "Existencias"
+ },
+ "Scorta minima": {
+  "fr": "Stock minimum",
+  "pt": "Stock mínimo",
+  "es": "Stock mínimo"
+ },
+ "Documento salvato.": {
+  "fr": "Document enregistré.",
+  "pt": "Documento guardado.",
+  "es": "Documento guardado."
+ },
+ "XML salvato in {path}. Caricalo sul portale \"Fatture e Corrispettivi\" dell'Agenzia delle Entrate o invialo tramite il tuo intermediario.": {
+  "fr": "XML enregistré dans {path}. Dépose-le sur le portail « Fatture e Corrispettivi » de l'administration fiscale italienne ou envoie-le par ton intermédiaire.",
+  "pt": "XML guardado em {path}. Carrega-o no portal «Fatture e Corrispettivi» da autoridade fiscal italiana ou envia-o através do teu intermediário.",
+  "es": "XML guardado en {path}. Súbelo al portal «Fatture e Corrispettivi» de la agencia tributaria italiana o envíalo a través de tu intermediario."
+ },
+ "Eliminare {tipo} {numero}/{anno}?": {
+  "fr": "Supprimer {tipo} {numero}/{anno} ?",
+  "pt": "Eliminar {tipo} {numero}/{anno}?",
+  "es": "¿Eliminar {tipo} {numero}/{anno}?"
+ },
+ "(nuovo)": {
+  "fr": "(nouveau)",
+  "pt": "(novo)",
+  "es": "(nuevo)"
+ },
+ "← Elenco": {
+  "fr": "← Liste",
+  "pt": "← Lista",
+  "es": "← Lista"
+ },
+ "Stampa / PDF": {
+  "fr": "Imprimer / PDF",
+  "pt": "Imprimir / PDF",
+  "es": "Imprimir / PDF"
+ },
+ "Crea DDT": {
+  "fr": "Créer un bon de livraison",
+  "pt": "Criar guia de transporte",
+  "es": "Crear albarán"
+ },
+ "Crea fattura": {
+  "fr": "Créer une facture",
+  "pt": "Criar fatura",
+  "es": "Crear factura"
+ },
+ "Crea nota di credito": {
+  "fr": "Créer un avoir",
+  "pt": "Criar nota de crédito",
+  "es": "Crear nota de crédito"
+ },
+ "Genera XML FatturaPA": {
+  "fr": "Générer le XML FatturaPA",
+  "pt": "Gerar XML FatturaPA",
+  "es": "Generar XML FatturaPA"
+ },
+ "Salva": {
+  "fr": "Enregistrer",
+  "pt": "Guardar",
+  "es": "Guardar"
+ },
+ "Cliente": {
+  "fr": "Client",
+  "pt": "Cliente",
+  "es": "Cliente"
+ },
+ "— seleziona cliente —": {
+  "fr": "— sélectionne un client —",
+  "pt": "— seleciona um cliente —",
+  "es": "— selecciona un cliente —"
+ },
+ "Data": {
+  "fr": "Date",
+  "pt": "Data",
+  "es": "Fecha"
+ },
+ "Numero (vuoto = automatico)": {
+  "fr": "Numéro (vide = automatique)",
+  "pt": "Número (vazio = automático)",
+  "es": "Número (vacío = automático)"
+ },
+ "Stato": {
+  "fr": "État",
+  "pt": "Estado",
+  "es": "Estado"
+ },
+ "Aperto": {
+  "fr": "Ouvert",
+  "pt": "Aberto",
+  "es": "Abierto"
+ },
+ "Inviato": {
+  "fr": "Envoyé",
+  "pt": "Enviado",
+  "es": "Enviado"
+ },
+ "Accettato": {
+  "fr": "Accepté",
+  "pt": "Aceite",
+  "es": "Aceptado"
+ },
+ "Rifiutato": {
+  "fr": "Refusé",
+  "pt": "Recusado",
+  "es": "Rechazado"
+ },
+ "Evaso": {
+  "fr": "Traité",
+  "pt": "Concluído",
+  "es": "Completado"
+ },
+ "Pagamento": {
+  "fr": "Paiement",
+  "pt": "Pagamento",
+  "es": "Pago"
+ },
+ "Scadenza pagamento": {
+  "fr": "Échéance du paiement",
+  "pt": "Vencimento do pagamento",
+  "es": "Vencimiento del pago"
+ },
+ "Stato invio SDI": {
+  "fr": "État de l'envoi au SDI",
+  "pt": "Estado do envio ao SDI",
+  "es": "Estado del envío al SDI"
+ },
+ "Fattura di riferimento (n./anno)": {
+  "fr": "Facture de référence (n°/année)",
+  "pt": "Fatura de referência (n.º/ano)",
+  "es": "Factura de referencia (n.º/año)"
+ },
+ "Data fattura di riferimento": {
+  "fr": "Date de la facture de référence",
+  "pt": "Data da fatura de referência",
+  "es": "Fecha de la factura de referencia"
+ },
+ "Causale trasporto": {
+  "fr": "Motif du transport",
+  "pt": "Motivo do transporte",
+  "es": "Motivo del transporte"
+ },
+ "Numero colli": {
+  "fr": "Nombre de colis",
+  "pt": "Número de volumes",
+  "es": "Número de bultos"
+ },
+ "Aspetto dei beni": {
+  "fr": "Aspect des marchandises",
+  "pt": "Aspeto dos bens",
+  "es": "Aspecto de los bienes"
+ },
+ "es. scatole": {
+  "fr": "ex. cartons",
+  "pt": "ex. caixas",
+  "es": "p. ej. cajas"
+ },
+ "Porto": {
+  "fr": "Port",
+  "pt": "Portes",
+  "es": "Portes"
+ },
+ "Franco": {
+  "fr": "Franco (payé)",
+  "pt": "Pagos",
+  "es": "Pagados"
+ },
+ "Assegnato": {
+  "fr": "Dû",
+  "pt": "A pagar no destino",
+  "es": "Debidos"
+ },
+ "Causale (compare nella fattura elettronica)": {
+  "fr": "Objet (figure dans la facture électronique)",
+  "pt": "Descrição (aparece na fatura eletrónica)",
+  "es": "Concepto (aparece en la factura electrónica)"
+ },
+ "Oggetto / causale": {
+  "fr": "Objet",
+  "pt": "Assunto",
+  "es": "Asunto"
+ },
+ "Articolo": {
+  "fr": "Article",
+  "pt": "Artigo",
+  "es": "Artículo"
+ },
+ "Q.tà": {
+  "fr": "Qté",
+  "pt": "Qtd.",
+  "es": "Cant."
+ },
+ "UM": {
+  "fr": "Unité",
+  "pt": "Un.",
+  "es": "Ud."
+ },
+ "Prezzo": {
+  "fr": "Prix",
+  "pt": "Preço",
+  "es": "Precio"
+ },
+ "Sc. %": {
+  "fr": "Rem. %",
+  "pt": "Desc. %",
+  "es": "Dto. %"
+ },
+ "IVA": {
+  "fr": "TVA",
+  "pt": "IVA",
+  "es": "IVA"
+ },
+ "Totale": {
+  "fr": "Total",
+  "pt": "Total",
+  "es": "Total"
+ },
+ "— libero —": {
+  "fr": "— texte libre —",
+  "pt": "— texto livre —",
+  "es": "— texto libre —"
+ },
+ "0% (scegli natura)": {
+  "fr": "0 % (choisis la nature)",
+  "pt": "0% (escolhe a natureza)",
+  "es": "0 % (elige la naturaleza)"
+ },
+ "Rimuovi riga": {
+  "fr": "Supprimer la ligne",
+  "pt": "Remover linha",
+  "es": "Quitar línea"
+ },
+ "+ Aggiungi riga": {
+  "fr": "+ Ajouter une ligne",
+  "pt": "+ Adicionar linha",
+  "es": "+ Añadir línea"
+ },
+ "Imponibile|Net amount": {
+  "fr": "Base imposable",
+  "pt": "Valor tributável",
+  "es": "Base imponible"
+ },
+ "Imponibile|Net": {
+  "fr": "HT",
+  "pt": "Sem IVA",
+  "es": "Sin IVA"
+ },
+ "Imposta di bollo virtuale (2 €)": {
+  "fr": "Timbre fiscal virtuel (2 €)",
+  "pt": "Imposto do selo virtual (2 €)",
+  "es": "Impuesto de timbre virtual (2 €)"
+ },
+ "consigliato: operazioni senza IVA oltre 77,47 €": {
+  "fr": "conseillé : opérations sans TVA de plus de 77,47 €",
+  "pt": "recomendado: operações sem IVA acima de 77,47 €",
+  "es": "recomendado: operaciones sin IVA de más de 77,47 €"
+ },
+ "Note (stampate sul documento)": {
+  "fr": "Notes (imprimées sur le document)",
+  "pt": "Notas (impressas no documento)",
+  "es": "Notas (impresas en el documento)"
+ },
+ "Numero": {
+  "fr": "Numéro",
+  "pt": "Número",
+  "es": "Número"
+ },
+ "Cerca cliente o numero…": {
+  "fr": "Rechercher un client ou un numéro…",
+  "pt": "Procurar cliente ou número…",
+  "es": "Buscar cliente o número…"
+ },
+ "Esporta CSV": {
+  "fr": "Exporter en CSV",
+  "pt": "Exportar CSV",
+  "es": "Exportar CSV"
+ },
+ "Fattura elettronica": {
+  "fr": "Facture électronique",
+  "pt": "Fatura eletrónica",
+  "es": "Factura electrónica"
+ },
+ "Nessun documento nel {anno}.": {
+  "fr": "Aucun document en {anno}.",
+  "pt": "Nenhum documento em {anno}.",
+  "es": "Ningún documento en {anno}."
+ },
+ "articoli.csv": {
+  "fr": "articles.csv",
+  "pt": "artigos.csv",
+  "es": "articulos.csv"
+ },
+ "Costo": {
+  "fr": "Coût",
+  "pt": "Custo",
+  "es": "Coste"
+ },
+ "IVA %": {
+  "fr": "TVA %",
+  "pt": "IVA %",
+  "es": "IVA %"
+ },
+ "Articoli e servizi": {
+  "fr": "Articles et services",
+  "pt": "Artigos e serviços",
+  "es": "Artículos y servicios"
+ },
+ "Cerca per codice o descrizione…": {
+  "fr": "Rechercher par code ou description…",
+  "pt": "Procurar por código ou descrição…",
+  "es": "Buscar por código o descripción…"
+ },
+ "+ Nuovo articolo": {
+  "fr": "+ Nouvel article",
+  "pt": "+ Novo artigo",
+  "es": "+ Nuevo artículo"
+ },
+ "servizio": {
+  "fr": "service",
+  "pt": "serviço",
+  "es": "servicio"
+ },
+ "Eliminare l'articolo {codice} e i suoi movimenti?": {
+  "fr": "Supprimer l'article {codice} et ses mouvements ?",
+  "pt": "Eliminar o artigo {codice} e os seus movimentos?",
+  "es": "¿Eliminar el artículo {codice} y sus movimientos?"
+ },
+ "Nessun articolo. Aggiungi prodotti o servizi da usare nei documenti.": {
+  "fr": "Aucun article. Ajoute des produits ou des services à utiliser dans les documents.",
+  "pt": "Nenhum artigo. Adiciona produtos ou serviços para usar nos documentos.",
+  "es": "Ningún artículo. Añade productos o servicios para usarlos en los documentos."
+ },
+ "Codice e descrizione sono obbligatori.": {
+  "fr": "Le code et la description sont obligatoires.",
+  "pt": "O código e a descrição são obrigatórios.",
+  "es": "El código y la descripción son obligatorios."
+ },
+ "Con IVA 0% indica la natura dell'operazione.": {
+  "fr": "Avec une TVA à 0 %, indique la nature de l'opération.",
+  "pt": "Com IVA a 0%, indica a natureza da operação.",
+  "es": "Con IVA del 0 % indica la naturaleza de la operación."
+ },
+ "Giacenza iniziale": {
+  "fr": "Stock initial",
+  "pt": "Stock inicial",
+  "es": "Existencias iniciales"
+ },
+ "Esiste già un articolo con questo codice.": {
+  "fr": "Il existe déjà un article avec ce code.",
+  "pt": "Já existe um artigo com este código.",
+  "es": "Ya existe un artículo con este código."
+ },
+ "Nuovo articolo": {
+  "fr": "Nouvel article",
+  "pt": "Novo artigo",
+  "es": "Nuevo artículo"
+ },
+ "Unità di misura": {
+  "fr": "Unité de mesure",
+  "pt": "Unidade de medida",
+  "es": "Unidad de medida"
+ },
+ "PZ, KG, H…": {
+  "fr": "PCE, KG, H…",
+  "pt": "UN, KG, H…",
+  "es": "UD, KG, H…"
+ },
+ "Prezzo di vendita (€, IVA esclusa)": {
+  "fr": "Prix de vente (€, hors TVA)",
+  "pt": "Preço de venda (€, sem IVA)",
+  "es": "Precio de venta (€, sin IVA)"
+ },
+ "Costo d'acquisto (€)": {
+  "fr": "Coût d'achat (€)",
+  "pt": "Custo de compra (€)",
+  "es": "Coste de compra (€)"
+ },
+ "Aliquota IVA": {
+  "fr": "Taux de TVA",
+  "pt": "Taxa de IVA",
+  "es": "Tipo de IVA"
+ },
+ "Natura (IVA 0%)": {
+  "fr": "Nature (TVA 0 %)",
+  "pt": "Natureza (IVA 0%)",
+  "es": "Naturaleza (IVA 0 %)"
+ },
+ "— seleziona —": {
+  "fr": "— sélectionne —",
+  "pt": "— seleciona —",
+  "es": "— selecciona —"
+ },
+ "Tipo": {
+  "fr": "Type",
+  "pt": "Tipo",
+  "es": "Tipo"
+ },
+ "Prodotto (gestito a magazzino)": {
+  "fr": "Produit (géré en stock)",
+  "pt": "Produto (gerido em armazém)",
+  "es": "Producto (gestionado en almacén)"
+ },
+ "Servizio (senza magazzino)": {
+  "fr": "Service (sans stock)",
+  "pt": "Serviço (sem armazém)",
+  "es": "Servicio (sin almacén)"
+ },
+ "Fornitore abituale": {
+  "fr": "Fournisseur habituel",
+  "pt": "Fornecedor habitual",
+  "es": "Proveedor habitual"
+ },
+ "Note": {
+  "fr": "Notes",
+  "pt": "Notas",
+  "es": "Notas"
+ },
+ "Ragione sociale": {
+  "fr": "Raison sociale",
+  "pt": "Designação social",
+  "es": "Razón social"
+ },
+ "Cognome": {
+  "fr": "Nom",
+  "pt": "Apelido",
+  "es": "Apellidos"
+ },
+ "Partita IVA": {
+  "fr": "Numéro de TVA (P. IVA)",
+  "pt": "Número de IVA (P. IVA)",
+  "es": "Número de IVA (P. IVA)"
+ },
+ "Codice fiscale": {
+  "fr": "Code fiscal",
+  "pt": "Código fiscal",
+  "es": "Código fiscal"
+ },
+ "Indirizzo": {
+  "fr": "Adresse",
+  "pt": "Morada",
+  "es": "Dirección"
+ },
+ "CAP": {
+  "fr": "Code postal",
+  "pt": "Código postal",
+  "es": "Código postal"
+ },
+ "Comune": {
+  "fr": "Commune",
+  "pt": "Localidade",
+  "es": "Municipio"
+ },
+ "Provincia": {
+  "fr": "Province",
+  "pt": "Província",
+  "es": "Provincia"
+ },
+ "Codice SDI": {
+  "fr": "Code SDI",
+  "pt": "Código SDI",
+  "es": "Código SDI"
+ },
+ "Telefono": {
+  "fr": "Téléphone",
+  "pt": "Telefone",
+  "es": "Teléfono"
+ },
+ "Cerca per nome, P.IVA, comune…": {
+  "fr": "Rechercher par nom, n° de TVA, commune…",
+  "pt": "Procurar por nome, n.º de IVA, localidade…",
+  "es": "Buscar por nombre, n.º de IVA, municipio…"
+ },
+ "+ Nuovo cliente": {
+  "fr": "+ Nouveau client",
+  "pt": "+ Novo cliente",
+  "es": "+ Nuevo cliente"
+ },
+ "+ Nuovo fornitore": {
+  "fr": "+ Nouveau fournisseur",
+  "pt": "+ Novo fornecedor",
+  "es": "+ Nuevo proveedor"
+ },
+ "P.IVA / CF": {
+  "fr": "N° de TVA / code fiscal",
+  "pt": "N.º de IVA / código fiscal",
+  "es": "N.º de IVA / código fiscal"
+ },
+ "Contatti": {
+  "fr": "Contacts",
+  "pt": "Contactos",
+  "es": "Contactos"
+ },
+ "cliente e fornitore": {
+  "fr": "client et fournisseur",
+  "pt": "cliente e fornecedor",
+  "es": "cliente y proveedor"
+ },
+ "Eliminare {p}?": {
+  "fr": "Supprimer {p} ?",
+  "pt": "Eliminar {p}?",
+  "es": "¿Eliminar {p}?"
+ },
+ "Nessun cliente trovato.": {
+  "fr": "Aucun client trouvé.",
+  "pt": "Nenhum cliente encontrado.",
+  "es": "No se ha encontrado ningún cliente."
+ },
+ "Nessun fornitore trovato.": {
+  "fr": "Aucun fournisseur trouvé.",
+  "pt": "Nenhum fornecedor encontrado.",
+  "es": "No se ha encontrado ningún proveedor."
+ },
+ "Inserisci la ragione sociale oppure nome e cognome.": {
+  "fr": "Saisis la raison sociale ou le prénom et le nom.",
+  "pt": "Introduz a designação social ou o nome e o apelido.",
+  "es": "Introduce la razón social o el nombre y los apellidos."
+ },
+ "Partita IVA non valida.": {
+  "fr": "Numéro de TVA non valide.",
+  "pt": "Número de IVA inválido.",
+  "es": "Número de IVA no válido."
+ },
+ "Codice fiscale non valido.": {
+  "fr": "Code fiscal non valide.",
+  "pt": "Código fiscal inválido.",
+  "es": "Código fiscal no válido."
+ },
+ "Il codice destinatario SDI deve avere 7 caratteri.": {
+  "fr": "Le code destinataire SDI doit avoir 7 caractères.",
+  "pt": "O código de destinatário SDI deve ter 7 caracteres.",
+  "es": "El código de destinatario SDI debe tener 7 caracteres."
+ },
+ "Email non valida.": {
+  "fr": "Email non valide.",
+  "pt": "Email inválido.",
+  "es": "Correo electrónico no válido."
+ },
+ "PEC non valida.": {
+  "fr": "PEC non valide.",
+  "pt": "PEC inválido.",
+  "es": "PEC no válida."
+ },
+ "Nuovo in {titolo}": {
+  "fr": "Nouveau dans {titolo}",
+  "pt": "Novo em {titolo}",
+  "es": "Nuevo en {titolo}"
+ },
+ "Fornitore": {
+  "fr": "Fournisseur",
+  "pt": "Fornecedor",
+  "es": "Proveedor"
+ },
+ "Cliente e fornitore": {
+  "fr": "Client et fournisseur",
+  "pt": "Cliente e fornecedor",
+  "es": "Cliente y proveedor"
+ },
+ "Ragione sociale (aziende)": {
+  "fr": "Raison sociale (entreprises)",
+  "pt": "Designação social (empresas)",
+  "es": "Razón social (empresas)"
+ },
+ "Nazione": {
+  "fr": "Pays",
+  "pt": "País",
+  "es": "País"
+ },
+ "Italia": {
+  "fr": "Italie",
+  "pt": "Itália",
+  "es": "Italia"
+ },
+ "Germania": {
+  "fr": "Allemagne",
+  "pt": "Alemanha",
+  "es": "Alemania"
+ },
+ "Francia": {
+  "fr": "France",
+  "pt": "França",
+  "es": "Francia"
+ },
+ "Spagna": {
+  "fr": "Espagne",
+  "pt": "Espanha",
+  "es": "España"
+ },
+ "Svizzera": {
+  "fr": "Suisse",
+  "pt": "Suíça",
+  "es": "Suiza"
+ },
+ "Regno Unito": {
+  "fr": "Royaume-Uni",
+  "pt": "Reino Unido",
+  "es": "Reino Unido"
+ },
+ "Stati Uniti": {
+  "fr": "États-Unis",
+  "pt": "Estados Unidos",
+  "es": "Estados Unidos"
+ },
+ "Nome (privati)": {
+  "fr": "Prénom (particuliers)",
+  "pt": "Nome próprio (particulares)",
+  "es": "Nombre (particulares)"
+ },
+ "Cognome (privati)": {
+  "fr": "Nom (particuliers)",
+  "pt": "Apelido (particulares)",
+  "es": "Apellidos (particulares)"
+ },
+ "Provincia (sigla)": {
+  "fr": "Province (sigle)",
+  "pt": "Província (sigla)",
+  "es": "Provincia (sigla)"
+ },
+ "Codice destinatario SDI": {
+  "fr": "Code destinataire SDI",
+  "pt": "Código de destinatário SDI",
+  "es": "Código de destinatario SDI"
+ },
+ "Pagamento predefinito": {
+  "fr": "Paiement par défaut",
+  "pt": "Pagamento predefinido",
+  "es": "Pago predeterminado"
+ },
+ "Giorni per il pagamento": {
+  "fr": "Jours pour le paiement",
+  "pt": "Dias para o pagamento",
+  "es": "Días para el pago"
+ },
+ "Inserisci descrizione e importo.": {
+  "fr": "Saisis la description et le montant.",
+  "pt": "Introduz a descrição e o valor.",
+  "es": "Introduce la descripción y el importe."
+ },
+ "Da pagare": {
+  "fr": "À payer",
+  "pt": "A pagar",
+  "es": "Por pagar"
+ },
+ "Saldo previsto": {
+  "fr": "Solde prévu",
+  "pt": "Saldo previsto",
+  "es": "Saldo previsto"
+ },
+ "Nuova scadenza": {
+  "fr": "Nouvelle échéance",
+  "pt": "Novo vencimento",
+  "es": "Nuevo vencimiento"
+ },
+ "Le scadenze delle fatture emesse vengono create automaticamente. Qui puoi aggiungere pagamenti a fornitori, F24, affitti e altri incassi.": {
+  "fr": "Les échéances des factures émises sont créées automatiquement. Ici, tu peux ajouter des paiements aux fournisseurs, des impôts, des loyers et d'autres encaissements.",
+  "pt": "Os vencimentos das faturas emitidas são criados automaticamente. Aqui podes adicionar pagamentos a fornecedores, impostos, rendas e outros recebimentos.",
+  "es": "Los vencimientos de las facturas emitidas se crean automáticamente. Aquí puedes añadir pagos a proveedores, impuestos, alquileres y otros cobros."
+ },
+ "Pagamento (uscita)": {
+  "fr": "Paiement (sortie)",
+  "pt": "Pagamento (saída)",
+  "es": "Pago (salida)"
+ },
+ "Incasso (entrata)": {
+  "fr": "Encaissement (entrée)",
+  "pt": "Recebimento (entrada)",
+  "es": "Cobro (entrada)"
+ },
+ "Cliente / fornitore": {
+  "fr": "Client / fournisseur",
+  "pt": "Cliente / fornecedor",
+  "es": "Cliente / proveedor"
+ },
+ "es. Fattura fornitore 45/2026": {
+  "fr": "ex. Facture fournisseur 45/2026",
+  "pt": "ex. Fatura do fornecedor 45/2026",
+  "es": "p. ej. Factura de proveedor 45/2026"
+ },
+ "Scadenza": {
+  "fr": "Échéance",
+  "pt": "Vencimento",
+  "es": "Vencimiento"
+ },
+ "Importo (€)": {
+  "fr": "Montant (€)",
+  "pt": "Valor (€)",
+  "es": "Importe (€)"
+ },
+ "Aggiungi": {
+  "fr": "Ajouter",
+  "pt": "Adicionar",
+  "es": "Añadir"
+ },
+ "Solo da saldare": {
+  "fr": "Seulement à régler",
+  "pt": "Só por liquidar",
+  "es": "Solo pendientes"
+ },
+ "Tutte le scadenze": {
+  "fr": "Toutes les échéances",
+  "pt": "Todos os vencimentos",
+  "es": "Todos los vencimientos"
+ },
+ "Importo": {
+  "fr": "Montant",
+  "pt": "Valor",
+  "es": "Importe"
+ },
+ "incasso": {
+  "fr": "encaissement",
+  "pt": "recebimento",
+  "es": "cobro"
+ },
+ "pagamento": {
+  "fr": "paiement",
+  "pt": "pagamento",
+  "es": "pago"
+ },
+ "saldato il": {
+  "fr": "réglé le",
+  "pt": "liquidado em",
+  "es": "pagado el"
+ },
+ "scaduto": {
+  "fr": "en retard",
+  "pt": "em atraso",
+  "es": "vencido"
+ },
+ "Riapri": {
+  "fr": "Rouvrir",
+  "pt": "Reabrir",
+  "es": "Reabrir"
+ },
+ "Segna saldato": {
+  "fr": "Marquer comme réglé",
+  "pt": "Marcar como liquidado",
+  "es": "Marcar como pagado"
+ },
+ "Eliminare la scadenza?": {
+  "fr": "Supprimer l'échéance ?",
+  "pt": "Eliminar o vencimento?",
+  "es": "¿Eliminar el vencimiento?"
+ },
+ "Nessuna scadenza.": {
+  "fr": "Aucune échéance.",
+  "pt": "Nenhum vencimento.",
+  "es": "Ningún vencimiento."
+ },
+ "← Indietro": {
+  "fr": "← Retour",
+  "pt": "← Voltar",
+  "es": "← Atrás"
+ },
+ "Stampa o salva PDF": {
+  "fr": "Imprimer ou enregistrer en PDF",
+  "pt": "Imprimir ou guardar PDF",
+  "es": "Imprimir o guardar PDF"
+ },
+ "Per creare un PDF scegli \"Salva come PDF\" nella finestra di stampa.": {
+  "fr": "Pour créer un PDF, choisis « Enregistrer au format PDF » dans la fenêtre d'impression. Le document reste en italien.",
+  "pt": "Para criar um PDF, escolhe «Guardar como PDF» na janela de impressão. O documento fica em italiano.",
+  "es": "Para crear un PDF, elige «Guardar como PDF» en la ventana de impresión. El documento queda en italiano."
+ },
+ "Impostazioni salvate.": {
+  "fr": "Paramètres enregistrés.",
+  "pt": "Definições guardadas.",
+  "es": "Ajustes guardados."
+ },
+ "Le impostazioni dell'azienda le modifica un amministratore.": {
+  "fr": "Les paramètres de l'entreprise sont modifiés par un administrateur.",
+  "pt": "As definições da empresa são alteradas por um administrador.",
+  "es": "Los ajustes de la empresa los modifica un administrador."
+ },
+ "Dati aziendali": {
+  "fr": "Données de l'entreprise",
+  "pt": "Dados da empresa",
+  "es": "Datos de la empresa"
+ },
+ "Questi dati compaiono su documenti stampati e nella fattura elettronica.": {
+  "fr": "Ces données figurent sur les documents imprimés et dans la facture électronique.",
+  "pt": "Estes dados aparecem nos documentos impressos e na fatura eletrónica.",
+  "es": "Estos datos aparecen en los documentos impresos y en la factura electrónica."
+ },
+ "Nome (ditta individuale senza ragione sociale)": {
+  "fr": "Prénom (entreprise individuelle sans raison sociale)",
+  "pt": "Nome próprio (empresário em nome individual)",
+  "es": "Nombre (autónomo sin razón social)"
+ },
+ "Regime fiscale": {
+  "fr": "Régime fiscal",
+  "pt": "Regime fiscal",
+  "es": "Régimen fiscal"
+ },
+ "REA: ufficio (sigla provincia)": {
+  "fr": "REA : bureau (sigle de la province)",
+  "pt": "REA: serviço (sigla da província)",
+  "es": "REA: oficina (sigla de la provincia)"
+ },
+ "REA: numero": {
+  "fr": "REA : numéro",
+  "pt": "REA: número",
+  "es": "REA: número"
+ },
+ "Banca": {
+  "fr": "Banque",
+  "pt": "Banco",
+  "es": "Banco"
+ },
+ "Note a piè di pagina (es. condizioni di vendita)": {
+  "fr": "Notes de bas de page (ex. conditions de vente)",
+  "pt": "Notas de rodapé (ex. condições de venda)",
+  "es": "Notas al pie (p. ej. condiciones de venta)"
+ },
+ "Logo e colori": {
+  "fr": "Logo et couleurs",
+  "pt": "Logótipo e cores",
+  "es": "Logotipo y colores"
+ },
+ "Nessun logo": {
+  "fr": "Aucun logo",
+  "pt": "Sem logótipo",
+  "es": "Sin logotipo"
+ },
+ "Scegli logo…": {
+  "fr": "Choisir le logo…",
+  "pt": "Escolher logótipo…",
+  "es": "Elegir logotipo…"
+ },
+ "Rimuovi": {
+  "fr": "Retirer",
+  "pt": "Remover",
+  "es": "Quitar"
+ },
+ "Colore principale": {
+  "fr": "Couleur principale",
+  "pt": "Cor principal",
+  "es": "Color principal"
+ },
+ "Salva impostazioni": {
+  "fr": "Enregistrer les paramètres",
+  "pt": "Guardar definições",
+  "es": "Guardar ajustes"
+ },
+ "Ogni giorno, all'apertura, viene fatto un backup automatico (si conservano gli ultimi 15). Ti consigliamo di copiare periodicamente un backup anche su una chiavetta o un servizio cloud.": {
+  "fr": "Chaque jour, à l'ouverture, une sauvegarde automatique est faite (les 15 dernières sont conservées). Copie aussi régulièrement une sauvegarde sur une clé USB ou un autre disque.",
+  "pt": "Todos os dias, ao abrir, é feita uma cópia de segurança automática (guardam-se as últimas 15). Copia também regularmente uma cópia para uma pen USB ou outro disco.",
+  "es": "Cada día, al abrir, se hace una copia de seguridad automática (se guardan las últimas 15). Copia también cada cierto tiempo una copia en una memoria USB u otro disco."
+ },
+ "Cartella dei dati (database e backup automatici)": {
+  "fr": "Dossier des données (base et sauvegardes automatiques)",
+  "pt": "Pasta dos dados (base de dados e cópias automáticas)",
+  "es": "Carpeta de datos (base de datos y copias automáticas)"
+ },
+ "Spostare database e backup in {d}? Il programma si riavvierà. I file nella cartella attuale restano come copia di sicurezza.": {
+  "fr": "Déplacer la base et les sauvegardes dans {d} ? Le programme va redémarrer. Les fichiers du dossier actuel restent comme copie de sécurité.",
+  "pt": "Mover a base de dados e as cópias para {d}? O programa vai reiniciar. Os ficheiros da pasta atual ficam como cópia de segurança.",
+  "es": "¿Mover la base de datos y las copias a {d}? El programa se reiniciará. Los archivos de la carpeta actual quedan como copia de seguridad."
+ },
+ "Sposta i dati in un'altra cartella…": {
+  "fr": "Déplacer les données dans un autre dossier…",
+  "pt": "Mover os dados para outra pasta…",
+  "es": "Mover los datos a otra carpeta…"
+ },
+ "Backup salvato in {p}": {
+  "fr": "Sauvegarde enregistrée dans {p}",
+  "pt": "Cópia de segurança guardada em {p}",
+  "es": "Copia de seguridad guardada en {p}"
+ },
+ "Crea backup ora…": {
+  "fr": "Sauvegarder maintenant…",
+  "pt": "Criar cópia agora…",
+  "es": "Crear copia ahora…"
+ },
+ "Apri cartella backup automatici": {
+  "fr": "Ouvrir le dossier des sauvegardes automatiques",
+  "pt": "Abrir pasta das cópias automáticas",
+  "es": "Abrir la carpeta de copias automáticas"
+ },
+ "Il ripristino sostituisce TUTTI i dati attuali con quelli del backup. Continuare?": {
+  "fr": "La restauration remplace TOUTES les données actuelles par celles de la sauvegarde. Continuer ?",
+  "pt": "A reposição substitui TODOS os dados atuais pelos da cópia. Continuar?",
+  "es": "La restauración sustituye TODOS los datos actuales por los de la copia. ¿Continuar?"
+ },
+ "Ripristina da backup…": {
+  "fr": "Restaurer une sauvegarde…",
+  "pt": "Repor a partir de cópia…",
+  "es": "Restaurar desde una copia…"
+ },
+ "Scegli un articolo e una quantità.": {
+  "fr": "Choisis un article et une quantité.",
+  "pt": "Escolhe um artigo e uma quantidade.",
+  "es": "Elige un artículo y una cantidad."
+ },
+ "Carico": {
+  "fr": "Entrée",
+  "pt": "Entrada",
+  "es": "Entrada"
+ },
+ "Scarico": {
+  "fr": "Sortie",
+  "pt": "Saída",
+  "es": "Salida"
+ },
+ "Rettifica inventario": {
+  "fr": "Correction d'inventaire",
+  "pt": "Acerto de inventário",
+  "es": "Ajuste de inventario"
+ },
+ "Movimenti di magazzino": {
+  "fr": "Mouvements de stock",
+  "pt": "Movimentos de armazém",
+  "es": "Movimientos de almacén"
+ },
+ "giacenza": {
+  "fr": "stock",
+  "pt": "stock",
+  "es": "existencias"
+ },
+ "Operazione": {
+  "fr": "Opération",
+  "pt": "Operação",
+  "es": "Operación"
+ },
+ "Carico (acquisto, reso)": {
+  "fr": "Entrée (achat, retour)",
+  "pt": "Entrada (compra, devolução)",
+  "es": "Entrada (compra, devolución)"
+ },
+ "Scarico (uso interno, perdita)": {
+  "fr": "Sortie (usage interne, perte)",
+  "pt": "Saída (uso interno, perda)",
+  "es": "Salida (uso interno, pérdida)"
+ },
+ "Giacenza reale contata": {
+  "fr": "Stock réel compté",
+  "pt": "Stock real contado",
+  "es": "Existencias reales contadas"
+ },
+ "Quantità": {
+  "fr": "Quantité",
+  "pt": "Quantidade",
+  "es": "Cantidad"
+ },
+ "Causale": {
+  "fr": "Motif",
+  "pt": "Motivo",
+  "es": "Motivo"
+ },
+ "es. Fattura fornitore n. 12": {
+  "fr": "ex. Facture fournisseur n° 12",
+  "pt": "ex. Fatura do fornecedor n.º 12",
+  "es": "p. ej. Factura de proveedor n.º 12"
+ },
+ "Registra movimento": {
+  "fr": "Enregistrer le mouvement",
+  "pt": "Registar movimento",
+  "es": "Registrar movimiento"
+ },
+ "Filtra per articolo": {
+  "fr": "Filtrer par article",
+  "pt": "Filtrar por artigo",
+  "es": "Filtrar por artículo"
+ },
+ "Tutti gli articoli": {
+  "fr": "Tous les articles",
+  "pt": "Todos os artigos",
+  "es": "Todos los artículos"
+ },
+ "Eliminare questo movimento?": {
+  "fr": "Supprimer ce mouvement ?",
+  "pt": "Eliminar este movimento?",
+  "es": "¿Eliminar este movimiento?"
+ },
+ "Nessun movimento registrato.": {
+  "fr": "Aucun mouvement enregistré.",
+  "pt": "Nenhum movimento registado.",
+  "es": "Ningún movimiento registrado."
+ },
+ "Problema o errore": {
+  "fr": "Problème ou erreur",
+  "pt": "Problema ou erro",
+  "es": "Problema o error"
+ },
+ "Opinione": {
+  "fr": "Avis",
+  "pt": "Opinião",
+  "es": "Opinión"
+ },
+ "Idea o richiesta": {
+  "fr": "Idée ou demande",
+  "pt": "Ideia ou pedido",
+  "es": "Idea o petición"
+ },
+ "Grazie! La segnalazione è arrivata a wolmuti. Se hai lasciato l'email ti risponderemo lì.": {
+  "fr": "Merci ! Ton message est bien arrivé chez wolmuti. Si tu as laissé ton email, nous te répondrons à cette adresse.",
+  "pt": "Obrigado! A tua mensagem chegou à wolmuti. Se deixaste o email, respondemos para lá.",
+  "es": "¡Gracias! Tu mensaje ha llegado a wolmuti. Si has dejado tu correo, te responderemos ahí."
+ },
+ "Testo": {
+  "fr": "Texte",
+  "pt": "Texto",
+  "es": "Texto"
+ },
+ "Salvata in {p}. Allegala a un'email per {SUPPORT}.": {
+  "fr": "Enregistré dans {p}. Joins-le à un email pour {SUPPORT}.",
+  "pt": "Guardado em {p}. Anexa-o a um email para {SUPPORT}.",
+  "es": "Guardado en {p}. Adjúntalo a un correo para {SUPPORT}."
+ },
+ "Il registro è vuoto: nessun errore registrato.": {
+  "fr": "Le journal est vide : aucune erreur enregistrée.",
+  "pt": "O registo está vazio: nenhum erro registado.",
+  "es": "El registro está vacío: ningún error registrado."
+ },
+ "Il gestionale è in versione BETA: ogni segnalazione ci aiuta a migliorarlo. Scrivici problemi, errori, opinioni o idee: arrivano al team wolmuti all'indirizzo": {
+  "fr": "Le programme est en version BÊTA : chaque message nous aide à l'améliorer. Écris-nous tes problèmes, erreurs, avis ou idées à",
+  "pt": "O programa está em versão BETA: cada mensagem ajuda-nos a melhorá-lo. Escreve-nos sobre problemas, erros, opiniões ou ideias para",
+  "es": "El programa está en versión BETA: cada mensaje nos ayuda a mejorarlo. Cuéntanos problemas, errores, opiniones o ideas en"
+ },
+ "Il tuo nome (facoltativo)": {
+  "fr": "Ton nom (facultatif)",
+  "pt": "O teu nome (facultativo)",
+  "es": "Tu nombre (opcional)"
+ },
+ "Email per la risposta (facoltativa)": {
+  "fr": "Email pour la réponse (facultatif)",
+  "pt": "Email para a resposta (facultativo)",
+  "es": "Correo para la respuesta (opcional)"
+ },
+ "Cosa è successo? Cosa stavi facendo e cosa ti aspettavi?": {
+  "fr": "Que s'est-il passé ? Que faisais-tu et à quoi t'attendais-tu ?",
+  "pt": "O que aconteceu? O que estavas a fazer e o que esperavas?",
+  "es": "¿Qué ha pasado? ¿Qué estabas haciendo y qué esperabas?"
+ },
+ "Il tuo messaggio": {
+  "fr": "Ton message",
+  "pt": "A tua mensagem",
+  "es": "Tu mensaje"
+ },
+ "Allega il registro degli errori (log): contiene messaggi tecnici del programma, non i dati di clienti e fatture.": {
+  "fr": "Joindre le journal des erreurs : il contient des messages techniques du programme, pas les données des clients ni des factures.",
+  "pt": "Anexar o registo de erros: contém mensagens técnicas do programa, não os dados de clientes e faturas.",
+  "es": "Adjuntar el registro de errores: contiene mensajes técnicos del programa, no los datos de clientes ni facturas."
+ },
+ "Insieme al messaggio inviamo versione, sistema operativo e lingua del programma. Usiamo questi dati solo per risponderti e correggere il programma.": {
+  "fr": "Avec le message, nous envoyons la version, le système d'exploitation et la langue du programme. Nous utilisons ces données seulement pour te répondre et corriger le programme.",
+  "pt": "Com a mensagem enviamos a versão, o sistema operativo e o idioma do programa. Usamos estes dados só para te responder e corrigir o programa.",
+  "es": "Con el mensaje enviamos la versión, el sistema operativo y el idioma del programa. Usamos estos datos solo para responderte y corregir el programa."
+ },
+ "Invio…": {
+  "fr": "Envoi…",
+  "pt": "A enviar…",
+  "es": "Enviando…"
+ },
+ "Invia a wolmuti": {
+  "fr": "Envoyer à wolmuti",
+  "pt": "Enviar à wolmuti",
+  "es": "Enviar a wolmuti"
+ },
+ "Invia con il mio programma di posta": {
+  "fr": "Envoyer avec ma messagerie",
+  "pt": "Enviar com o meu programa de email",
+  "es": "Enviar con mi programa de correo"
+ },
+ "Salva su file…": {
+  "fr": "Enregistrer dans un fichier…",
+  "pt": "Guardar em ficheiro…",
+  "es": "Guardar en un archivo…"
+ },
+ "Registro degli errori": {
+  "fr": "Journal des erreurs",
+  "pt": "Registo de erros",
+  "es": "Registro de errores"
+ },
+ "Il programma annota qui gli errori, per aiutarci a capire i problemi.": {
+  "fr": "Le programme note ici les erreurs, pour nous aider à comprendre les problèmes.",
+  "pt": "O programa anota aqui os erros, para nos ajudar a perceber os problemas.",
+  "es": "El programa anota aquí los errores, para ayudarnos a entender los problemas."
+ },
+ "Mostra registro": {
+  "fr": "Afficher le journal",
+  "pt": "Mostrar registo",
+  "es": "Mostrar registro"
+ },
+ "Apri cartella del registro": {
+  "fr": "Ouvrir le dossier du journal",
+  "pt": "Abrir pasta do registo",
+  "es": "Abrir la carpeta del registro"
+ },
+ "Avvio…": {
+  "fr": "Démarrage…",
+  "pt": "A iniciar…",
+  "es": "Iniciando…"
+ },
+ "Le statistiche d'uso contengono solo: un codice casuale dell'installazione, versione del programma, sistema operativo e modalità d'uso. Il paese è quello impostato sul computer: l'indirizzo IP non viene registrato. I dati del gestionale (clienti, fatture, articoli…) non escono mai dal tuo computer.": {
+  "fr": "Les statistiques d'utilisation contiennent seulement : un code aléatoire de l'installation, la version du programme, le système d'exploitation et le mode d'utilisation. Le pays est celui réglé sur l'ordinateur : l'adresse IP n'est pas enregistrée. Tes données (clients, factures, articles…) ne quittent jamais ton ordinateur.",
+  "pt": "As estatísticas de uso contêm apenas: um código aleatório da instalação, a versão do programa, o sistema operativo e o modo de uso. O país é o definido no computador: o endereço IP não é registado. Os teus dados (clientes, faturas, artigos…) nunca saem do teu computador.",
+  "es": "Las estadísticas de uso contienen solo: un código aleatorio de la instalación, la versión del programa, el sistema operativo y el modo de uso. El país es el configurado en el ordenador: la dirección IP no se registra. Tus datos (clientes, facturas, artículos…) nunca salen de tu ordenador."
+ },
+ "A ogni installazione o aggiornamento il programma invia a wolmuti un messaggio anonimo per le statistiche interne: versione, sistema operativo, architettura, lingua e paese impostato sul computer (l'indirizzo IP non viene registrato). Nessun codice identificativo e nessun dato aziendale.": {
+  "fr": "À chaque installation ou mise à jour, le programme envoie à wolmuti un message anonyme pour les statistiques internes : version, système d'exploitation, architecture, langue et pays configuré sur l'ordinateur (l'adresse IP n'est pas enregistrée). Aucun code d'identification et aucune donnée de l'entreprise.",
+  "pt": "Em cada instalação ou atualização, o programa envia à wolmuti uma mensagem anónima para as estatísticas internas: versão, sistema operativo, arquitetura, idioma e país configurado no computador (o endereço IP não é registado). Nenhum código de identificação e nenhum dado da empresa.",
+  "es": "En cada instalación o actualización, el programa envía a wolmuti un mensaje anónimo para las estadísticas internas: versión, sistema operativo, arquitectura, idioma y país configurado en el ordenador (la dirección IP no se registra). Ningún código de identificación y ningún dato de la empresa."
+ },
+ "Benvenuto nella beta di Wolmuti Gestionale Base": {
+  "fr": "Bienvenue dans la bêta de Wolmuti Gestionale Base",
+  "pt": "Damos-te as boas-vindas à beta do Wolmuti Gestionale Base",
+  "es": "Te damos la bienvenida a la beta de Wolmuti Gestionale Base"
+ },
+ "Questa è una versione BETA gratuita: può contenere errori. Leggi e accetta le condizioni d'uso per continuare.": {
+  "fr": "Ceci est une version BÊTA gratuite : elle peut contenir des erreurs. Lis et accepte les conditions d'utilisation pour continuer.",
+  "pt": "Esta é uma versão BETA gratuita: pode conter erros. Lê e aceita as condições de utilização para continuar.",
+  "es": "Esta es una versión BETA gratuita: puede contener errores. Lee y acepta las condiciones de uso para continuar."
+ },
+ "Il programma non è ancora firmato digitalmente: Windows o macOS possono mostrare un avviso. Verrà firmato con la versione ufficiale.": {
+  "fr": "Le programme n'est pas encore signé numériquement : Windows ou macOS peuvent afficher un avertissement. Il sera signé avec la version officielle.",
+  "pt": "O programa ainda não tem assinatura digital: o Windows ou o macOS podem mostrar um aviso. Será assinado com a versão oficial.",
+  "es": "El programa aún no está firmado digitalmente: Windows o macOS pueden mostrar un aviso. Se firmará con la versión oficial."
+ },
+ "Ho letto e accetto la licenza d'uso e le condizioni della versione beta.": {
+  "fr": "J'ai lu et j'accepte la licence d'utilisation et les conditions de la version bêta.",
+  "pt": "Li e aceito a licença de utilização e as condições da versão beta.",
+  "es": "He leído y acepto la licencia de uso y las condiciones de la versión beta."
+ },
+ "Approvo specificamente, ai sensi degli artt. 1341 e 1342 c.c., le clausole 3, 4, 5, 6, 8, 11, 12 e 13.": {
+  "fr": "J'approuve spécifiquement, au sens des articles 1341 et 1342 du Code civil italien, les clauses 3, 4, 5, 6, 8, 11, 12 et 13.",
+  "pt": "Aprovo especificamente, nos termos dos artigos 1341 e 1342 do Código Civil italiano, as cláusulas 3, 4, 5, 6, 8, 11, 12 e 13.",
+  "es": "Apruebo específicamente, conforme a los artículos 1341 y 1342 del Código Civil italiano, las cláusulas 3, 4, 5, 6, 8, 11, 12 y 13."
+ },
+ "Facoltativo: invia anche statistiche d'uso anonime giornaliere.": {
+  "fr": "Facultatif : envoyer aussi des statistiques d'utilisation anonymes chaque jour.",
+  "pt": "Facultativo: enviar também estatísticas de uso anónimas diárias.",
+  "es": "Opcional: enviar también estadísticas de uso anónimas diarias."
+ },
+ "Accetto e continuo": {
+  "fr": "J'accepte et je continue",
+  "pt": "Aceito e continuo",
+  "es": "Acepto y continúo"
+ },
+ "I dati restano su questo PC. È la scelta giusta se il gestionale lo usi da una sola postazione.": {
+  "fr": "Les données restent sur ce PC. C'est le bon choix si tu utilises le programme depuis un seul poste.",
+  "pt": "Os dados ficam neste PC. É a escolha certa se usas o programa num só posto.",
+  "es": "Los datos se quedan en este PC. Es la opción adecuada si usas el programa desde un solo puesto."
+ },
+ "Questo PC conserva i dati e li condivide in rete locale con gli altri computer dell'ufficio. Deve restare acceso mentre gli altri lavorano.": {
+  "fr": "Ce PC conserve les données et les partage sur le réseau local avec les autres ordinateurs du bureau. Il doit rester allumé pendant que les autres travaillent.",
+  "pt": "Este PC guarda os dados e partilha-os na rede local com os outros computadores do escritório. Deve ficar ligado enquanto os outros trabalham.",
+  "es": "Este PC guarda los datos y los comparte en la red local con los demás ordenadores de la oficina. Debe estar encendido mientras los demás trabajan."
+ },
+ "I dati sono su un altro PC dell'ufficio, già installato come server.": {
+  "fr": "Les données sont sur un autre PC du bureau, déjà installé comme serveur.",
+  "pt": "Os dados estão noutro PC do escritório, já instalado como servidor.",
+  "es": "Los datos están en otro PC de la oficina, ya instalado como servidor."
+ },
+ "Come vuoi usare il gestionale?": {
+  "fr": "Comment veux-tu utiliser le programme ?",
+  "pt": "Como queres usar o programa?",
+  "es": "¿Cómo quieres usar el programa?"
+ },
+ "Porta di rete (lascia 8765 se non sai cosa sia)": {
+  "fr": "Port réseau (laisse 8765 si tu ne sais pas)",
+  "pt": "Porta de rede (deixa 8765 se não souberes)",
+  "es": "Puerto de red (deja 8765 si no sabes qué es)"
+ },
+ "Cartella dei dati (database e backup)": {
+  "fr": "Dossier des données (base et sauvegardes)",
+  "pt": "Pasta dos dados (base de dados e cópias)",
+  "es": "Carpeta de datos (base de datos y copias)"
+ },
+ "Sfoglia…": {
+  "fr": "Parcourir…",
+  "pt": "Procurar…",
+  "es": "Examinar…"
+ },
+ "Va bene quella proposta; puoi sceglierne un'altra, per esempio su un secondo disco. Si può cambiare anche dopo, da Impostazioni › Backup.": {
+  "fr": "Le dossier proposé convient ; tu peux en choisir un autre, par exemple sur un second disque. Tu peux aussi le changer plus tard, dans Paramètres › Sauvegarde.",
+  "pt": "A pasta proposta serve; podes escolher outra, por exemplo num segundo disco. Também a podes mudar depois, em Definições › Cópia de segurança.",
+  "es": "La carpeta propuesta es adecuada; puedes elegir otra, por ejemplo en un segundo disco. También puedes cambiarla después, en Ajustes › Copia de seguridad."
+ },
+ "Indirizzo del server (lo trovi nel PC server, in Impostazioni › Rete)": {
+  "fr": "Adresse du serveur (affichée sur le PC serveur, dans Paramètres › Réseau)",
+  "pt": "Endereço do servidor (aparece no PC servidor, em Definições › Rede)",
+  "es": "Dirección del servidor (aparece en el PC servidor, en Ajustes › Red)"
+ },
+ "Attendere…": {
+  "fr": "Patiente…",
+  "pt": "Aguarda…",
+  "es": "Espera…"
+ },
+ "Continua": {
+  "fr": "Continuer",
+  "pt": "Continuar",
+  "es": "Continuar"
+ },
+ "Crea l'amministratore": {
+  "fr": "Créer l'administrateur",
+  "pt": "Criar o administrador",
+  "es": "Crear el administrador"
+ },
+ "L'amministratore può gestire utenti, impostazioni e backup. Conserva la password in un posto sicuro.": {
+  "fr": "L'administrateur gère les utilisateurs, les paramètres et les sauvegardes. Conserve le mot de passe en lieu sûr.",
+  "pt": "O administrador gere utilizadores, definições e cópias de segurança. Guarda a palavra-passe num lugar seguro.",
+  "es": "El administrador gestiona los usuarios, los ajustes y las copias de seguridad. Guarda la contraseña en un lugar seguro."
+ },
+ "Password (almeno 8 caratteri)": {
+  "fr": "Mot de passe (au moins 8 caractères)",
+  "pt": "Palavra-passe (pelo menos 8 caracteres)",
+  "es": "Contraseña (al menos 8 caracteres)"
+ },
+ "Ripeti password": {
+  "fr": "Répéter le mot de passe",
+  "pt": "Repetir a palavra-passe",
+  "es": "Repetir la contraseña"
+ },
+ "Crea e accedi": {
+  "fr": "Créer et se connecter",
+  "pt": "Criar e entrar",
+  "es": "Crear y entrar"
+ },
+ "Accedi": {
+  "fr": "Se connecter",
+  "pt": "Entrar",
+  "es": "Entrar"
+ },
+ "Password": {
+  "fr": "Mot de passe",
+  "pt": "Palavra-passe",
+  "es": "Contraseña"
+ },
+ "Accesso…": {
+  "fr": "Connexion…",
+  "pt": "A entrar…",
+  "es": "Entrando…"
+ },
+ "Collegato a": {
+  "fr": "Connecté à",
+  "pt": "Ligado a",
+  "es": "Conectado a"
+ },
+ "Cambia server": {
+  "fr": "Changer de serveur",
+  "pt": "Mudar de servidor",
+  "es": "Cambiar de servidor"
+ }
+}

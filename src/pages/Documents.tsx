@@ -63,7 +63,7 @@ export default function Documents() {
             <tfoot><tr><td colSpan={isFattura ? 5 : 4}><strong>{t("Totale", "Total")} {anno}</strong></td><td className="num"><strong>{euro(totale)}</strong></td></tr></tfoot>
           )}
         </table>
-        {list?.length === 0 && <div className="empty">{t(`Nessun documento nel ${anno}.`, `No documents in ${anno}.`)}</div>}
+        {list?.length === 0 && <div className="empty">{t("Nessun documento nel {anno}.", "No documents in {anno}.", { anno })}</div>}
       </div>
     </>
   );

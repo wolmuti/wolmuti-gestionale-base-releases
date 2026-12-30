@@ -58,8 +58,8 @@ export default function Support() {
   const saveFile = async () => {
     try {
       const r = await feedbackReport(f);
-      const p = await saveTextFile("segnalazione-gestionale.txt", `${r.oggetto}\n\n${r.testo}`, { name: "Testo", extensions: ["txt"] });
-      if (p) setNotice(t(`Salvata in ${p}. Allegala a un'email per ${SUPPORT}.`, `Saved to ${p}. Attach it to an email to ${SUPPORT}.`));
+      const p = await saveTextFile("segnalazione-gestionale.txt", `${r.oggetto}\n\n${r.testo}`, { name: t("Testo", "Text"), extensions: ["txt"] });
+      if (p) setNotice(t("Salvata in {p}. Allegala a un'email per {SUPPORT}.", "Saved to {p}. Attach it to an email to {SUPPORT}.", { p, SUPPORT }));
     } catch (e) {
       setError(errMsg(e));
     }

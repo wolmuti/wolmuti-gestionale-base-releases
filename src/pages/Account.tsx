@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ErrorBox, Notice, confirmAsk, errMsg, useLoad } from "../components/ui";
 import { configure, changePassword, deleteUser, listUsers, saveUser, setInstallStats, setLanguage, setTelemetry, type User } from "../lib/session";
 import { INSTALL_STATS_INFO, TELEMETRY_INFO, licenseText, useSession } from "../session";
-import { appName, savedLang, setLang, systemLang, t, type Lang } from "../i18n";
+import { appName, LINGUE, paginaSito, savedLang, setLang, systemLang, t, type Lang } from "../i18n";
 
 export function PasswordPanel() {
   const [f, setF] = useState({ old: "", nuova: "", conferma: "" });
@@ -106,7 +106,7 @@ export function UsersPanel() {
                 <button className="small" onClick={() => setEdit({ ...u, password: "" })}>{t("Modifica", "Edit")}</button>{" "}
                 {u.id !== me.id && (
                   <button className="small danger" onClick={async () => {
-                    if (!(await confirmAsk(t(`Eliminare l'utente ${u.username}?`, `Delete user ${u.username}?`)))) return;
+                    if (!(await confirmAsk(t("Eliminare l'utente {username}?", "Delete user {username}?", { username: u.username })))) return;
                     try { await deleteUser(u.id); reload(); } catch (e) { setError(errMsg(e)); }
                   }}>{t("Elimina", "Delete")}</button>
                 )}
@@ -143,12 +143,12 @@ export function NetworkPanel() {
       {status.mode === "server" && (
         <div className="notice">
           {t("Sugli altri computer installa il gestionale, scegli «Postazione collegata a un server» e inserisci:", "On the other computers install the program, choose «Workstation connected to a server» and enter:")}{" "}
-          <strong>{status.lan_addresses.length ? status.lan_addresses.map((ip) => `${ip}:${status.port}`).join(t("  oppure  ", "  or  ")) : t(`indirizzo di questo PC, porta ${status.port}`, `this PC's address, port ${status.port}`)}</strong>.
+          <strong>{status.lan_addresses.length ? status.lan_addresses.map((ip) => `${ip}:${status.port}`).join(t("  oppure  ", "  or  ")) : t("indirizzo di questo PC, porta {port}", "this PC's address, port {port}", { port: status.port })}</strong>.
           <br />
           {t("Al primo avvio Windows può chiedere di consentire l'accesso alla rete: rispondi Consenti (reti private).", "On first start Windows may ask to allow network access: answer Allow (private networks).")}
         </div>
       )}
-      {status.mode === "client" && <p>Server: <strong>{status.server_url}</strong></p>}
+      {status.mode === "client" && <p>{t("Server", "Server")}: <strong>{status.server_url}</strong></p>}
       <div className="toolbar">
         {status.mode !== "locale" && <button onClick={() => change("locale")}>{t("Passa a uso su un solo computer", "Switch to single computer")}</button>}
         {status.mode === "locale" && <button onClick={() => change("server")}>{t("Trasforma questo PC in server", "Turn this PC into a server")}</button>}
@@ -214,7 +214,7 @@ export function TelemetryPanel() {
   );
 }
 
-/** Lingua dell'interfaccia: automatica (italiano sui PC in italiano, inglese altrove) o scelta. */
+/** Lingua dell'interfaccia: automatica (quella del computer, inglese se non è disponibile) o scelta. */
 export function LanguagePanel() {
   const current = savedLang() ?? "auto";
   const choose = async (v: string) => {
@@ -228,9 +228,8 @@ export function LanguagePanel() {
       <label className="field" style={{ maxWidth: 320 }}>
         {t("Lingua del programma", "Program language")}
         <select value={current} onChange={(e) => choose(e.target.value)}>
-          <option value="auto">{t("Automatica", "Automatic")} ({systemLang() === "it" ? "Italiano" : "English"})</option>
-          <option value="it">Italiano</option>
-          <option value="en">English</option>
+          <option value="auto">{t("Automatica", "Automatic")} ({LINGUE[systemLang()]})</option>
+          {(Object.keys(LINGUE) as Lang[]).map((l) => <option key={l} value={l}>{LINGUE[l]}</option>)}
         </select>
       </label>
     </div>
@@ -247,7 +246,7 @@ export function AboutPanel() {
         {t("Informazioni", "About")} · {appName()} <span className="beta">BETA</span>
       </h2>
       <p style={{ marginTop: 0 }}>
-        {t("Versione", "Version")} <strong>{status.version}</strong> · by <strong>wolmuti</strong> · © 2026 wolmuti ·{" "}
+        {t("Versione", "Version")} <strong>{status.version}</strong> · © 2026 wolmuti ·{" "}
         <a href="https://wolmuti.com" target="_blank" rel="noreferrer">wolmuti.com</a> · {status.support_email}
       </p>
       <p className="muted" style={{ fontSize: 13 }}>
@@ -256,7 +255,7 @@ export function AboutPanel() {
           "Free BETA version provided without warranty: wolmuti is not liable for problems or damage to your computer or data, within the limits set by law. The program is not digitally signed yet: signing will come with the official release.",
         )}
       </p>
-      {isTauri() && <p><UpdateButton label={t("Cerca e installa aggiornamenti", "Check for and install updates")} pagina={t("https://wolmuti.com/it/gestionale-base/", "https://wolmuti.com/en/basic-business-manager/")} /></p>}
+      {isTauri() && <p><UpdateButton label={t("Cerca e installa aggiornamenti", "Check for and install updates")} pagina={paginaSito()} /></p>}
       <button onClick={() => setShow(!show)}>{show ? t("Nascondi licenza", "Hide license") : t("Leggi licenza e condizioni beta", "Read license and beta terms")}</button>
       {show && <div className="eula" style={{ marginTop: 10, maxHeight: 400 }}>{licenseText()}</div>}
     </div>
