@@ -67,7 +67,17 @@ jobs:
         run: npm run typecheck && npm test && cargo test --manifest-path src-tauri/Cargo.toml --lib
 
       - name: Compila
-        run: npx tauri build ${{ matrix.args }}
+        shell: bash
+        # Su Mac la creazione del .dmg a volte fallisce con «Resource busy»: si riprova, il codice è già compilato.
+        run: |
+          npx tauri build ${{ matrix.args }} && exit 0
+          [ "$RUNNER_OS" = macOS ] || exit 1
+          for i in 1 2 3; do
+            sleep 20
+            for d in /dev/disk{4,5,6}; do hdiutil detach "$d" -force || true; done
+            npx tauri build ${{ matrix.args }} && exit 0
+          done
+          exit 1
 
       - name: Prepara installer e zip
         shell: bash
@@ -92,6 +102,10 @@ jobs:
           body: Versione BETA. Installer per ogni sistema più uno zip con installer, istruzioni e licenza in cinque lingue.
           prerelease: true
           files: out/*
+
+      - name: Prova aggiornamento e avvio (Mac)
+        if: runner.os == 'macOS'
+        run: bash scripts/prova-mac.sh
 
       # Copia di comodo tra gli Artifacts: se lo spazio Artifacts dell'account è pieno non blocca nulla,
       # perché i file sono già nella release in bozza.
