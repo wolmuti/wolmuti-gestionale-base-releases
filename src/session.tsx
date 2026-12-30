@@ -82,7 +82,7 @@ export const INSTALL_STATS_INFO = () =>
   t("a_ogni_installazione_o_aggiornamento_il");
 
 const LICENZE: Record<Lang, string> = { it: licenzaIt, en: licenzaEn, fr: licenzaFr, pt: licenzaPt, es: licenzaEs };
-export const licenseText = () => LICENZE[lang()];
+export const licenseText = () => LICENZE[lang()].trim();
 
 /** Primo avvio (e ogni nuova versione delle condizioni): licenza, condizioni beta, informativa statistiche. */
 function Eula({ status, onDone }: { status: api.AppStatus; onDone: () => void }) {

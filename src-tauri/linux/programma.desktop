@@ -1,0 +1,13 @@
+[Desktop Entry]
+Categories={{categories}}
+Name=Wolmuti Gestionale Base
+Comment=Gestionale per micro imprese (BETA)
+Comment[en]=Business management for small companies (BETA)
+Comment[fr]=Gestion pour petites entreprises (BÊTA)
+Comment[pt]=Gestão para pequenas empresas (BETA)
+Comment[es]=Gestión para pequeñas empresas (BETA)
+Exec={{exec}}
+StartupWMClass={{exec}}
+Icon={{icon}}
+Terminal=false
+Type=Application

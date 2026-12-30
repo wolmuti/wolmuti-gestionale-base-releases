@@ -191,3 +191,52 @@ pub async fn serve(pool: SqlitePool, port: u16) -> Result<(), String> {
     });
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    async fn call(url: &str, path: &str, token: &str, body: Value) -> (u16, Value) {
+        let c = reqwest::Client::builder().no_proxy().build().unwrap();
+        let r = c.post(format!("{url}{path}")).bearer_auth(token).json(&body).send().await.unwrap();
+        (r.status().as_u16(), r.json().await.unwrap_or(Value::Null))
+    }
+
+    /// Prova via rete: permessi dell'operatore, sessioni chiuse al cambio password, limite ai tentativi.
+    #[tokio::test]
+    async fn network_security() {
+        let dir = std::env::temp_dir().join(format!("gb-srv-{}", rand::random::<u32>()));
+        let pool = db::open(&dir.join("t.db")).await.unwrap();
+        for (u, r) in [("admin", "amministratore"), ("mario", "operatore")] {
+            let i = UserInput { id: None, username: u.into(), nome: String::new(), ruolo: r.into(), attivo: true, password: Some("password1".into()) };
+            auth::save_user(&pool, i).await.unwrap();
+        }
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, router(pool).into_make_service_with_connect_info::<SocketAddr>()).await });
+        let login = async |u: &str, p: &str| call(&url, "/api/login", "", json!({ "username": u, "password": p })).await;
+
+        assert_eq!(call(&url, "/api/select", "", json!({ "sql": "SELECT 1" })).await.0, 401);
+        let t1 = login("mario", "password1").await.1["token"].as_str().unwrap().to_string();
+        let t2 = login("mario", "password1").await.1["token"].as_str().unwrap().to_string();
+        assert_eq!(call(&url, "/api/select", &t1, json!({ "sql": "SELECT * FROM parties" })).await.0, 200);
+        assert_eq!(call(&url, "/api/select", &t1, json!({ "sql": "SELECT * FROM \"utenti\"" })).await.0, 403);
+        assert_eq!(call(&url, "/api/execute", &t1, json!({ "sql": "DROP TABLE parties" })).await.0, 403);
+        assert_eq!(call(&url, "/api/execute", &t1, json!({ "sql": "UPDATE settings SET value = '{}'" })).await.0, 403);
+        assert_eq!(call(&url, "/api/execute", &t1, json!({ "sql": db::PROGRESSIVO_SQL })).await.0, 200);
+        assert_eq!(call(&url, "/api/users", &t1, json!({ "id": null, "username": "nuovo", "nome": "", "ruolo": "amministratore", "attivo": true, "password": "password1" })).await.0, 403);
+        // Gli errori interni non escono dal server.
+        let (code, body) = call(&url, "/api/select", &t1, json!({ "sql": "SELECT * FROM non_esiste" })).await;
+        assert_eq!(code, 400);
+        assert!(!body.to_string().contains("non_esiste"));
+
+        assert_eq!(call(&url, "/api/password", &t1, json!({ "old": "password1", "new": "password2" })).await.0, 200);
+        assert_eq!(call(&url, "/api/select", &t1, json!({ "sql": "SELECT 1" })).await.0, 200, "chi cambia la password resta collegato");
+        assert_eq!(call(&url, "/api/select", &t2, json!({ "sql": "SELECT 1" })).await.0, 401, "le altre sessioni si chiudono");
+
+        for _ in 0..5 {
+            assert_eq!(login("admin", "sbagliata").await.0, 401);
+        }
+        assert_eq!(login("admin", "password1").await.0, 429);
+    }
+}

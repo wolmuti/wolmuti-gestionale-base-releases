@@ -1,5 +1,5 @@
 ; Modello NSIS di Tauri 2 (tauri-cli 2.13.0) con una sola modifica di wolmuti:
-; l'installer in inglese mostra il nome "Basic Business Manager", in italiano "Gestionale Base".
+; il nome mostrato è "Wolmuti Gestionale Base"; cartelle, registro e codici interni restano "Gestionale Base", così gli aggiornamenti conservano i dati.
 Target {{installer_target}}
 Unicode {{unicode}}
 ManifestDPIAware true
@@ -132,8 +132,31 @@ Var VersionCompareResult
 ; Functions built on top of the macros above
 !include "shortcuts.nsh"
 
-; wolmuti: nome mostrato dall'installer nella lingua scelta (cartelle e registro restano "${PRODUCTNAME}")
-Name "$(WolmutiDisplayName)"
+; wolmuti: nome mostrato (cartelle e registro restano "${PRODUCTNAME}")
+!define NOME "Wolmuti Gestionale Base"
+Name "${NOME}"
+
+; wolmuti: i collegamenti si chiamano "${NOME}". Quello con il vecchio nome, creato qui sopra o da una versione
+; precedente, viene rinominato: resta al suo posto e punta allo stesso programma.
+!macro RinominaCollegamento CARTELLA
+  ${If} ${FileExists} "${CARTELLA}\${PRODUCTNAME}.lnk"
+    !insertmacro IsShortcutTarget "${CARTELLA}\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+    Pop $ShortcutTargetMatches
+    ${If} $ShortcutTargetMatches = 1
+      Delete "${CARTELLA}\${NOME}.lnk"
+      Rename "${CARTELLA}\${PRODUCTNAME}.lnk" "${CARTELLA}\${NOME}.lnk"
+    ${EndIf}
+  ${EndIf}
+!macroend
+
+!macro EliminaCollegamento CARTELLA
+  !insertmacro IsShortcutTarget "${CARTELLA}\${NOME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+  Pop $ShortcutTargetMatches
+  ${If} $ShortcutTargetMatches = 1
+    !insertmacro UnpinShortcut "${CARTELLA}\${NOME}.lnk"
+    Delete "${CARTELLA}\${NOME}.lnk"
+  ${EndIf}
+!macroend
 BrandingText "${COPYRIGHT}"
 OutFile "${OUTFILE}"
 
@@ -230,7 +253,8 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 ; 2. License Page (if defined)
 !if "${LICENSE}" != ""
   !define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassive
-  !insertmacro MUI_PAGE_LICENSE "${LICENSE}"
+  ; wolmuti: ogni lingua mostra il suo testo (LICENZA-<lingua>.txt accanto al file unico)
+  !insertmacro MUI_PAGE_LICENSE "$(WolmutiLicenza)"
 !endif
 
 ; 3. Install mode (if it is set to `both`)
@@ -268,7 +292,7 @@ Page custom PageReinstall PageLeaveReinstall
 ; Use show readme button in the finish page as a button create a desktop shortcut
 !define MUI_FINISHPAGE_SHOWREADME
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "$(createDesktop)"
-!define MUI_FINISHPAGE_SHOWREADME_FUNCTION CreateOrUpdateDesktopShortcut
+!define MUI_FINISHPAGE_SHOWREADME_FUNCTION CollegamentoDesktop
 ; Show run app after installation.
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_FUNCTION RunMainBinary
@@ -278,6 +302,11 @@ Page custom PageReinstall PageLeaveReinstall
   !insertmacro NSIS_HOOK_PREFINISHPAGE
 !endif
 !insertmacro MUI_PAGE_FINISH
+
+Function CollegamentoDesktop
+  Call CreateOrUpdateDesktopShortcut
+  !insertmacro RinominaCollegamento "$DESKTOP"
+FunctionEnd
 
 Function RunMainBinary
   nsis_tauri_utils::RunAsUser "$INSTDIR\${MAINBINARYNAME}.exe" ""
@@ -306,8 +335,16 @@ FunctionEnd
 LangString choowHowToInstall 0 ""
 {{/each}}
 !insertmacro MUI_RESERVEFILE_LANGDLL
-LangString WolmutiDisplayName ${LANG_ENGLISH} "Basic Business Manager"
-LangString WolmutiDisplayName ${LANG_ITALIAN} "Gestionale Base"
+!macro TestiWolmuti LINGUA FILE CANCELLA
+  !searchreplace WOLMUTI_LICENZA_${FILE} "${LICENSE}" "LICENZA-LICENSE.txt" "LICENZA-${FILE}.txt"
+  LicenseLangString WolmutiLicenza ${LINGUA} "${WOLMUTI_LICENZA_${FILE}}"
+  LangString WolmutiCancella ${LINGUA} "${CANCELLA}"
+!macroend
+!insertmacro TestiWolmuti ${LANG_ENGLISH} EN "Also delete the company data (customers, invoices and backups) in this folder? This cannot be undone.$\r$\n$\r$\n$R9$\r$\n$\r$\nChoose No to keep it."
+!insertmacro TestiWolmuti ${LANG_ITALIAN} IT "Eliminare anche i dati dell'azienda (clienti, fatture e backup) in questa cartella? Non si può annullare.$\r$\n$\r$\n$R9$\r$\n$\r$\nScegli No per conservarli."
+!insertmacro TestiWolmuti ${LANG_FRENCH} FR "Supprimer aussi les données de l'entreprise (clients, factures et sauvegardes) dans ce dossier ? Cette action est irréversible.$\r$\n$\r$\n$R9$\r$\n$\r$\nChoisis Non pour les conserver."
+!insertmacro TestiWolmuti ${LANG_PORTUGUESE} PT "Eliminar também os dados da empresa (clientes, faturas e cópias de segurança) nesta pasta? Não é possível anular.$\r$\n$\r$\n$R9$\r$\n$\r$\nEscolhe Não para os conservar."
+!insertmacro TestiWolmuti ${LANG_SPANISH} ES "¿Eliminar también los datos de la empresa (clientes, facturas y copias de seguridad) de esta carpeta? No se puede deshacer.$\r$\n$\r$\n$R9$\r$\n$\r$\nElige No para conservarlos."
 {{#each language_files}}
   !include "{{this}}"
 {{/each}}
@@ -409,7 +446,7 @@ Section Install
     !insertmacro NSIS_HOOK_PREINSTALL
   !endif
 
-  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${NOME}"
 
   ; Copy main executable
   File "${MAINBINARYSRCPATH}"
@@ -443,7 +480,7 @@ Section Install
   {{/each}}
 
   ; wolmuti: cartella dei dati comune a tutti gli utenti (C:\ProgramData\Gestionale Base),
-  ; scrivibile dagli utenti del PC (gruppo Users, SID S-1-5-32-545). Non viene mai cancellata dalla disinstallazione.
+  ; scrivibile dagli utenti del PC (gruppo Users, SID S-1-5-32-545). La disinstallazione la conserva, salvo doppia conferma.
   ReadEnvStr $R9 PROGRAMDATA
   ${If} $R9 != ""
     CreateDirectory "$R9\Gestionale Base"
@@ -474,7 +511,7 @@ Section Install
   WriteRegStr SHCTX "${UNINSTKEY}" "MainBinaryName" "${MAINBINARYNAME}.exe"
 
   ; Registry information for add/remove programs
-  WriteRegStr SHCTX "${UNINSTKEY}" "DisplayName" "${PRODUCTNAME}"
+  WriteRegStr SHCTX "${UNINSTKEY}" "DisplayName" "${NOME}"
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayIcon" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\""
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr SHCTX "${UNINSTKEY}" "Publisher" "${MANUFACTURER}"
@@ -497,6 +534,8 @@ Section Install
   ; Create start menu shortcut
   !insertmacro MUI_STARTMENU_WRITE_BEGIN Application
     Call CreateOrUpdateStartMenuShortcut
+    !insertmacro RinominaCollegamento "$SMPROGRAMS\$AppStartMenuFolder"
+    !insertmacro RinominaCollegamento "$SMPROGRAMS"
   !insertmacro MUI_STARTMENU_WRITE_END
 
   ; Create desktop shortcut for silent and passive installers
@@ -505,6 +544,7 @@ Section Install
   ${OrIf} ${Silent}
     Call CreateOrUpdateDesktopShortcut
   ${EndIf}
+  !insertmacro RinominaCollegamento "$DESKTOP"
 
   !ifmacrodef NSIS_HOOK_POSTINSTALL
     !insertmacro NSIS_HOOK_POSTINSTALL
@@ -572,7 +612,7 @@ Section Uninstall
     !insertmacro NSIS_HOOK_PREUNINSTALL
   !endif
 
-  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${NOME}"
 
   ; Delete the app directory and its content from disk
   ; Copy main executable
@@ -632,6 +672,10 @@ Section Uninstall
       Delete "$SMPROGRAMS\${PRODUCTNAME}.lnk"
     ${EndIf}
 
+    !insertmacro EliminaCollegamento "$SMPROGRAMS\$AppStartMenuFolder"
+    !insertmacro EliminaCollegamento "$SMPROGRAMS"
+    !insertmacro EliminaCollegamento "$DESKTOP"
+
     ; Remove desktop shortcuts
     !insertmacro IsShortcutTarget "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
     Pop $ShortcutTargetMatches
@@ -670,6 +714,17 @@ Section Uninstall
     DeleteRegValue HKCU "${MANUPRODUCTKEY}" "Installer Language"
     DeleteRegKey /ifempty HKCU "${MANUPRODUCTKEY}"
     DeleteRegKey /ifempty HKCU "${MANUKEY}"
+
+    ; wolmuti: i dati dell'azienda si cancellano solo dopo una seconda conferma, mai in modo silenzioso
+    ReadEnvStr $R9 PROGRAMDATA
+    ${If} $R9 != ""
+      StrCpy $R9 "$R9\Gestionale Base"
+      ${If} ${FileExists} "$R9\*.*"
+        MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "$(WolmutiCancella)" /SD IDNO IDNO wolmuti_conserva
+        RmDir /r "$R9"
+        wolmuti_conserva:
+      ${EndIf}
+    ${EndIf}
 
     SetShellVarContext current
     RmDir /r "$APPDATA\${BUNDLEID}"

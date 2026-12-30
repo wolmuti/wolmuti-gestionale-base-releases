@@ -1,16 +1,13 @@
-# Crea gli installer BETA per Windows x64, Linux e macOS, e per ogni sistema anche uno zip con istruzioni ITA/ENG.
-# Avvio: tab "Actions" su GitHub > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.3.0).
-# I file vengono allegati a una release in bozza (tag indicato, oppure v<versione>), da pubblicare a mano,
-# e copiati per 3 giorni negli "Artifacts" dell'esecuzione se c'è spazio.
-# Nessuna firma del codice durante la beta (Windows SmartScreen e macOS Gatekeeper mostreranno un avviso):
-# la firma arriverà con la versione ufficiale.
+# Crea gli installer BETA per Windows (x64, arm64), Linux (x64, arm64) e macOS (universal), ognuno anche in zip con istruzioni e licenze.
+# Avvio: tab "Actions" > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.5.0-beta.1).
+# I file vanno in una release in bozza, da pubblicare a mano. Nessuna firma del codice durante la beta.
 name: Installer
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag della release da creare in bozza (es. v0.4.0-beta.2); vuoto = v<versione del programma>"
+        description: "Tag della release da creare in bozza (es. v0.5.0-beta.1); vuoto = v<versione del programma>"
         required: false
         default: ""
   push:
@@ -25,16 +22,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest
-            name: Windows
-            args: --bundles nsis
-          - os: ubuntu-22.04
-            name: Linux
-            args: --bundles deb,rpm,appimage
-          - os: macos-15-intel
-            name: macOS
-            args: --target universal-apple-darwin --bundles app,dmg
+          - { os: windows-latest, sistema: windows_x64, args: --bundles nsis }
+          - { os: windows-11-arm, sistema: windows_arm64, args: --bundles nsis }
+          - { os: ubuntu-22.04, sistema: linux_x64, args: "--bundles deb,rpm,appimage" }
+          - { os: ubuntu-22.04-arm, sistema: linux_arm64, args: "--bundles deb,rpm,appimage" }
+          - { os: macos-15-intel, sistema: macos_universal, args: "--target universal-apple-darwin --bundles app,dmg" }
     runs-on: ${{ matrix.os }}
+    env:
+      SISTEMA: ${{ matrix.sistema }}
+      TAG_INDICATO: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v5
 
@@ -42,7 +38,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libxml2-utils
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libxml2-utils xvfb dbus-x11
 
       - uses: actions/setup-node@v5
         with:
@@ -59,114 +55,38 @@ jobs:
 
       - run: npm ci
 
-      - name: Test
-        if: runner.os == 'Linux'
-        run: npm test
+      # Niente si pubblica se manca una traduzione, un test non passa o l'elenco dei componenti non è aggiornato.
+      - name: Controlli
+        if: matrix.sistema == 'linux_x64'
+        run: |
+          npm run typecheck
+          npm test
+          npm audit --omit=dev
+          node scripts/legale.mjs
+          git diff --exit-code -- legal
+
+      - name: Test della parte nativa
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
 
       - name: Compila
         run: npx tauri build ${{ matrix.args }}
 
       - name: Prepara installer e zip
         shell: bash
+        run: bash scripts/pacchetti.sh
+
+      - name: Prova installazione, aggiornamento e disinstallazione (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/prova-installer.ps1
+
+      - name: Prova installazione e avvio (Linux)
+        if: runner.os == 'Linux'
         run: |
-          set -euo pipefail
-          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          BASE=GestionaleBase_${VERSION}
-          # Tag della release: quello indicato all'avvio, quello del push, oppure v<versione>
-          TAG="${{ inputs.tag }}"
-          if [ -z "$TAG" ]; then
-            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then TAG="$GITHUB_REF_NAME"; else TAG="v${VERSION}"; fi
-          fi
-          echo "TAG=$TAG" >> "$GITHUB_ENV"
-          mkdir -p out pack
-          if [ "$RUNNER_OS" = "macOS" ]; then
-            B=src-tauri/target/universal-apple-darwin/release/bundle
-          else
-            B=src-tauri/target/release/bundle
-          fi
-          cp legal/LICENZA-LICENSE.txt pack/LICENZA-LICENSE.txt
-          case "$RUNNER_OS" in
-            Windows)
-              cp "$B"/nsis/*.exe "out/${BASE}_x64-setup.exe"
-              cp "out/${BASE}_x64-setup.exe" pack/
-              INST="Fai doppio clic su ${BASE}_x64-setup.exe.
-             Se compare \"Windows ha protetto il PC\": \"Ulteriori informazioni\" > \"Esegui comunque\"
-             (il programma non e ancora firmato digitalmente: la firma arrivera con la versione ufficiale).
-             Il programma va in C:\\Program Files\\Gestionale Base, i dati in C:\\ProgramData\\Gestionale Base.
-             Se avevi la 0.4.0-beta.1 o beta.2, prima disinstallala (i dati restano)."
-              INST_EN="Double-click ${BASE}_x64-setup.exe.
-             If \"Windows protected your PC\" appears: \"More info\" > \"Run anyway\"
-             (the program is not digitally signed yet: signing will come with the official release).
-             The program goes to C:\\Program Files\\Gestionale Base, data to C:\\ProgramData\\Gestionale Base.
-             If you had 0.4.0-beta.1 or beta.2, uninstall it first (your data is kept)."
-              ;;
-            Linux)
-              cp "$B"/deb/*.deb           "out/${BASE}_amd64.deb"
-              cp "$B"/rpm/*.rpm           "out/${BASE}_x86_64.rpm"
-              cp "$B"/appimage/*.AppImage "out/${BASE}_amd64.AppImage"
-              cp "out/${BASE}_amd64.deb" "out/${BASE}_x86_64.rpm" "out/${BASE}_amd64.AppImage" pack/
-              INST="Debian/Ubuntu/Mint: sudo apt install ./${BASE}_amd64.deb
-             Fedora/openSUSE: sudo dnf install ./${BASE}_x86_64.rpm
-             Altre distribuzioni: chmod +x ${BASE}_amd64.AppImage e avvialo."
-              INST_EN="Debian/Ubuntu/Mint: sudo apt install ./${BASE}_amd64.deb
-             Fedora/openSUSE: sudo dnf install ./${BASE}_x86_64.rpm
-             Other distributions: chmod +x ${BASE}_amd64.AppImage and run it."
-              ;;
-            macOS)
-              cp "$B"/dmg/*.dmg "out/${BASE}_universal.dmg"
-              # Pacchetto per l'aggiornamento automatico (l'app compressa; la firma si aggiunge dopo).
-              tar -czf "out/${BASE}_universal.app.tar.gz" -C "$B/macos" "$(ls "$B/macos" | grep '\.app$' | head -1)"
-              cp "out/${BASE}_universal.dmg" pack/
-              INST="Apri ${BASE}_universal.dmg e trascina \"Gestionale Base\" in Applicazioni.
-             Il programma non e ancora firmato: al primo avvio clic destro sull'app > Apri > Apri.
-             Se non basta: Impostazioni di Sistema > Privacy e sicurezza > \"Apri comunque\"."
-              INST_EN="Open ${BASE}_universal.dmg and drag \"Gestionale Base\" to Applications.
-             The program is not signed yet: on first launch right-click the app > Open > Open.
-             If needed: System Settings > Privacy & Security > \"Open Anyway\"."
-              ;;
-          esac
-          cat > pack/LEGGIMI-README.txt <<EOF
-          Gestionale Base / Basic Business Manager ${VERSION} - BETA - by wolmuti
-          =======================================================================
-
-          ITALIANO
-          Questa e una versione BETA gratuita: puo contenere errori. E fornita senza garanzie
-          e wolmuti non si assume responsabilita per problemi o danni al computer o ai dati,
-          nei limiti di legge (vedi LICENZA-LICENSE.txt). Fai backup regolari.
-
-          Installazione:
-             ${INST}
-
-          Al primo avvio accetti la licenza e le condizioni della beta. A ogni installazione
-          o aggiornamento il programma invia a wolmuti un messaggio anonimo per le statistiche
-          interne (versione, sistema, lingua, paese impostato; nessun dato aziendale).
-          Si puo disattivare in Impostazioni > Statistiche.
-          La lingua e automatica: italiano sui computer in italiano, inglese altrove.
-          Assistenza: menu "Assistenza e feedback" oppure support@wolmuti.com - wolmuti.com
-
-          ENGLISH
-          Basic Business Manager is the English name of Gestionale Base (the installed
-          program and its files keep the name "Gestionale Base").
-          This is a free BETA version: it may contain bugs. It is provided without warranty
-          and wolmuti accepts no liability for problems or damage to your computer or data,
-          within the limits of the law (see LICENZA-LICENSE.txt). Make regular backups.
-
-          Installation:
-             ${INST_EN}
-
-          On first launch you accept the license and beta terms. On every installation or
-          update the program sends wolmuti an anonymous message for internal statistics
-          (version, system, language, configured country; no business data).
-          It can be turned off in Settings > Statistics.
-          The language is automatic: Italian on Italian computers, English elsewhere.
-          Support: "Support & feedback" menu or support@wolmuti.com - wolmuti.com
-          EOF
-          case "$RUNNER_OS" in
-            Windows) (cd pack && 7z a -tzip "../out/${BASE}_Windows.zip" . >/dev/null) ;;
-            Linux)   (cd pack && zip -q -r "../out/${BASE}_Linux.zip" .) ;;
-            macOS)   (cd pack && zip -q -r "../out/${BASE}_macOS.zip" .) ;;
-          esac
-          ls -la out
+          sudo apt-get install -y ./out/*.deb
+          HTTPS_PROXY=http://127.0.0.1:9 timeout 20 xvfb-run -a dbus-run-session -- gestionale-base || test $? -eq 124
+          grep "Avvio Wolmuti Gestionale Base" ~/.local/share/it.gestionale.base/logs/gestionale.log
+          sudo apt-get remove -y gestionale-base
 
       - name: Allega alla release in bozza
         uses: softprops/action-gh-release@v2
@@ -174,17 +94,24 @@ jobs:
           draft: true
           tag_name: ${{ env.TAG }}
           target_commitish: ${{ github.sha }}
-          name: Gestionale Base ${{ env.TAG }} (BETA)
-          body: Versione BETA by wolmuti. Installer per ogni sistema più uno zip con installer e istruzioni ITA/ENG.
+          name: Wolmuti Gestionale Base ${{ env.TAG }} (BETA)
+          body_path: out-note.md
           prerelease: true
           files: out/*
 
-      # Copia di comodo tra gli Artifacts: se lo spazio Artifacts dell'account è pieno non blocca nulla,
-      # perché i file sono già nella release in bozza.
-      - uses: actions/upload-artifact@v4
-        continue-on-error: true
-        with:
-          name: GestionaleBase-${{ matrix.name }}
-          path: out/*
-          retention-days: 3
-          if-no-files-found: error
+  impronte:
+    name: Impronte SHA-256
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG_INDICATO: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          TAG="${TAG_INDICATO:-v$(node -p "require('./package.json').version")}"
+          [[ "$GITHUB_REF" == refs/tags/v* ]] && TAG="$GITHUB_REF_NAME"
+          mkdir f && gh release download "$TAG" -D f
+          (cd f && rm -f SHA256SUMS.txt && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          gh release upload "$TAG" f/SHA256SUMS.txt --clobber

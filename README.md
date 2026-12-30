@@ -1,6 +1,6 @@
-# Gestionale Base (BETA) · by wolmuti
+# Wolmuti Gestionale Base (BETA)
 
-In inglese: **Basic Business Manager** (stesso programma; nome mostrato nell'interfaccia, nell'installer e nei materiali in inglese).
+Fino alla 0.4 si chiamava «Gestionale Base», in inglese «Basic Business Manager». Cartelle dei dati e codici interni non sono cambiati.
 
 Gestionale desktop per micro imprese italiane, in versione **BETA** gratuita. Funziona su **Windows, macOS e Linux**, salva i dati in locale (SQLite) e non richiede abbonamenti.
 
@@ -13,13 +13,15 @@ Gestionale desktop per micro imprese italiane, in versione **BETA** gratuita. Fu
 - **Stampa / PDF** dei documenti con logo, colori e dati aziendali (copia di cortesia).
 - **Scadenzario** incassi e pagamenti (le fatture creano la scadenza da sole), con evidenza degli scaduti.
 - **Dashboard**: fatturato annuo e mensile, crediti, scaduti, debiti verso fornitori, articoli sotto scorta.
-- **Backup** automatico giornaliero (ultimi 15), backup manuale e ripristino.
+- **Backup** automatico giornaliero (ultimi 15), backup manuale e ripristino, copia prima di ogni aggiornamento.
+- **Esportazione completa** dei dati in un file JSON.
 - **Utenti e accesso**: login con password (salvate con hash Argon2), ruoli amministratore e operatore.
 - **Uso in rete (server/client)**: un PC fa da server e conserva i dati, le altre postazioni si collegano in rete locale (porta 8765). Si sceglie al primo avvio.
-- **Italiano e inglese**: lingua automatica (italiano se il sistema è in italiano, inglese altrove), cambiabile in Impostazioni › Lingua. Testi in `t("italiano", "english")` (`src/i18n.ts`, `src-tauri/src/i18n.rs`).
+- **Cinque lingue**: italiano, inglese, francese, portoghese e spagnolo. Si parte nella lingua del computer, in inglese se manca. Testi in `src/locales/` e `src-tauri/locales/`; un test blocca se ne manca uno. I documenti fiscali restano in italiano.
+- **Tema chiaro e scuro**, registro delle operazioni, guida rapida nel programma.
 - **Licenza e condizioni beta** (`legal/`): mostrate nell'installer Windows e accettate al primo avvio su tutti i sistemi (con approvazione specifica artt. 1341-1342 c.c.). Se cambiano, aumentare `EULA_VERSION` in `src-tauri/src/lib.rs`.
 - **Statistiche**: a ogni installazione o aggiornamento un evento anonimo (versione, sistema, architettura, lingua, paese impostato sul PC; nessun identificativo), disattivabile in Impostazioni › Statistiche. Statistiche d'uso giornaliere solo con consenso (opt-in). Codice in `src-tauri/src/telemetry.rs`.
-- **Assistenza e feedback**: menu dedicato per inviare problemi, opinioni e idee a support@wolmuti.com, con il registro degli errori (log) se l'utente lo sceglie. In alternativa email o file. Codice in `src-tauri/src/support.rs` e `src/pages/Support.tsx`.
+- **Assistenza**: menu dedicato per inviare problemi, opinioni e idee a support@wolmuti.com, con il registro degli errori (log) se l'utente lo sceglie. In alternativa email o file. Codice in `src-tauri/src/support.rs` e `src/pages/Support.tsx`.
 - **Avviso nuove versioni** dal sito wolmuti.com.
 - **Esportazione CSV** (compatibile con Excel) di anagrafiche, articoli e documenti.
 
@@ -45,13 +47,15 @@ npm run tauri build   # crea l'installer per il sistema corrente
 
 Il workflow **Installer** (`.github/workflows/release.yml`) crea gli installer per tutti i sistemi, ciascuno anche in formato **zip** con le istruzioni:
 
-| Sistema | File |
+| Sistema | File `WolmutiGestionaleBase_<versione>_…` |
 |---|---|
-| Windows x64 | `_x64-setup.exe` (italiano/inglese automatico), `_Windows.zip` |
-| Linux | `_amd64.deb`, `_x86_64.rpm`, `_amd64.AppImage`, `_Linux.zip` |
-| macOS (Apple Silicon e Intel) | `_universal.dmg`, `_macOS.zip` |
+| Windows | `windows_x64-setup.exe`, `windows_arm64-setup.exe` |
+| Linux | `linux_x64` e `linux_arm64`, ognuno `.deb`, `.rpm`, `.AppImage` |
+| macOS (Apple Silicon e Intel) | `macos_universal.dmg` |
 
-- **Avvio manuale**: tab *Actions* › *Installer* › *Run workflow*; i file sono in fondo alla pagina dell'esecuzione, sezione *Artifacts*.
+Ogni sistema ha anche lo `.zip` con istruzioni e licenze. Accanto ai file ci sono licenza, componenti di altri e `SHA256SUMS.txt`. Il workflow prova installazione e avvio su Windows e Linux, e su Windows x64 anche l'aggiornamento dalla versione precedente.
+
+- **Avvio manuale**: tab *Actions* › *Installer* › *Run workflow*; i file vanno in una release in bozza.
 - **Nuova versione**: aggiorna la versione in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`, poi crea un tag `vX.Y.Z` (beta: `vX.Y.Z-beta.N`): i file vengono allegati a una release in bozza. I file pubblici vanno nel repository `wolmuti/wolmuti-gestionale-base-releases` e si scaricano da wolmuti.com.
 
 Durante la beta gli installer non sono firmati: Windows SmartScreen e macOS mostrano un avviso al primo avvio. La firma arriverà con la versione ufficiale.
@@ -62,7 +66,9 @@ Durante la beta gli installer non sono firmati: Windows SmartScreen e macOS most
 - `src/pages/` schermate dell'app.
 - `src-tauri/` parte nativa (Rust): database e migrazioni (`migrations/`), utenti, server HTTP per la rete locale, file, stampa, backup.
 - `tests/` test automatici.
-- `legal/` licenza e condizioni beta (italiano, inglese, file unico per l'installer).
+- `legal/` licenza e condizioni beta in cinque lingue, file unico, componenti di altri (`THIRD-PARTY.txt`), istruzioni. `node scripts/legale.mjs` rigenera i file derivati.
+- `scripts/` preparazione dei pacchetti, prova dell'installer, ricerca di segreti.
+- `SECURITY.md` come segnalare un problema di sicurezza.
 - `sito-wordpress/wolmuti-software.php` modulo per wolmuti.com (WordPress, installato con Code Snippets): API per statistiche, segnalazioni e versione, download `/scarica/<file>` con i file presi da GitHub Releases, pannello *Bacheca › Software wolmuti* (statistiche, segnalazioni, CSV, impostazioni).
 
-I dati sono nel file `gestionale.db` nella cartella di configurazione dell'app; i backup automatici nella cartella dati dell'app, sottocartella `backup`.
+I dati sono nel file `gestionale.db`: su Windows in `C:\ProgramData\Gestionale Base`, sugli altri sistemi nella cartella di configurazione del programma. Le copie automatiche sono nella sottocartella `backup`.

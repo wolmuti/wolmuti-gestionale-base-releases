@@ -12,15 +12,17 @@
   "app": {
     "windows": [
       {
-        "title": "Gestionale Base BETA · by wolmuti",
+        "title": "Wolmuti Gestionale Base BETA",
         "width": 1280,
         "height": 800,
-        "minWidth": 1000,
-        "minHeight": 640
+        "minWidth": 640,
+        "minHeight": 480,
+        "zoomHotkeysEnabled": true
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'self'",
+      "devCsp": null
     }
   },
   "bundle": {
@@ -34,17 +36,20 @@
       "icons/icon.ico"
     ],
     "category": "Business",
-    "shortDescription": "Gestionale per micro imprese (BETA) by wolmuti",
-    "copyright": "© 2026 wolmuti",
+    "shortDescription": "Wolmuti Gestionale Base (BETA): gestionale per micro imprese",
+    "copyright": "© 2026 Fly System di Toto Alex – wolmuti",
     "publisher": "wolmuti",
     "homepage": "https://wolmuti.com",
-    "longDescription": "Gestionale Base BETA by wolmuti: clienti, fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario. Versione di prova gratuita, in italiano e inglese.",
+    "longDescription": "Wolmuti Gestionale Base BETA: clienti, fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario. Versione di prova gratuita in italiano, inglese, francese, portoghese e spagnolo.",
     "licenseFile": "../legal/LICENZA-LICENSE.txt",
     "windows": {
       "nsis": {
         "languages": [
           "English",
-          "Italian"
+          "Italian",
+          "French",
+          "Portuguese",
+          "Spanish"
         ],
         "displayLanguageSelector": false,
         "installMode": "perMachine",
@@ -52,7 +57,16 @@
       }
     },
     "macOS": {
-      "minimumSystemVersion": "10.15"
+      "minimumSystemVersion": "10.15",
+      "bundleName": "Wolmuti Gestionale Base"
+    },
+    "linux": {
+      "deb": {
+        "desktopTemplate": "linux/programma.desktop"
+      },
+      "rpm": {
+        "desktopTemplate": "linux/programma.desktop"
+      }
     }
   },
   "plugins": {
