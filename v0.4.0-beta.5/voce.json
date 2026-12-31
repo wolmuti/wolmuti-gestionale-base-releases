@@ -1,0 +1,123 @@
+{
+ "nome": "Wolmuti Gestionale Base",
+ "nome_en": "Wolmuti Gestionale Base",
+ "versione": "0.4.0-beta.5",
+ "data": "2026-12-31",
+ "repo": "wolmuti/wolmuti-gestionale-base-releases",
+ "tag": "v0.4.0-beta.5",
+ "pagina": "https://wolmuti.com/it/gestionale-base/",
+ "youtube_it": "https://youtu.be/z6w1X27iUWw",
+ "youtube_en": "https://youtu.be/HLsbcnPoquo",
+ "note": "Cinque lingue (IT, EN, FR, PT, ES) e nuovo nome: Wolmuti Gestionale Base.",
+ "descrizione_it": "Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano, inglese, francese, portoghese e spagnolo.",
+ "descrizione_en": "Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian, English, French, Portuguese and Spanish.",
+ "file": [
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_windows_x64-setup.exe",
+   "it": "Windows 10/11 (64 bit) - installer .exe",
+   "en": "Windows 10/11 (64-bit) - .exe installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_windows_x64.zip",
+   "it": "Windows - installer compresso .zip con istruzioni",
+   "en": "Windows - compressed .zip installer with instructions"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_macos_universal.dmg",
+   "it": "macOS (Apple Silicon e Intel) - .dmg",
+   "en": "macOS (Apple Silicon and Intel) - .dmg"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_macos_universal.zip",
+   "it": "macOS - compresso .zip con istruzioni",
+   "en": "macOS - compressed .zip with instructions"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_linux_x64.deb",
+   "it": "Linux - .deb (Ubuntu, Debian, Mint)",
+   "en": "Linux - .deb (Ubuntu, Debian, Mint)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_linux_x64.rpm",
+   "it": "Linux - .rpm (Fedora, openSUSE)",
+   "en": "Linux - .rpm (Fedora, openSUSE)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_linux_x64.AppImage",
+   "it": "Linux - AppImage (tutte le distribuzioni)",
+   "en": "Linux - AppImage (any distribution)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_linux_x64.zip",
+   "it": "Linux - compresso .zip con istruzioni",
+   "en": "Linux - compressed .zip with instructions"
+  },
+  {
+   "os": "manuale",
+   "lingua": "it",
+   "nome": "Manuale-Wolmuti-Gestionale-Base-0.4.0-beta.5-IT.pdf",
+   "it": "Manuale in italiano (PDF)",
+   "en": "Manuale in italiano (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "en",
+   "nome": "User-Guide-Wolmuti-Gestionale-Base-0.4.0-beta.5-EN.pdf",
+   "it": "Manual in English (PDF)",
+   "en": "Manual in English (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "fr",
+   "nome": "Manuel-Wolmuti-Gestionale-Base-0.4.0-beta.5-FR.pdf",
+   "it": "Manuel en français (PDF)",
+   "en": "Manuel en français (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "pt",
+   "nome": "Manual-Wolmuti-Gestionale-Base-0.4.0-beta.5-PT.pdf",
+   "it": "Manual em português (PDF)",
+   "en": "Manual em português (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "es",
+   "nome": "Manual-Wolmuti-Gestionale-Base-0.4.0-beta.5-ES.pdf",
+   "it": "Manual en español (PDF)",
+   "en": "Manual en español (PDF)"
+  },
+  {
+   "os": "updater",
+   "nome": "WolmutiGestionaleBase_0.4.0-beta.5_macos_universal.app.tar.gz",
+   "it": "Pacchetto per l'aggiornamento automatico su macOS",
+   "en": "Automatic update package for macOS"
+  }
+ ],
+ "aggiornamento": {
+  "windows-x86_64": {
+   "file": "WolmutiGestionaleBase_0.4.0-beta.5_windows_x64-setup.exe",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkF4d0hMRzdRNGI0S0Y2cFQ5NEp3LzZnTVZZdWFlTTRZck16aTVsVTVBY0srTFpocU05clJlSjVFa0xqdzF2RzBQYXVFcXJEU0J5RVY4VDNxSTZhQkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc0NzU2CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNC4wLWJldGEuNV93aW5kb3dzX3g2NC1zZXR1cC5leGUKTTcyUVFETExSRlZ1NEl6Z29yUkJ4NEZsZVpBcU9sWGloUjRGR0JDWWVDRm14ZlFoL3Q0TVJXNElvYmxSS3piblFJMk9kbDR6WHRoelJ2Yi9vL3EvRGc9PQo="
+  },
+  "linux-x86_64": {
+   "file": "WolmutiGestionaleBase_0.4.0-beta.5_linux_x64.AppImage",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkIySDFMdDVmOVM1QkNDN1NaSzVVdFp5SkU4SzNIc0FLdkcrL2p0MjN2N2xRWG1mUldXWG84VzN6MWg0elAzNXYxMUdoZS9ScFBkZVNJQXMweSt3WGdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc0NzU3CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNC4wLWJldGEuNV9saW51eF94NjQuQXBwSW1hZ2UKb2cvdE9pVTFZZkpMRXhxTlFvUTN5anlmYU1tUFE3bmI2S0JYSVk3bGtXTnNvVVRBS003ZzdVVytZSDJTWmpPd2FvdGIxWlZpeGp3QkVhK3pWUk44RHc9PQo="
+  },
+  "darwin-aarch64": {
+   "file": "WolmutiGestionaleBase_0.4.0-beta.5_macos_universal.app.tar.gz",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkgwOGNzT3BNSVI0V0FWWnVHWEwxKzZ0ZjYyZkhPS2R4eEloWjRYZEsrbFIxZGRNQkhnLzV5QUI3WHRrUHJQeXNJaW42alJwTFRmU1gzaEFCdE1mY2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc2OTk3CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNC4wLWJldGEuNV9tYWNvc191bml2ZXJzYWwuYXBwLnRhci5negpxYTkyT3pMd0tKems4YzYwZ002bjBxUndFYVhHeXdwTlpEbE9zOWRyT09HU1FRN0JrV1A0aVhvSDVZVU4wS3RoL2diM0l4MW1yVVpQbHYwbHN3V01Edz09Cg=="
+  },
+  "darwin-x86_64": {
+   "file": "WolmutiGestionaleBase_0.4.0-beta.5_macos_universal.app.tar.gz",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkgwOGNzT3BNSVI0V0FWWnVHWEwxKzZ0ZjYyZkhPS2R4eEloWjRYZEsrbFIxZGRNQkhnLzV5QUI3WHRrUHJQeXNJaW42alJwTFRmU1gzaEFCdE1mY2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc2OTk3CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNC4wLWJldGEuNV9tYWNvc191bml2ZXJzYWwuYXBwLnRhci5negpxYTkyT3pMd0tKems4YzYwZ002bjBxUndFYVhHeXdwTlpEbE9zOWRyT09HU1FRN0JrV1A0aVhvSDVZVU4wS3RoL2diM0l4MW1yVVpQbHYwbHN3V01Edz09Cg=="
+  }
+ }
+}
