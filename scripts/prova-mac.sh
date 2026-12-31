@@ -24,7 +24,7 @@ prova() { # versione precedente, percorso del pacchetto
   avvia "$NUOVA"
   [ "$(sql "SELECT count(*) FROM parties WHERE denominazione='Cliente di prova'")" = 1 ]
   [ "$(sql 'PRAGMA integrity_check')" = ok ]
-  grep -q '"lang": "en"' "$D/config.json"
+  grep -q '"lang": *"en"' "$D/config.json"
   echo "ok: dati della $1 conservati dopo l'aggiornamento"
 }
 prova 0.4.0-beta.4 v0.4.0-beta.4/GestionaleBase_0.4.0-beta.4_universal.app.tar.gz
