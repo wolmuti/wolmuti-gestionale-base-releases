@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prova reale dell'app Mac: archivio creato dalla 0.4.0-beta.4, sostituzione dell'app come fa l'aggiornamento, dati conservati.
-set -euo pipefail
+set -eu
 V=0.4.0-beta.4
 D="$HOME/Library/Application Support/it.gestionale.base"
 T=$(mktemp -d)
@@ -24,7 +24,8 @@ avvia 0.4.0-beta.5
 [ "$(sql 'PRAGMA integrity_check')" = ok ]
 grep -q '"lang": "en"' "$D/config.json"
 echo "ok: dati conservati dopo l'aggiornamento"
-hdiutil attach out/*.dmg -nobrowse -readonly -mountpoint "$T/dmg" >/dev/null
+# Il .dmg mostra la licenza prima di aprirsi: qui si risponde sì.
+yes | PAGER=cat hdiutil attach out/*.dmg -nobrowse -readonly -mountpoint "$T/dmg" >/dev/null
 [ -d "$T/dmg/Wolmuti Gestionale Base.app" ]
 hdiutil detach "$T/dmg" >/dev/null || true
 echo "ok: il .dmg contiene Wolmuti Gestionale Base.app"
