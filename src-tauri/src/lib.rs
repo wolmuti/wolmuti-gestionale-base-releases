@@ -1,22 +1,27 @@
 mod auth;
 mod config;
 mod db;
+mod i18n;
 mod server;
+mod support;
 mod telemetry;
 
 use auth::{User, UserInput};
 use base64::Engine;
 use config::{normalize_url, AppConfig, Mode};
+use i18n::{tr, trf};
 use serde::Serialize;
 use serde_json::{json, Value};
 use sqlx::SqlitePool;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 use tauri::{AppHandle, Manager, State, WebviewWindow};
 use tokio::sync::Mutex;
 
 const MAX_AUTO_BACKUPS: usize = 15;
+/// Versione del testo di licenza/condizioni beta: se cambia, va accettato di nuovo.
+const EULA_VERSION: u32 = 2;
 
 /// Dove sono i dati: database su questo PC oppure server remoto.
 enum Backend {
@@ -30,6 +35,7 @@ struct AppState {
     backend: Mutex<Backend>,
     user: Mutex<Option<User>>,
     server_error: Mutex<Option<String>>,
+    limiter: auth::Limiter,
 }
 
 type CmdResult<T> = Result<T, String>;
@@ -38,8 +44,40 @@ fn config_dir(app: &AppHandle) -> CmdResult<PathBuf> {
     app.path().app_config_dir().map_err(|e| e.to_string())
 }
 
-fn db_path(app: &AppHandle) -> CmdResult<PathBuf> {
-    Ok(config_dir(app)?.join(db::DB_FILE))
+/// Cartella predefinita dei dati: su Windows C:\\ProgramData\\Gestionale Base (comune a tutti gli utenti, fuori dalla cartella utente),
+/// sugli altri sistemi la cartella di configurazione dell'app.
+fn default_data_dir(app: &AppHandle) -> CmdResult<PathBuf> {
+    if cfg!(windows) {
+        let base = std::env::var_os("PROGRAMDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("C:\\ProgramData"));
+        return Ok(base.join("Gestionale Base"));
+    }
+    config_dir(app)
+}
+
+/// Cartella del database e dei backup per questa configurazione.
+fn data_dir(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
+    if cfg.data_dir.trim().is_empty() {
+        default_data_dir(app)
+    } else {
+        Ok(PathBuf::from(cfg.data_dir.trim()))
+    }
+}
+
+fn db_path(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
+    Ok(data_dir(app, cfg)?.join(db::DB_FILE))
+}
+
+/// Crea la cartella e controlla che si possa scrivere.
+fn ensure_writable(dir: &Path) -> CmdResult<()> {
+    let err = |e: std::io::Error| {
+        support::log("ERROR", &format!("Cartella {}: {e}", dir.display()));
+        trf("cartella_non_utilizzabile", "p", &dir.display().to_string())
+    };
+    fs::create_dir_all(dir).map_err(err)?;
+    let probe = dir.join(".prova-scrittura");
+    fs::write(&probe, b"ok").map_err(err)?;
+    let _ = fs::remove_file(probe);
+    Ok(())
 }
 
 fn http_client() -> reqwest::Client {
@@ -61,13 +99,13 @@ async fn remote_call(client: &reqwest::Client, url: &str, token: Option<&str>, m
     let res = req
         .send()
         .await
-        .map_err(|_| format!("Server non raggiungibile ({url}). Controlla che il PC server sia acceso e collegato alla rete."))?;
+        .map_err(|_| trf("server_non_raggiungibile", "url", url))?;
     let status = res.status();
     let v: Value = res.json().await.unwrap_or(Value::Null);
     if status.is_success() {
         Ok(v)
     } else {
-        Err(v.get("error").and_then(|e| e.as_str()).unwrap_or("Errore del server").to_string())
+        Err(v.get("error").and_then(|e| e.as_str()).map_or_else(|| tr("errore_del_server"), String::from))
     }
 }
 
@@ -76,7 +114,9 @@ async fn open_backend(app: &AppHandle, cfg: &AppConfig) -> CmdResult<(Backend, O
         None => Ok((Backend::None, None)),
         Some(Mode::Client) => Ok((Backend::Remote { url: cfg.server_url.clone(), token: None, client: http_client() }, None)),
         Some(ref m) => {
-            let pool = db::open(&db_path(app)?).await?;
+            let dir = data_dir(app, cfg)?;
+            ensure_writable(&dir)?;
+            let pool = db::open(&dir.join(db::DB_FILE)).await?;
             let mut server_error = None;
             if *m == Mode::Server {
                 if let Err(e) = server::serve(pool.clone(), cfg.port).await {
@@ -89,13 +129,13 @@ async fn open_backend(app: &AppHandle, cfg: &AppConfig) -> CmdResult<(Backend, O
 }
 
 fn require_user(u: &Option<User>) -> CmdResult<User> {
-    u.clone().ok_or_else(|| "Accesso richiesto.".to_string())
+    u.clone().ok_or_else(|| tr("accesso_richiesto"))
 }
 
 fn require_admin(u: &Option<User>) -> CmdResult<User> {
     let u = require_user(u)?;
     if !u.is_admin() {
-        return Err("Operazione riservata agli amministratori.".into());
+        return Err(tr("solo_amministratori"));
     }
     Ok(u)
 }
@@ -113,6 +153,13 @@ struct AppStatus {
     server_error: Option<String>,
     version: String,
     telemetry: Option<bool>,
+    eula_accepted: bool,
+    install_stats: bool,
+    os: &'static str,
+    support_email: &'static str,
+    log_path: String,
+    data_dir: String,
+    default_data_dir: String,
 }
 
 fn lan_addresses() -> Vec<String> {
@@ -129,7 +176,7 @@ fn lan_addresses() -> Vec<String> {
 }
 
 #[tauri::command]
-async fn app_status(state: State<'_, AppState>) -> CmdResult<AppStatus> {
+async fn app_status(app: AppHandle, state: State<'_, AppState>) -> CmdResult<AppStatus> {
     let cfg = state.config.lock().await.clone();
     let needs_admin = match &*state.backend.lock().await {
         Backend::Local(pool) => auth::count_users(pool).await? == 0,
@@ -145,6 +192,13 @@ async fn app_status(state: State<'_, AppState>) -> CmdResult<AppStatus> {
         server_error: state.server_error.lock().await.clone(),
         version: env!("CARGO_PKG_VERSION").into(),
         telemetry: cfg.telemetry,
+        eula_accepted: cfg.eula_version >= EULA_VERSION,
+        install_stats: cfg.install_stats,
+        os: telemetry::os_name(),
+        support_email: support::SUPPORT_EMAIL,
+        log_path: support::log_path().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default(),
+        data_dir: if cfg.mode == Some(Mode::Client) { String::new() } else { data_dir(&app, &cfg)?.to_string_lossy().into_owned() },
+        default_data_dir: default_data_dir(&app)?.to_string_lossy().into_owned(),
     })
 }
 
@@ -153,14 +207,14 @@ async fn test_server(url: String) -> CmdResult<String> {
     let url = normalize_url(&url);
     let v = remote_call(&http_client(), &url, None, reqwest::Method::GET, "/api/ping", None).await?;
     if v.get("app").and_then(|a| a.as_str()) != Some("gestionale-base") {
-        return Err("All'indirizzo indicato non risponde un server Gestionale Base.".into());
+        return Err(tr("nessun_server"));
     }
     Ok(url)
 }
 
 /// Imposta la modalità (locale, server, client). Il cambio di modalità richiede il riavvio.
 #[tauri::command]
-async fn configure(app: AppHandle, state: State<'_, AppState>, mode: Mode, server_url: String, port: u16) -> CmdResult<()> {
+async fn configure(app: AppHandle, state: State<'_, AppState>, mode: Mode, server_url: String, port: u16, data_dir: Option<String>) -> CmdResult<()> {
     let first_time = state.config.lock().await.mode.is_none();
     if !first_time {
         require_admin(&*state.user.lock().await).or_else(|e| {
@@ -170,9 +224,17 @@ async fn configure(app: AppHandle, state: State<'_, AppState>, mode: Mode, serve
     }
     let server_url = if mode == Mode::Client { test_server(server_url).await? } else { String::new() };
     let mut cfg = state.config.lock().await.clone();
-    cfg.mode = Some(mode);
+    cfg.mode = Some(mode.clone());
     cfg.server_url = server_url;
     cfg.port = if port == 0 { config::DEFAULT_PORT } else { port };
+    if first_time {
+        if let Some(d) = data_dir.map(|d| d.trim().to_string()).filter(|d| !d.is_empty()) {
+            cfg.data_dir = d;
+        }
+    }
+    if mode != Mode::Client {
+        ensure_writable(&self::data_dir(&app, &cfg)?)?;
+    }
     cfg.save(&config_dir(&app)?)?;
     if first_time {
         let (backend, server_error) = open_backend(&app, &cfg).await?;
@@ -236,14 +298,129 @@ async fn set_telemetry(app: AppHandle, state: State<'_, AppState>, enabled: bool
     Ok(())
 }
 
+/// Evento anonimo di installazione o aggiornamento (una volta per versione, dopo l'accettazione della licenza).
+async fn install_event(app: AppHandle) {
+    let state = app.state::<AppState>();
+    let cfg = state.config.lock().await.clone();
+    let current = env!("CARGO_PKG_VERSION");
+    if cfg.eula_version < EULA_VERSION || cfg.last_version == current {
+        return;
+    }
+    if cfg.install_stats {
+        let evento = if cfg.last_version.is_empty() { "installazione" } else { "aggiornamento" };
+        if !telemetry::install_event(evento, &cfg.last_version).await {
+            return; // nuovo tentativo al prossimo avvio
+        }
+    }
+    let mut c = state.config.lock().await;
+    c.last_version = current.to_string();
+    if let Ok(dir) = config_dir(&app) {
+        let _ = c.save(&dir);
+    }
+}
+
+/// Accettazione della licenza e delle condizioni della beta (al primo avvio, da chiunque).
+#[tauri::command]
+async fn accept_eula(app: AppHandle, state: State<'_, AppState>, telemetry_daily: bool) -> CmdResult<()> {
+    {
+        let mut c = state.config.lock().await;
+        c.eula_version = EULA_VERSION;
+        if c.telemetry.is_none() {
+            c.telemetry = Some(telemetry_daily);
+            if telemetry_daily && c.install_id.is_empty() {
+                c.install_id = telemetry::new_install_id();
+            }
+        }
+        c.save(&config_dir(&app)?)?;
+    }
+    support::log("INFO", "Licenza e condizioni beta accettate");
+    tauri::async_runtime::spawn(install_event(app.clone()));
+    tauri::async_runtime::spawn(daily_ping(app.clone()));
+    Ok(())
+}
+
+/// Attiva o disattiva l'evento anonimo di installazione/aggiornamento (solo amministratori).
+#[tauri::command]
+async fn set_install_stats(app: AppHandle, state: State<'_, AppState>, enabled: bool) -> CmdResult<()> {
+    require_admin(&*state.user.lock().await)?;
+    let mut c = state.config.lock().await;
+    c.install_stats = enabled;
+    c.save(&config_dir(&app)?)
+}
+
+// ---------- Lingua, log, assistenza, aggiornamenti ----------
+
+#[tauri::command]
+async fn set_language(app: AppHandle, state: State<'_, AppState>, lang: String) -> CmdResult<()> {
+    let lang = i18n::known(&lang).unwrap_or("").to_string();
+    i18n::set(if lang.is_empty() { i18n::system_lang() } else { &lang });
+    let mut c = state.config.lock().await;
+    if c.lang != lang {
+        c.lang = lang;
+        c.save(&config_dir(&app)?)?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn log_write(level: String, message: String) {
+    let level = match level.as_str() {
+        "error" => "ERROR",
+        "warn" => "WARN",
+        _ => "INFO",
+    };
+    support::log(level, &message);
+}
+
+#[tauri::command]
+fn log_read() -> String {
+    support::log_path().map(|p| support::read_tail(&p, support::LOG_TAIL_BYTES)).unwrap_or_default()
+}
+
+#[tauri::command]
+fn log_dir() -> CmdResult<String> {
+    let p = support::log_path().ok_or("log")?;
+    Ok(p.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default())
+}
+
+fn mode_name(m: &Option<Mode>) -> &'static str {
+    match m {
+        Some(Mode::Locale) => "locale",
+        Some(Mode::Server) => "server",
+        Some(Mode::Client) => "client",
+        None => "-",
+    }
+}
+
+#[tauri::command]
+async fn feedback_send(state: State<'_, AppState>, feedback: support::Feedback) -> CmdResult<()> {
+    let mode = mode_name(&state.config.lock().await.mode);
+    support::send(&feedback, mode).await.map_err(|e| {
+        support::log("WARN", &format!("Invio segnalazione non riuscito: {e}"));
+        tr("invio_non_riuscito")
+    })
+}
+
+/// Testo della segnalazione, per l'email o per salvarla su file.
+#[tauri::command]
+async fn feedback_report(state: State<'_, AppState>, feedback: support::Feedback) -> CmdResult<support::Report> {
+    let mode = mode_name(&state.config.lock().await.mode);
+    Ok(support::build_report(&feedback, mode))
+}
+
+#[tauri::command]
+async fn check_update() -> Option<support::UpdateInfo> {
+    support::latest_version().await
+}
+
 // ---------- Accesso ----------
 
 #[tauri::command]
 async fn create_first_admin(state: State<'_, AppState>, username: String, nome: String, password: String) -> CmdResult<User> {
     let backend = state.backend.lock().await;
-    let Backend::Local(pool) = &*backend else { return Err("Non disponibile in modalità client.".into()) };
+    let Backend::Local(pool) = &*backend else { return Err(tr("non_da_postazione")) };
     if auth::count_users(pool).await? > 0 {
-        return Err("Esiste già un amministratore.".into());
+        return Err(tr("amministratore_esistente"));
     }
     let input = UserInput { id: None, username: username.clone(), nome, ruolo: "amministratore".into(), attivo: true, password: Some(password.clone()) };
     auth::save_user(pool, input).await?;
@@ -256,8 +433,13 @@ async fn create_first_admin(state: State<'_, AppState>, username: String, nome: 
 async fn login(state: State<'_, AppState>, username: String, password: String) -> CmdResult<User> {
     let mut backend = state.backend.lock().await;
     let user = match &mut *backend {
-        Backend::None => return Err("Configurazione non completata.".into()),
-        Backend::Local(pool) => auth::login(pool, &username, &password).await?,
+        Backend::None => return Err(tr("configurazione_incompleta")),
+        Backend::Local(pool) => {
+            state.limiter.attempt("locale", &username)?;
+            let u = auth::login(pool, &username, &password).await?;
+            state.limiter.success("locale", &username);
+            u
+        }
         Backend::Remote { url, token, client } => {
             let v = remote_call(client, url, None, reqwest::Method::POST, "/api/login", Some(json!({ "username": username, "password": password }))).await?;
             *token = v.get("token").and_then(|t| t.as_str()).map(String::from);
@@ -291,7 +473,7 @@ where
     let (pool, remote) = {
         let backend = state.backend.lock().await;
         match &*backend {
-            Backend::None => return Err("Configurazione non completata.".into()),
+            Backend::None => return Err(tr("configurazione_incompleta")),
             Backend::Local(p) => (Some(p.clone()), None),
             Backend::Remote { url, token, client } => (None, Some((url.clone(), token.clone(), client.clone()))),
         }
@@ -306,16 +488,16 @@ where
 
 #[tauri::command]
 async fn db_select(state: State<'_, AppState>, sql: String, params: Vec<Value>) -> CmdResult<Vec<serde_json::Map<String, Value>>> {
-    require_user(&*state.user.lock().await)?;
-    db::guard_sql(&sql)?;
+    let u = require_user(&*state.user.lock().await)?;
+    db::guard_sql(&sql, db::Access::Read, u.is_admin())?;
     let body = json!({ "sql": sql, "params": params });
     with_backend(&state, |p| async move { db::select(&p, &sql, &params).await }, "/api/select", body).await
 }
 
 #[tauri::command]
 async fn db_execute(state: State<'_, AppState>, sql: String, params: Vec<Value>) -> CmdResult<Value> {
-    require_user(&*state.user.lock().await)?;
-    db::guard_sql(&sql)?;
+    let u = require_user(&*state.user.lock().await)?;
+    db::guard_sql(&sql, db::Access::Write, u.is_admin())?;
     let body = json!({ "sql": sql, "params": params });
     with_backend(&state, |p| async move { db::execute(&p, &sql, &params).await.map(|r| json!(r)) }, "/api/execute", body).await
 }
@@ -330,7 +512,7 @@ where
 {
     let backend = state.backend.lock().await;
     match &*backend {
-        Backend::None => Err("Configurazione non completata.".into()),
+        Backend::None => Err(tr("configurazione_incompleta")),
         Backend::Local(p) => {
             let p = p.clone();
             drop(backend);
@@ -382,15 +564,28 @@ async fn change_password(state: State<'_, AppState>, old: String, new: String) -
 // ---------- File, stampa, backup ----------
 
 #[tauri::command]
-fn write_text_file(path: String, contents: String) -> CmdResult<()> {
-    fs::write(&path, contents).map_err(|e| format!("Impossibile scrivere {path}: {e}"))
+async fn write_text_file(state: State<'_, AppState>, path: String, contents: String) -> CmdResult<()> {
+    require_user(&*state.user.lock().await)?;
+    fs::write(&path, contents).map_err(|e| {
+        support::log("ERROR", &format!("Scrittura di {path}: {e}"));
+        trf("file_non_scrivibile", "p", &path)
+    })
 }
 
+/// Logo aziendale: solo file immagine.
 #[tauri::command]
-fn read_file_base64(path: String) -> CmdResult<String> {
-    let bytes = fs::read(&path).map_err(|e| format!("Impossibile leggere {path}: {e}"))?;
+async fn read_file_base64(state: State<'_, AppState>, path: String) -> CmdResult<String> {
+    require_user(&*state.user.lock().await)?;
+    let ext = Path::new(&path).extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    if !["png", "jpg", "jpeg", "svg", "webp"].contains(&ext.as_str()) {
+        return Err(tr("file_non_immagine"));
+    }
+    let bytes = fs::read(&path).map_err(|e| {
+        support::log("ERROR", &format!("Lettura di {path}: {e}"));
+        trf("file_non_leggibile", "p", &path)
+    })?;
     if bytes.len() > 2 * 1024 * 1024 {
-        return Err("Il file è troppo grande (massimo 2 MB).".into());
+        return Err(tr("file_troppo_grande"));
     }
     Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
@@ -400,8 +595,8 @@ fn print_window(window: WebviewWindow) -> CmdResult<()> {
     window.print().map_err(|e| e.to_string())
 }
 
-fn backup_folder(app: &AppHandle) -> CmdResult<PathBuf> {
-    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?.join("backup");
+fn backup_folder(app: &AppHandle, cfg: &AppConfig) -> CmdResult<PathBuf> {
+    let dir = data_dir(app, cfg)?.join("backup");
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     Ok(dir)
 }
@@ -409,31 +604,37 @@ fn backup_folder(app: &AppHandle) -> CmdResult<PathBuf> {
 async fn local_pool(state: &State<'_, AppState>) -> CmdResult<SqlitePool> {
     match &*state.backend.lock().await {
         Backend::Local(p) => Ok(p.clone()),
-        _ => Err("Il backup si fa sul PC server.".into()),
+        _ => Err(tr("backup_sul_server")),
     }
-}
-
-async fn vacuum_into(pool: &SqlitePool, path: &str) -> CmdResult<()> {
-    let _ = fs::remove_file(path);
-    db::execute(pool, "VACUUM INTO ?", &[Value::from(path)]).await.map(|_| ())
 }
 
 #[tauri::command]
 async fn backup_to(state: State<'_, AppState>, path: String) -> CmdResult<()> {
     require_admin(&*state.user.lock().await)?;
-    vacuum_into(&local_pool(&state).await?, &path).await
+    db::copy_to(&local_pool(&state).await?, Path::new(&path)).await
+}
+
+/// Copia dei dati prima di installare una nuova versione, per poter tornare indietro.
+/// Su una postazione collegata a un server non c'è nulla da copiare.
+#[tauri::command]
+async fn backup_before_update(app: AppHandle, state: State<'_, AppState>) -> CmdResult<()> {
+    let Ok(pool) = local_pool(&state).await else { return Ok(()) };
+    let dir = backup_folder(&app, &*state.config.lock().await)?;
+    db::copy_to(&pool, &dir.join(format!("prima-dell-aggiornamento-{}.db", env!("CARGO_PKG_VERSION")))).await?;
+    support::log("INFO", "Copia dei dati prima dell'aggiornamento");
+    Ok(())
 }
 
 /// Backup automatico giornaliero (solo PC locale o server); conserva gli ultimi 15.
 #[tauri::command]
 async fn auto_backup(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Option<String>> {
     let Ok(pool) = local_pool(&state).await else { return Ok(None) };
-    let dir = backup_folder(&app)?;
+    let dir = backup_folder(&app, &*state.config.lock().await)?;
     let today = chrono_like_today();
     let mut files: Vec<PathBuf> = fs::read_dir(&dir)
         .map_err(|e| e.to_string())?
         .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "db"))
+        .filter(|p| p.extension().is_some_and(|x| x == "db") && p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("gestionale-")))
         .collect();
     if files.iter().any(|f| f.file_name().is_some_and(|n| n.to_string_lossy().contains(&today))) {
         return Ok(None);
@@ -442,12 +643,18 @@ async fn auto_backup(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Op
     while files.len() >= MAX_AUTO_BACKUPS {
         let _ = fs::remove_file(files.remove(0));
     }
-    let target = dir.join(format!("gestionale-{today}.db")).to_string_lossy().into_owned();
-    vacuum_into(&pool, &target).await?;
-    Ok(Some(target))
+    let target = dir.join(format!("gestionale-{today}.db"));
+    db::copy_to(&pool, &target).await?;
+    Ok(Some(target.to_string_lossy().into_owned()))
 }
 
-/// Data di oggi AAAAMMGG calcolata da SQLite per evitare dipendenze in più.
+/// Data di oggi AAAA-MM-GG.
+pub(crate) fn today_iso() -> String {
+    let t = chrono_like_today();
+    format!("{}-{}-{}", &t[0..4], &t[4..6], &t[6..8])
+}
+
+/// Data di oggi AAAAMMGG calcolata senza dipendenze in più.
 fn chrono_like_today() -> String {
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0) as i64;
     let days = secs / 86400;
@@ -465,8 +672,40 @@ fn chrono_like_today() -> String {
 }
 
 #[tauri::command]
-fn backup_dir(app: AppHandle) -> CmdResult<String> {
-    Ok(backup_folder(&app)?.to_string_lossy().into_owned())
+async fn backup_dir(app: AppHandle, state: State<'_, AppState>) -> CmdResult<String> {
+    Ok(backup_folder(&app, &*state.config.lock().await)?.to_string_lossy().into_owned())
+}
+
+/// Sposta database e backup in un'altra cartella (solo amministratori, PC locale o server), poi riavvia.
+/// I file nella cartella vecchia restano dove sono, come copia di sicurezza.
+#[tauri::command]
+async fn move_data(app: AppHandle, state: State<'_, AppState>, target: String) -> CmdResult<()> {
+    require_admin(&*state.user.lock().await)?;
+    let pool = local_pool(&state).await?;
+    let mut cfg = state.config.lock().await.clone();
+    let old = data_dir(&app, &cfg)?;
+    let new = PathBuf::from(target.trim());
+    if target.trim().is_empty() || new == old {
+        return Ok(());
+    }
+    ensure_writable(&new)?;
+    let new_db = new.join(db::DB_FILE);
+    if new_db.exists() {
+        return Err(tr("archivio_gia_presente"));
+    }
+    db::copy_to(&pool, &new_db).await?;
+    let old_backup = old.join("backup");
+    if let Ok(entries) = fs::read_dir(&old_backup) {
+        let dest = new.join("backup");
+        fs::create_dir_all(&dest).map_err(|e| e.to_string())?;
+        for e in entries.flatten() {
+            let _ = fs::copy(e.path(), dest.join(e.file_name()));
+        }
+    }
+    cfg.data_dir = new.to_string_lossy().into_owned();
+    cfg.save(&config_dir(&app)?)?;
+    pool.close().await;
+    app.restart();
 }
 
 #[tauri::command]
@@ -474,12 +713,12 @@ async fn restore_db(app: AppHandle, state: State<'_, AppState>, source: String) 
     require_admin(&*state.user.lock().await)?;
     let bytes = fs::read(&source).map_err(|e| e.to_string())?;
     if !bytes.starts_with(b"SQLite format 3\0") {
-        return Err("Il file scelto non è un backup valido.".into());
+        return Err(tr("backup_non_valido"));
     }
     let pool = local_pool(&state).await?;
     pool.close().await;
     *state.backend.lock().await = Backend::None;
-    let target = db_path(&app)?;
+    let target = db_path(&app, &*state.config.lock().await)?;
     if target.exists() {
         let _ = fs::copy(&target, target.with_extension("db.prima-del-ripristino"));
     }
@@ -495,9 +734,22 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .setup(|app| {
             let handle = app.handle().clone();
-            let cfg = AppConfig::load(&config_dir(&handle)?);
+            if let Ok(dir) = handle.path().app_log_dir() {
+                support::init_log(dir);
+            }
+            let cfg_dir = config_dir(&handle)?;
+            let mut cfg = AppConfig::load(&cfg_dir);
+            // Installazioni precedenti: il database era nella cartella dell'utente. Si continua a usarlo lì
+            // (si può spostare da Impostazioni › Backup); le nuove installazioni usano la cartella predefinita.
+            if cfg.data_dir.is_empty() && cfg.mode.is_some() && cfg.mode != Some(Mode::Client) && cfg_dir.join(db::DB_FILE).exists() && default_data_dir(&handle)? != cfg_dir {
+                cfg.data_dir = cfg_dir.to_string_lossy().into_owned();
+                let _ = cfg.save(&cfg_dir);
+            }
+            i18n::set(if cfg.lang.is_empty() { i18n::system_lang() } else { &cfg.lang });
             let (backend, server_error) = tauri::async_runtime::block_on(open_backend(&handle, &cfg))
                 .unwrap_or_else(|e| (Backend::None, Some(e)));
             app.manage(AppState {
@@ -505,8 +757,10 @@ pub fn run() {
                 backend: Mutex::new(backend),
                 user: Mutex::new(None),
                 server_error: Mutex::new(server_error),
+                limiter: auth::Limiter::default(),
             });
             tauri::async_runtime::spawn(daily_ping(handle.clone()));
+            tauri::async_runtime::spawn(install_event(handle.clone()));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -514,6 +768,15 @@ pub fn run() {
             test_server,
             configure,
             set_telemetry,
+            accept_eula,
+            set_install_stats,
+            set_language,
+            log_write,
+            log_read,
+            log_dir,
+            feedback_send,
+            feedback_report,
+            check_update,
             create_first_admin,
             login,
             logout,
@@ -527,8 +790,10 @@ pub fn run() {
             read_file_base64,
             print_window,
             backup_to,
+            backup_before_update,
             auto_backup,
             backup_dir,
+            move_data,
             restore_db
         ])
         .run(tauri::generate_context!())

@@ -3,8 +3,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Ogni lunedì: nuove vulnerabilità nei componenti e segreti finiti per errore nel codice.
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   test:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -12,7 +19,30 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-      - run: sudo apt-get install -y libxml2-utils
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run build
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+  sicurezza:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - name: Vulnerabilità nelle librerie dell'interfaccia
+        run: npm audit
+      - name: Segreti nel codice e nella cronologia
+        run: bash scripts/segreti.sh
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - name: Vulnerabilità nelle librerie Rust
+        run: cargo audit --file src-tauri/Cargo.lock

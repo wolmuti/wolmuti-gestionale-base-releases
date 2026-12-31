@@ -1,8 +1,10 @@
+use crate::i18n::tr;
 use base64::Engine;
 use serde::Serialize;
 use serde_json::{Map, Value};
 use sqlx::sqlite::{SqliteArguments, SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteRow};
 use sqlx::{Arguments, Column, Row, TypeInfo, ValueRef};
+use crate::support;
 use std::path::Path;
 use std::str::FromStr;
 use std::time::Duration;
@@ -36,27 +38,54 @@ pub async fn open(path: &Path) -> Result<SqlitePool, String> {
         .max_connections(1) // una sola connessione: scritture serializzate e niente conflitti tra utenti
         .connect_with(opts)
         .await
-        .map_err(|e| format!("Impossibile aprire il database: {e}"))?;
-    migrate(&pool).await?;
+        .map_err(|e| {
+            support::log("ERROR", &format!("Apertura database: {e}"));
+            tr("database_non_apribile")
+        })?;
+    migrate(&pool, path.parent()).await?;
     Ok(pool)
 }
 
-pub async fn migrate(pool: &SqlitePool) -> Result<(), String> {
-    let version: i64 = sqlx::query_scalar("PRAGMA user_version")
-        .fetch_one(pool)
-        .await
-        .map_err(|e| e.to_string())?;
-    for (i, sql) in MIGRATIONS.iter().enumerate().skip(version as usize) {
-        sqlx::raw_sql(sqlx::AssertSqlSafe(*sql))
-            .execute(pool)
-            .await
-            .map_err(|e| format!("Migrazione {} fallita: {e}", i + 1))?;
-        sqlx::raw_sql(sqlx::AssertSqlSafe(format!("PRAGMA user_version = {}", i + 1)))
-            .execute(pool)
-            .await
-            .map_err(|e| e.to_string())?;
+/// Errore interno: il dettaglio va nel registro, all'utente un messaggio generico. "UNIQUE" resta riconoscibile
+/// perché l'interfaccia lo traduce in "esiste già".
+pub fn internal(e: impl std::fmt::Display) -> String {
+    let e = e.to_string();
+    support::log("ERROR", &format!("Database: {e}"));
+    if e.contains("UNIQUE constraint") { "UNIQUE".into() } else { tr("errore_dati") }
+}
+
+/// Porta il database all'ultima struttura. Prima copia i dati in `backup` (se non è un archivio nuovo);
+/// ogni passo è una transazione: se fallisce, il database resta com'era.
+pub async fn migrate(pool: &SqlitePool, dir: Option<&Path>) -> Result<(), String> {
+    let version: i64 = sqlx::query_scalar("PRAGMA user_version").fetch_one(pool).await.map_err(internal)?;
+    let version = version.max(0) as usize;
+    if version == 0 || version >= MIGRATIONS.len() {
+        return apply(pool, version, MIGRATIONS).await;
+    }
+    if let Some(dir) = dir {
+        let backup = dir.join("backup");
+        std::fs::create_dir_all(&backup).map_err(internal)?;
+        copy_to(pool, &backup.join(format!("prima-della-struttura-{}.db", MIGRATIONS.len()))).await?;
+    }
+    apply(pool, version, MIGRATIONS).await
+}
+
+async fn apply(pool: &SqlitePool, version: usize, migrations: &[&str]) -> Result<(), String> {
+    for (i, sql) in migrations.iter().enumerate().skip(version) {
+        let step = format!("BEGIN IMMEDIATE;\n{sql}\n;PRAGMA user_version = {};\nCOMMIT;", i + 1);
+        if let Err(e) = sqlx::raw_sql(sqlx::AssertSqlSafe(step)).execute(pool).await {
+            let _ = sqlx::raw_sql("ROLLBACK").execute(pool).await;
+            support::log("ERROR", &format!("Migrazione {} fallita: {e}", i + 1));
+            return Err(tr("database_non_apribile"));
+        }
     }
     Ok(())
+}
+
+/// Copia completa e coerente del database in un nuovo file (sostituisce quello con lo stesso nome).
+pub async fn copy_to(pool: &SqlitePool, path: &Path) -> Result<(), String> {
+    let _ = std::fs::remove_file(path);
+    execute(pool, "VACUUM INTO ?", &[Value::from(path.to_string_lossy().into_owned())]).await.map(|_| ())
 }
 
 fn bind_args(params: &[Value]) -> Result<SqliteArguments, String> {
@@ -110,7 +139,7 @@ pub async fn select(pool: &SqlitePool, sql: &str, params: &[Value]) -> Result<Ve
     let rows = sqlx::query_with(sqlx::AssertSqlSafe(sql.to_string()), bind_args(params)?)
         .fetch_all(pool)
         .await
-        .map_err(|e| e.to_string())?;
+        .map_err(internal)?;
     Ok(rows.iter().map(row_to_json).collect())
 }
 
@@ -118,25 +147,84 @@ pub async fn execute(pool: &SqlitePool, sql: &str, params: &[Value]) -> Result<E
     let r = sqlx::query_with(sqlx::AssertSqlSafe(sql.to_string()), bind_args(params)?)
         .execute(pool)
         .await
-        .map_err(|e| e.to_string())?;
+        .map_err(internal)?;
     Ok(ExecResult { last_insert_id: r.last_insert_rowid(), rows_affected: r.rows_affected() })
 }
 
-/// Le query generiche non possono leggere o modificare la tabella utenti (si usano i comandi dedicati).
-pub fn guard_sql(sql: &str) -> Result<(), String> {
-    let lower = sql.to_lowercase();
-    let forbidden = ["utenti", "attach", "detach", "load_extension", "sqlite_master", "sqlite_schema"];
-    for w in forbidden {
-        if lower
-            .match_indices(w)
-            .any(|(i, _)| {
-                let before = lower[..i].chars().last().map_or(true, |c| !c.is_alphanumeric() && c != '_');
-                let after = lower[i + w.len()..].chars().next().map_or(true, |c| !c.is_alphanumeric() && c != '_');
-                before && after
-            })
-        {
-            return Err("Operazione non consentita.".into());
+/// Unica modifica alle impostazioni permessa agli operatori: il progressivo di invio SDI.
+/// Identica a PROGRESSIVO_SQL in src/lib/repo.ts (lo controlla tests/sicurezza.test.ts).
+pub const PROGRESSIVO_SQL: &str = "UPDATE settings SET value = json_set(value, '$.progressivo_invio', COALESCE(json_extract(value, '$.progressivo_invio'), 0) + 1) WHERE key = 'company'";
+
+#[derive(PartialEq, Clone, Copy, Debug)]
+pub enum Access {
+    Read,
+    Write,
+}
+
+/// Parole di un'istruzione SQL, in minuscolo. Anche i nomi fra virgolette e i testi fra apici sono restituiti:
+/// SQLite accetta entrambi come nomi di tabella. None se l'istruzione non è scritta bene o ce n'è più di una.
+fn words(sql: &str) -> Option<Vec<String>> {
+    let c: Vec<char> = sql.trim().trim_end_matches(';').chars().collect();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < c.len() {
+        match c[i] {
+            ';' | '\0' => return None,
+            '-' if c.get(i + 1) == Some(&'-') => return None,
+            '/' if c.get(i + 1) == Some(&'*') => return None,
+            q @ ('\'' | '"' | '`' | '[') => {
+                let end = if q == '[' { ']' } else { q };
+                let mut w = String::new();
+                i += 1;
+                loop {
+                    let ch = *c.get(i)?;
+                    if ch == end {
+                        if q != '[' && c.get(i + 1) == Some(&end) {
+                            i += 1;
+                        } else {
+                            break;
+                        }
+                    }
+                    w.push(ch);
+                    i += 1;
+                }
+                i += 1;
+                out.push(w.trim().to_lowercase());
+            }
+            ch if ch.is_alphanumeric() || ch == '_' => {
+                let s = i;
+                while i < c.len() && (c[i].is_alphanumeric() || c[i] == '_' || c[i] == '$') {
+                    i += 1;
+                }
+                out.push(c[s..i].iter().collect::<String>().to_lowercase());
+            }
+            _ => i += 1,
         }
+    }
+    Some(out)
+}
+
+/// Controllo delle query che arrivano dall'interfaccia o dalle postazioni in rete: una sola istruzione,
+/// di sola lettura o di modifica dei dati, mai sugli utenti né sulla struttura del database.
+/// Le impostazioni dell'azienda le modifica solo un amministratore.
+pub fn guard_sql(sql: &str, access: Access, admin: bool) -> Result<(), String> {
+    let denied = || {
+        support::log("WARN", &format!("Query rifiutata: {}", sql.chars().take(200).collect::<String>()));
+        tr("operazione_non_consentita")
+    };
+    let w = words(sql).ok_or_else(denied)?;
+    let has = |x: &str| w.iter().any(|y| y == x);
+    let first = w.first().map(String::as_str).unwrap_or("");
+    let ok = match access {
+        Access::Read => ["select", "with"].contains(&first) && !["insert", "update", "delete"].into_iter().any(has),
+        Access::Write => ["insert", "update", "delete"].contains(&first),
+    };
+    let forbidden = ["utenti", "attach", "detach", "vacuum", "pragma", "load_extension", "readfile", "writefile"];
+    if !ok || forbidden.into_iter().any(has) || w.iter().any(|x| x.starts_with("sqlite_") || x.starts_with("pragma_")) {
+        return Err(denied());
+    }
+    if access == Access::Write && has("settings") && !admin && sql != PROGRESSIVO_SQL {
+        return Err(tr("solo_amministratori"));
     }
     Ok(())
 }
@@ -147,10 +235,54 @@ mod tests {
 
     #[test]
     fn guard() {
-        assert!(guard_sql("SELECT * FROM utenti").is_err());
-        assert!(guard_sql("ATTACH DATABASE 'x' AS y").is_err());
-        assert!(guard_sql("SELECT * FROM parties WHERE note LIKE ?").is_ok());
-        assert!(guard_sql("SELECT ultimo_utenti_x FROM t").is_ok());
+        use Access::*;
+        let read = |s: &str| guard_sql(s, Read, false).is_ok();
+        let write = |s: &str| guard_sql(s, Write, false).is_ok();
+        assert!(read("SELECT * FROM parties WHERE note LIKE ?"));
+        assert!(read("SELECT ultimo_utenti_x FROM t WHERE a = 'l''utente; -- x'"));
+        assert!(read(" WITH x AS (SELECT 1) SELECT * FROM x; "));
+        assert!(write("DELETE FROM payments WHERE id = ?"));
+        // utenti, anche con i nomi fra virgolette o apici
+        for t in ["utenti", "\"utenti\"", "[Utenti]", "`UTENTI`", "'utenti'", "main.utenti", "main.\"utenti\""] {
+            assert!(!read(&format!("SELECT * FROM {t}")), "{t}");
+            assert!(!write(&format!("UPDATE {t} SET ruolo = 'amministratore'")), "{t}");
+        }
+        for s in [
+            "ATTACH DATABASE 'x' AS y", "PRAGMA user_version = 0", "VACUUM INTO 'c:/x.db'", "DROP TABLE parties",
+            "CREATE TRIGGER t AFTER INSERT ON parties BEGIN DELETE FROM items; END", "SELECT * FROM sqlite_master",
+            "SELECT * FROM pragma_table_info('parties')", "SELECT 1; DELETE FROM parties", "SELECT 1 /* x */", "SELECT 'aperto", "",
+        ] {
+            assert!(!read(s) && !write(s), "{s}");
+        }
+        assert!(!read("DELETE FROM parties"));
+        assert!(!read("WITH x AS (SELECT 1) DELETE FROM parties"));
+        assert!(!write("SELECT * FROM parties"));
+        // impostazioni: solo amministratori, tranne il progressivo di invio
+        let set = "UPDATE settings SET value = ? WHERE key = 'company'";
+        assert!(!write(set) && guard_sql(set, Write, true).is_ok());
+        assert!(!write("UPDATE \"settings\" SET value = ''"));
+        assert!(write(PROGRESSIVO_SQL) && read("SELECT value FROM settings WHERE key = 'company'"));
+    }
+
+    #[tokio::test]
+    async fn migration_is_atomic_and_makes_a_copy() {
+        let dir = std::env::temp_dir().join(format!("gb-mig-{}", rand::random::<u32>()));
+        let pool = open(&dir.join(DB_FILE)).await.unwrap();
+        assert!(!dir.join("backup").exists(), "un archivio nuovo non ha nulla da copiare");
+        execute(&pool, "INSERT INTO items (codice, descrizione) VALUES ('A', 'Art')", &[]).await.unwrap();
+        // Un passo che fallisce a metà non lascia tracce.
+        let broken = "ALTER TABLE items ADD COLUMN prova TEXT; SELECT * FROM non_esiste;";
+        assert!(apply(&pool, 3, &["", "", "", broken]).await.is_err());
+        let v = select(&pool, "PRAGMA user_version", &[]).await.unwrap();
+        assert_eq!(v[0]["user_version"], 3);
+        assert!(select(&pool, "SELECT prova FROM items", &[]).await.is_err());
+        // Archivio di una versione precedente: prima la copia, poi la nuova struttura.
+        execute(&pool, "PRAGMA user_version = 2", &[]).await.unwrap();
+        migrate(&pool, Some(&dir)).await.unwrap();
+        let copy = SqlitePool::connect(&format!("sqlite://{}", dir.join("backup/prima-della-struttura-3.db").display())).await.unwrap();
+        assert_eq!(select(&copy, "SELECT codice FROM items", &[]).await.unwrap()[0]["codice"], "A");
+        assert_eq!(select(&copy, "PRAGMA user_version", &[]).await.unwrap()[0]["user_version"], 2);
+        assert_eq!(select(&pool, "PRAGMA user_version", &[]).await.unwrap()[0]["user_version"], 3);
     }
 
     #[tokio::test]

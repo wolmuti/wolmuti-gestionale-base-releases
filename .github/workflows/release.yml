@@ -1,12 +1,15 @@
-# Crea gli installer per Windows x64, Linux e macOS, e per ogni sistema anche uno zip.
-# Avvio: tab "Actions" su GitHub > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.3.0).
-# - Avvio manuale: i file si scaricano dalla pagina dell'esecuzione, sezione "Artifacts".
-# - Tag v*: i file vengono anche allegati a una release in bozza, da pubblicare a mano.
-# Nessuna firma del codice per ora (Windows SmartScreen e macOS Gatekeeper mostreranno un avviso).
+# Crea gli installer BETA per Windows (x64, arm64), Linux (x64, arm64) e macOS (universal), ognuno anche in zip con istruzioni e licenze.
+# Avvio: tab "Actions" > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.5.0-beta.1).
+# I file vanno in una release in bozza, da pubblicare a mano. Nessuna firma del codice durante la beta.
 name: Installer
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag della release da creare in bozza (es. v0.5.0-beta.1); vuoto = v<versione del programma>"
+        required: false
+        default: ""
   push:
     tags: ["v*"]
 
@@ -19,16 +22,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest
-            name: Windows
-            args: --bundles nsis,msi
-          - os: ubuntu-22.04
-            name: Linux
-            args: --bundles deb,rpm,appimage
-          - os: macos-latest
-            name: macOS
-            args: --target universal-apple-darwin --bundles app,dmg
+          - { os: windows-latest, sistema: windows_x64, args: --bundles nsis }
+          - { os: windows-11-arm, sistema: windows_arm64, args: --bundles nsis }
+          - { os: ubuntu-22.04, sistema: linux_x64, args: "--bundles deb,rpm,appimage" }
+          - { os: ubuntu-22.04-arm, sistema: linux_arm64, args: "--bundles deb,rpm,appimage" }
+          - { os: macos-15-intel, sistema: macos_universal, args: "--target universal-apple-darwin --bundles app,dmg" }
     runs-on: ${{ matrix.os }}
+    env:
+      SISTEMA: ${{ matrix.sistema }}
+      TAG_INDICATO: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v5
 
@@ -36,7 +38,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libxml2-utils
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils libxml2-utils xvfb dbus-x11
 
       - uses: actions/setup-node@v5
         with:
@@ -53,94 +55,73 @@ jobs:
 
       - run: npm ci
 
-      - name: Test
-        if: runner.os == 'Linux'
-        run: npm test
+      # Niente si pubblica se manca una traduzione, un test non passa o l'elenco dei componenti non è aggiornato.
+      - name: Controlli
+        if: matrix.sistema == 'linux_x64'
+        run: |
+          npm run typecheck
+          npm test
+          npm audit --omit=dev
+          node scripts/legale.mjs
+          git diff --exit-code -- legal
+
+      - name: Test della parte nativa
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
 
       - name: Compila
-        run: npx tauri build ${{ matrix.args }}
+        shell: bash
+        # Su Mac la creazione del .dmg a volte fallisce con «Resource busy»: si riprova, il codice è già compilato.
+        run: |
+          npx tauri build ${{ matrix.args }} && exit 0
+          [ "$RUNNER_OS" = macOS ] || exit 1
+          for i in 1 2 3; do
+            sleep 20
+            for d in /dev/disk{4,5,6}; do hdiutil detach "$d" -force || true; done
+            npx tauri build ${{ matrix.args }} && exit 0
+          done
+          exit 1
 
       - name: Prepara installer e zip
         shell: bash
-        run: |
-          set -euo pipefail
-          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          BASE=GestionaleBase_${VERSION}
-          mkdir -p out pack
-          if [ "$RUNNER_OS" = "macOS" ]; then
-            B=src-tauri/target/universal-apple-darwin/release/bundle
-          else
-            B=src-tauri/target/release/bundle
-          fi
-          case "$RUNNER_OS" in
-            Windows)
-              cp "$B"/nsis/*.exe "out/${BASE}_x64-setup.exe"
-              cp "$B"/msi/*.msi  "out/${BASE}_x64.msi"
-              cp "out/${BASE}_x64-setup.exe" pack/
-              cat > pack/LEGGIMI.txt <<EOF
-          Gestionale Base ${VERSION} - Installazione su Windows
+        run: bash scripts/pacchetti.sh
 
-          1. Estrai questo archivio e fai doppio clic su ${BASE}_x64-setup.exe.
-             Se compare "Windows ha protetto il PC": "Ulteriori informazioni" > "Esegui comunque".
-             Se hai gia una versione precedente installata, i dati vengono conservati.
+      - name: Prova installazione, aggiornamento e disinstallazione (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/prova-installer.ps1
 
-          2. Al primo avvio il programma chiede se vuoi inviare statistiche anonime
-             (codice casuale, versione, sistema operativo). Se rispondi No non invia nulla.
-             Puoi cambiare idea in Impostazioni > Statistiche anonime.
+      - name: Prova aggiornamento e avvio (Linux)
+        if: runner.os == 'Linux'
+        run: bash scripts/prova-linux.sh
 
-          3. Scegli come usarlo:
-             - Uso su un solo computer
-             - Server per piu postazioni: il PC che conserva i dati (deve restare acceso).
-               Quando Windows chiede l accesso alla rete, scegli Consenti (reti private).
-             - Postazione collegata a un server: inserisci l indirizzo mostrato nel server
-               in Impostazioni > Rete (es. 192.168.1.10:8765).
+      - name: Prova aggiornamento e avvio (Mac)
+        if: runner.os == 'macOS'
+        run: bash scripts/prova-mac.sh
 
-          4. Crea l amministratore (nome utente e password di almeno 8 caratteri).
-             Gli altri utenti si aggiungono in Impostazioni > Utenti.
-          EOF
-              (cd pack && 7z a -tzip "../out/${BASE}_Windows.zip" . >/dev/null)
-              ;;
-            Linux)
-              cp "$B"/deb/*.deb           "out/${BASE}_amd64.deb"
-              cp "$B"/rpm/*.rpm           "out/${BASE}_x86_64.rpm"
-              cp "$B"/appimage/*.AppImage "out/${BASE}_amd64.AppImage"
-              cp "out/${BASE}_amd64.deb" "out/${BASE}_x86_64.rpm" "out/${BASE}_amd64.AppImage" pack/
-              cat > pack/LEGGIMI.txt <<EOF
-          Gestionale Base ${VERSION} - Installazione su Linux
-
-          - Debian/Ubuntu/Mint:  sudo apt install ./${BASE}_amd64.deb
-          - Fedora/openSUSE:     sudo dnf install ./${BASE}_x86_64.rpm
-          - Qualsiasi distribuzione: chmod +x ${BASE}_amd64.AppImage e avvialo.
-          EOF
-              (cd pack && zip -q -r "../out/${BASE}_Linux.zip" .)
-              ;;
-            macOS)
-              cp "$B"/dmg/*.dmg "out/${BASE}_universal.dmg"
-              cp "out/${BASE}_universal.dmg" pack/
-              cat > pack/LEGGIMI.txt <<EOF
-          Gestionale Base ${VERSION} - Installazione su macOS (Apple Silicon e Intel)
-
-          1. Apri ${BASE}_universal.dmg e trascina "Gestionale Base" in Applicazioni.
-          2. Il programma non e ancora firmato: al primo avvio fai clic destro sull'app
-             > Apri > Apri. Se non basta: Impostazioni di Sistema > Privacy e sicurezza
-             > "Apri comunque".
-          EOF
-              (cd pack && zip -q -r "../out/${BASE}_macOS.zip" .)
-              ;;
-          esac
-          ls -la out
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GestionaleBase-${{ matrix.name }}
-          path: out/*
-          if-no-files-found: error
-
-      - name: Allega alla release (solo con tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Allega alla release in bozza
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          name: Gestionale Base ${{ github.ref_name }}
-          body: Scarica l'installer per il tuo sistema dagli allegati qui sotto. Per ogni sistema c'è anche uno zip con l'installer e le istruzioni.
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: Wolmuti Gestionale Base ${{ env.TAG }} (BETA)
+          body_path: out-note.md
+          prerelease: true
           files: out/*
+
+  impronte:
+    name: Impronte SHA-256
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG_INDICATO: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          TAG="${TAG_INDICATO:-v$(node -p "require('./package.json').version")}"
+          [[ "$GITHUB_REF" == refs/tags/v* ]] && TAG="$GITHUB_REF_NAME"
+          mkdir f && gh release download "$TAG" -D f
+          (cd f && rm -f SHA256SUMS.txt && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          gh release upload "$TAG" f/SHA256SUMS.txt --clobber

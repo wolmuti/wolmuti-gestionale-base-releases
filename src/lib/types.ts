@@ -28,7 +28,7 @@ export interface Company {
 export const EMPTY_COMPANY: Company = {
   denominazione: "", nome: "", cognome: "", piva: "", cf: "", indirizzo: "", cap: "", comune: "",
   provincia: "", nazione: "IT", regime_fiscale: "RF01", rea_ufficio: "", rea_numero: "", telefono: "",
-  email: "", pec: "", iban: "", banca: "", logo: "", colore: "#1f6feb", note_piede: "", progressivo_invio: 0,
+  email: "", pec: "", iban: "", banca: "", logo: "", colore: "#1c74bd", note_piede: "", progressivo_invio: 0,
 };
 
 export type PartyTipo = "cliente" | "fornitore" | "entrambi";

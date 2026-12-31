@@ -31,6 +31,25 @@ pub struct AppConfig {
     /// Giorno (AAAAMMGG) dell'ultimo ping inviato.
     #[serde(default)]
     pub last_ping: String,
+    /// Lingua scelta ("it"/"en"); vuota = lingua del sistema.
+    #[serde(default)]
+    pub lang: String,
+    /// Versione della licenza accettata (0 = non ancora accettata).
+    #[serde(default)]
+    pub eula_version: u32,
+    /// Ultima versione del programma per cui è stato inviato l'evento di installazione/aggiornamento.
+    #[serde(default)]
+    pub last_version: String,
+    /// Evento di installazione anonimo (attivo salvo disattivazione dalle Impostazioni).
+    #[serde(default = "yes")]
+    pub install_stats: bool,
+    /// Cartella del database e dei backup; vuota = cartella predefinita (su Windows C:\\ProgramData\\Gestionale Base).
+    #[serde(default)]
+    pub data_dir: String,
+}
+
+fn yes() -> bool {
+    true
 }
 
 fn default_port() -> u16 {
@@ -39,7 +58,7 @@ fn default_port() -> u16 {
 
 impl Default for AppConfig {
     fn default() -> Self {
-        Self { mode: None, server_url: String::new(), port: DEFAULT_PORT, telemetry: None, install_id: String::new(), last_ping: String::new() }
+        Self { mode: None, server_url: String::new(), port: DEFAULT_PORT, telemetry: None, install_id: String::new(), last_ping: String::new(), lang: String::new(), eula_version: 0, last_version: String::new(), install_stats: true, data_dir: String::new() }
     }
 }
 

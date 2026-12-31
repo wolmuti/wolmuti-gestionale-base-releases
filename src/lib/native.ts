@@ -1,4 +1,5 @@
 // Funzioni che usano il sistema operativo tramite Tauri (file, stampa, backup).
+import { t } from "../i18n";
 import { invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
 
@@ -10,7 +11,7 @@ export async function saveTextFile(defaultName: string, contents: string, ext: {
 }
 
 export async function pickImageDataUrl(): Promise<string | null> {
-  const path = await open({ multiple: false, filters: [{ name: "Immagini", extensions: ["png", "jpg", "jpeg", "svg", "webp"] }] });
+  const path = await open({ multiple: false, filters: [{ name: t("immagini"), extensions: ["png", "jpg", "jpeg", "svg", "webp"] }] });
   if (!path || Array.isArray(path)) return null;
   const b64 = await invoke<string>("read_file_base64", { path });
   const ext = path.split(".").pop()!.toLowerCase();
@@ -50,5 +51,14 @@ export async function restoreFromFile(): Promise<boolean> {
   await invoke("restore_db", { source: path });
   return true;
 }
+
+/** Scelta di una cartella (per i dati del gestionale). */
+export async function pickFolder(defaultPath?: string): Promise<string | null> {
+  const path = await open({ directory: true, multiple: false, defaultPath });
+  return !path || Array.isArray(path) ? null : path;
+}
+
+/** Sposta database e backup nella cartella indicata; il programma si riavvia. */
+export const moveData = (target: string) => invoke<void>("move_data", { target });
 
 export const isTauri = () => "__TAURI_INTERNALS__" in window;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../i18n";
 import { useNavigate, useParams } from "react-router-dom";
 import { ErrorBox, useLoad } from "../components/ui";
 import { STATI_DOCUMENTO, STATI_SDI, TIPI_DOCUMENTO, type TipoDocumento } from "../lib/codes";
@@ -21,8 +22,8 @@ export default function Documents() {
     if (!list) return;
     const rows = list.map((d) => ({ ...d, data: dataIt(d.data) }));
     await saveTextFile(`${info.plurale.toLowerCase().replace(/ /g, "-")}-${anno}.csv`, toCsv(rows as never, [
-      { key: "numero", label: "Numero" }, { key: "data", label: "Data" }, { key: "party_nome", label: "Cliente" },
-      { key: "imponibile", label: "Imponibile" }, { key: "iva", label: "IVA" }, { key: "totale", label: "Totale" },
+      { key: "numero", label: t("numero") }, { key: "data", label: t("data") }, { key: "party_nome", label: t("cliente") },
+      { key: "imponibile", label: t("imponibile_2") }, { key: "iva", label: t("iva") }, { key: "totale", label: t("totale") },
     ]), { name: "CSV", extensions: ["csv"] });
   };
 
@@ -31,23 +32,23 @@ export default function Documents() {
       <h1>{info.plurale}</h1>
       <ErrorBox error={error} />
       <div className="toolbar">
-        <select style={{ width: 100 }} value={anno} onChange={(e) => setAnno(Number(e.target.value))}>
+        <select aria-label={t("anno")} style={{ width: 100 }} value={anno} onChange={(e) => setAnno(Number(e.target.value))}>
           {Array.from({ length: 6 }, (_, i) => new Date().getFullYear() - i).map((a) => <option key={a}>{a}</option>)}
         </select>
-        <input style={{ maxWidth: 280 }} placeholder="Cerca cliente o numero…" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input style={{ maxWidth: 280 }} aria-label={t("cerca_cliente_o_numero")} placeholder={t("cerca_cliente_o_numero")} value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="spacer" />
-        <button onClick={exportCsv}>Esporta CSV</button>
-        <button className="primary" onClick={() => nav(`/documento/${tipo}/nuovo`)}>+ {tipo === "nota_credito" || tipo === "fattura" ? "Nuova" : "Nuovo"} {info.label.toLowerCase()}</button>
+        <button onClick={exportCsv}>{t("esporta_csv")}</button>
+        <button className="primary" onClick={() => nav(`/documento/${tipo}/nuovo`)}>+ {info.nuovo}</button>
       </div>
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>Numero</th><th>Data</th><th>Cliente</th><th>Stato</th>{isFattura && <th>Fattura elettronica</th>}<th className="num">Totale</th></tr>
+            <tr><th>{t("numero")}</th><th>{t("data")}</th><th>{t("cliente")}</th><th>{t("stato")}</th>{isFattura && <th>{t("fattura_elettronica")}</th>}<th className="num">{t("totale")}</th></tr>
           </thead>
           <tbody>
             {list?.map((d) => (
               <tr key={d.id} className="clickable" onClick={() => nav(`/documento/${tipo}/${d.id}`)}>
-                <td><strong>{d.numero}/{d.anno}</strong></td>
+                <td><button className="link"><strong>{d.numero}/{d.anno}</strong></button></td>
                 <td>{dataIt(d.data)}</td>
                 <td>{d.party_nome}</td>
                 <td><span className={`badge ${STATI_DOCUMENTO[d.stato]?.[1] ?? ""}`}>{STATI_DOCUMENTO[d.stato]?.[0] ?? d.stato}</span></td>
@@ -59,10 +60,10 @@ export default function Documents() {
             ))}
           </tbody>
           {!!list?.length && (
-            <tfoot><tr><td colSpan={isFattura ? 5 : 4}><strong>Totale {anno}</strong></td><td className="num"><strong>{euro(totale)}</strong></td></tr></tfoot>
+            <tfoot><tr><td colSpan={isFattura ? 5 : 4}><strong>{t("totale")} {anno}</strong></td><td className="num"><strong>{euro(totale)}</strong></td></tr></tfoot>
           )}
         </table>
-        {list?.length === 0 && <div className="empty">Nessun documento nel {anno}.</div>}
+        {list?.length === 0 && <div className="empty">{t("nessun_documento_nel", { anno })}</div>}
       </div>
     </>
   );

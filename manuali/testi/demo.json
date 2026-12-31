@@ -1,0 +1,402 @@
+{
+ "it": {
+  "l": {
+   "btn": "Prova la DEMO",
+   "sub": "Guarda le schermate del programma, senza installare nulla.",
+   "titolo": "Demo: Wolmuti Gestionale Base",
+   "chiudi": "Chiudi la demo",
+   "schermate": "Schermate",
+   "zoom": "Ingrandisci",
+   "intera": "Intera",
+   "prima": "Indietro",
+   "dopo": "Avanti",
+   "nota": "Schermate vere con dati inventati. Clicca sulle zone azzurre, come nel programma: non si installa e non si invia nulla. Il documento stampato è sempre in italiano."
+  },
+  "s": {
+   "dash": [
+    "Inizio",
+    "Fatturato, incassi, scadenze e articoli sotto scorta in una pagina."
+   ],
+   "cust": [
+    "Clienti",
+    "L’elenco dei clienti, con ricerca ed esportazione."
+   ],
+   "card": [
+    "Scheda cliente",
+    "Dati fiscali, contatti e pagamento abituale di ogni cliente."
+   ],
+   "items": [
+    "Articoli e servizi",
+    "Prezzi, IVA e giacenze. In rosso ciò che sta finendo."
+   ],
+   "item": [
+    "Scheda articolo",
+    "Prezzo di vendita, costo, scorta minima e fornitore."
+   ],
+   "stock": [
+    "Movimenti di magazzino",
+    "Carichi e scarichi. Le fatture aggiornano le giacenze da sole."
+   ],
+   "quote": [
+    "Preventivo",
+    "Da un preventivo crei con un clic il DDT o la fattura."
+   ],
+   "inv": [
+    "Fatture",
+    "Tutte le fatture dell’anno, con pagamento e stato dell’invio."
+   ],
+   "invoice": [
+    "Una fattura",
+    "Righe, IVA e totali. Da qui stampi e crei l’XML per la fattura elettronica italiana."
+   ],
+   "pdf": [
+    "La fattura stampata",
+    "Il documento pronto da stampare o inviare, con il tuo logo e i tuoi colori."
+   ],
+   "due": [
+    "Scadenzario",
+    "Incassi e pagamenti in ordine di data, con quelli scaduti in evidenza."
+   ],
+   "set": [
+    "Impostazioni",
+    "Dati dell’azienda, logo e colori che compaiono sui documenti."
+   ],
+   "bak": [
+    "Copie di sicurezza",
+    "Ogni giorno il programma salva una copia da sé e tiene le ultime 15."
+   ],
+   "help": [
+    "Assistenza",
+    "Da qui segnali un problema o proponi un’idea."
+   ],
+   "log": [
+    "Registro",
+    "Che cosa ha fatto il programma e quali errori ha incontrato."
+   ],
+   "guide": [
+    "Guida e video",
+    "Una guida rapida che funziona anche senza Internet."
+   ]
+  }
+ },
+ "en": {
+  "l": {
+   "btn": "Try the DEMO",
+   "sub": "See the program’s screens without installing anything.",
+   "titolo": "Demo: Wolmuti Gestionale Base",
+   "chiudi": "Close the demo",
+   "schermate": "Screens",
+   "zoom": "Enlarge",
+   "intera": "Fit",
+   "prima": "Back",
+   "dopo": "Next",
+   "nota": "Real screens with made-up data. Click the blue areas, as in the program: nothing is installed or sent. The printed document is always in Italian."
+  },
+  "s": {
+   "dash": [
+    "Home",
+    "Turnover, receipts, due dates and low stock on one page."
+   ],
+   "cust": [
+    "Customers",
+    "The customer list, with search and export."
+   ],
+   "card": [
+    "Customer card",
+    "Tax details, contacts and usual payment for each customer."
+   ],
+   "items": [
+    "Items and services",
+    "Prices, VAT and stock. In red what is running low."
+   ],
+   "item": [
+    "Item card",
+    "Selling price, cost, minimum stock and supplier."
+   ],
+   "stock": [
+    "Stock movements",
+    "Stock in and out. Invoices update stock by themselves."
+   ],
+   "quote": [
+    "Quote",
+    "From a quote you create the delivery note or invoice in one click."
+   ],
+   "inv": [
+    "Invoices",
+    "All the year’s invoices, with payment and sending status."
+   ],
+   "invoice": [
+    "An invoice",
+    "Lines, VAT and totals. Print here and create the XML for the Italian e-invoice."
+   ],
+   "pdf": [
+    "The printed invoice",
+    "The document ready to print or send, with your logo and colours."
+   ],
+   "due": [
+    "Due dates",
+    "Receipts and payments by date, with overdue ones highlighted."
+   ],
+   "set": [
+    "Settings",
+    "Company details, logo and colours shown on documents."
+   ],
+   "bak": [
+    "Backups",
+    "Every day the program makes a backup by itself and keeps the last 15."
+   ],
+   "help": [
+    "Support",
+    "Report a problem or suggest an idea from here."
+   ],
+   "log": [
+    "Log",
+    "What the program has done and any errors it met."
+   ],
+   "guide": [
+    "Guide and videos",
+    "A quick guide that works even without the Internet."
+   ]
+  }
+ },
+ "fr": {
+  "l": {
+   "btn": "Essayer la DÉMO",
+   "sub": "Voyez les écrans du programme sans rien installer.",
+   "titolo": "Démo : Wolmuti Gestionale Base",
+   "chiudi": "Fermer la démo",
+   "schermate": "Écrans",
+   "zoom": "Agrandir",
+   "intera": "Entier",
+   "prima": "Retour",
+   "dopo": "Suivant",
+   "nota": "Écrans réels avec des données inventées. Cliquez sur les zones bleues, comme dans le programme : rien n’est installé ni envoyé. Le document imprimé est toujours en italien."
+  },
+  "s": {
+   "dash": [
+    "Accueil",
+    "Chiffre d’affaires, encaissements, échéances et stock bas sur une page."
+   ],
+   "cust": [
+    "Clients",
+    "La liste des clients, avec recherche et export."
+   ],
+   "card": [
+    "Fiche client",
+    "Données fiscales, contacts et paiement habituel de chaque client."
+   ],
+   "items": [
+    "Articles et services",
+    "Prix, TVA et stock. En rouge, ce qui s’épuise."
+   ],
+   "item": [
+    "Fiche article",
+    "Prix de vente, coût, stock minimum et fournisseur."
+   ],
+   "stock": [
+    "Mouvements de stock",
+    "Entrées et sorties. Les factures mettent le stock à jour toutes seules."
+   ],
+   "quote": [
+    "Devis",
+    "D’un devis, vous créez en un clic le bon de livraison ou la facture."
+   ],
+   "inv": [
+    "Factures",
+    "Toutes les factures de l’année, avec paiement et état d’envoi."
+   ],
+   "invoice": [
+    "Une facture",
+    "Lignes, TVA et totaux. Imprimez et créez le XML de la facture électronique italienne."
+   ],
+   "pdf": [
+    "La facture imprimée",
+    "Le document prêt à imprimer ou envoyer, avec votre logo et vos couleurs."
+   ],
+   "due": [
+    "Échéancier",
+    "Encaissements et paiements par date, les retards en évidence."
+   ],
+   "set": [
+    "Paramètres",
+    "Données de l’entreprise, logo et couleurs des documents."
+   ],
+   "bak": [
+    "Sauvegardes",
+    "Chaque jour, le programme fait une sauvegarde tout seul et garde les 15 dernières."
+   ],
+   "help": [
+    "Assistance",
+    "Signalez un problème ou proposez une idée ici."
+   ],
+   "log": [
+    "Journal",
+    "Ce que le programme a fait et les erreurs rencontrées."
+   ],
+   "guide": [
+    "Guide et vidéos",
+    "Un guide rapide qui fonctionne même sans Internet."
+   ]
+  }
+ },
+ "pt": {
+  "l": {
+   "btn": "Experimentar a DEMO",
+   "sub": "Veja os ecrãs do programa sem instalar nada.",
+   "titolo": "Demo: Wolmuti Gestionale Base",
+   "chiudi": "Fechar a demo",
+   "schermate": "Ecrãs",
+   "zoom": "Ampliar",
+   "intera": "Inteiro",
+   "prima": "Anterior",
+   "dopo": "Seguinte",
+   "nota": "Ecrãs reais com dados inventados. Clique nas zonas azuis, como no programa: nada é instalado nem enviado. O documento impresso está sempre em italiano."
+  },
+  "s": {
+   "dash": [
+    "Início",
+    "Faturação, recebimentos, prazos e stock baixo numa página."
+   ],
+   "cust": [
+    "Clientes",
+    "A lista de clientes, com pesquisa e exportação."
+   ],
+   "card": [
+    "Ficha do cliente",
+    "Dados fiscais, contactos e pagamento habitual de cada cliente."
+   ],
+   "items": [
+    "Artigos e serviços",
+    "Preços, IVA e stock. A vermelho o que está a acabar."
+   ],
+   "item": [
+    "Ficha do artigo",
+    "Preço de venda, custo, stock mínimo e fornecedor."
+   ],
+   "stock": [
+    "Movimentos de stock",
+    "Entradas e saídas. As faturas atualizam o stock sozinhas."
+   ],
+   "quote": [
+    "Orçamento",
+    "De um orçamento cria num clique a guia de transporte ou a fatura."
+   ],
+   "inv": [
+    "Faturas",
+    "Todas as faturas do ano, com pagamento e estado do envio."
+   ],
+   "invoice": [
+    "Uma fatura",
+    "Linhas, IVA e totais. Imprima e crie o XML da fatura eletrónica italiana."
+   ],
+   "pdf": [
+    "A fatura impressa",
+    "O documento pronto a imprimir ou enviar, com o seu logótipo e as suas cores."
+   ],
+   "due": [
+    "Vencimentos",
+    "Recebimentos e pagamentos por data, com os vencidos em destaque."
+   ],
+   "set": [
+    "Definições",
+    "Dados da empresa, logótipo e cores dos documentos."
+   ],
+   "bak": [
+    "Cópias de segurança",
+    "Todos os dias o programa faz uma cópia sozinho e guarda as últimas 15."
+   ],
+   "help": [
+    "Assistência",
+    "Comunique um problema ou proponha uma ideia aqui."
+   ],
+   "log": [
+    "Registo",
+    "O que o programa fez e que erros encontrou."
+   ],
+   "guide": [
+    "Guia e vídeos",
+    "Um guia rápido que funciona mesmo sem Internet."
+   ]
+  }
+ },
+ "es": {
+  "l": {
+   "btn": "Probar la DEMO",
+   "sub": "Mira las pantallas del programa sin instalar nada.",
+   "titolo": "Demo: Wolmuti Gestionale Base",
+   "chiudi": "Cerrar la demo",
+   "schermate": "Pantallas",
+   "zoom": "Ampliar",
+   "intera": "Entera",
+   "prima": "Atrás",
+   "dopo": "Siguiente",
+   "nota": "Pantallas reales con datos inventados. Haz clic en las zonas azules, como en el programa: no se instala ni se envía nada. El documento impreso está siempre en italiano."
+  },
+  "s": {
+   "dash": [
+    "Inicio",
+    "Facturación, cobros, vencimientos y existencias bajas en una página."
+   ],
+   "cust": [
+    "Clientes",
+    "La lista de clientes, con búsqueda y exportación."
+   ],
+   "card": [
+    "Ficha de cliente",
+    "Datos fiscales, contactos y pago habitual de cada cliente."
+   ],
+   "items": [
+    "Artículos y servicios",
+    "Precios, IVA y existencias. En rojo lo que se está acabando."
+   ],
+   "item": [
+    "Ficha de artículo",
+    "Precio de venta, coste, existencias mínimas y proveedor."
+   ],
+   "stock": [
+    "Movimientos de almacén",
+    "Entradas y salidas. Las facturas actualizan las existencias solas."
+   ],
+   "quote": [
+    "Presupuesto",
+    "De un presupuesto creas con un clic el albarán o la factura."
+   ],
+   "inv": [
+    "Facturas",
+    "Todas las facturas del año, con pago y estado del envío."
+   ],
+   "invoice": [
+    "Una factura",
+    "Líneas, IVA y totales. Imprime y crea el XML de la factura electrónica italiana."
+   ],
+   "pdf": [
+    "La factura impresa",
+    "El documento listo para imprimir o enviar, con tu logo y tus colores."
+   ],
+   "due": [
+    "Vencimientos",
+    "Cobros y pagos por fecha, con los vencidos destacados."
+   ],
+   "set": [
+    "Ajustes",
+    "Datos de la empresa, logo y colores de los documentos."
+   ],
+   "bak": [
+    "Copias de seguridad",
+    "Cada día el programa hace una copia solo y conserva las últimas 15."
+   ],
+   "help": [
+    "Asistencia",
+    "Avisa de un problema o propón una idea desde aquí."
+   ],
+   "log": [
+    "Registro",
+    "Qué ha hecho el programa y qué errores ha encontrado."
+   ],
+   "guide": [
+    "Guía y vídeos",
+    "Una guía rápida que funciona incluso sin Internet."
+   ]
+  }
+ }
+}

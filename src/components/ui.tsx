@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { t } from "../i18n";
+import { logError } from "../lib/logger";
 
 export function Field(props: {
   label: string;
@@ -20,8 +22,10 @@ export function Field(props: {
         step={props.step}
         maxLength={props.maxLength}
         placeholder={props.placeholder}
+        aria-invalid={props.invalid || undefined}
         onChange={(e) => props.onChange(e.target.value)}
       />
+      {props.invalid && <span className="hint">× {t("valore_non_valido")}</span>}
     </label>
   );
 }
@@ -59,7 +63,7 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]): [T | undefine
     let alive = true;
     run()
       .then((d) => alive && (setData(d), setError("")))
-      .catch((e) => alive && setError(String(e?.message ?? e)));
+      .catch((e) => alive && setError(errMsg(e)));
     return () => {
       alive = false;
     };
@@ -67,16 +71,19 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]): [T | undefine
   return [data, () => setTick((t) => t + 1), error];
 }
 
-export const ErrorBox = ({ error }: { error: string }) => (error ? <div className="error">{error}</div> : null);
-export const Notice = ({ children }: { children: ReactNode }) => (children ? <div className="notice">{children}</div> : null);
+export const ErrorBox = ({ error }: { error: string }) => (error ? <div className="error" role="alert">{error}</div> : null);
+export const Notice = ({ children }: { children: ReactNode }) => (children ? <div className="notice" role="status">{children}</div> : null);
 
-export const errMsg = (e: unknown) => String((e as Error)?.message ?? e);
+export const errMsg = (e: unknown) => {
+  logError("Operazione non riuscita", e);
+  return String((e as Error)?.message ?? e);
+};
 
 /** Richiesta di conferma con la finestra nativa del sistema operativo. */
 export async function confirmAsk(message: string): Promise<boolean> {
   if ("__TAURI_INTERNALS__" in window) {
     const { ask } = await import("@tauri-apps/plugin-dialog");
-    return ask(message, { title: "Conferma", kind: "warning", okLabel: "Sì", cancelLabel: "No" });
+    return ask(message, { title: t("conferma"), kind: "warning", okLabel: t("si"), cancelLabel: t("no") });
   }
   return window.confirm(message);
 }

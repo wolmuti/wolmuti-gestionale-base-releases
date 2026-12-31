@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Icona originale di Wolmuti Gestionale Base: una fattura e un grafico, azzurro su blu notte. -->
+  <rect x="32" y="32" width="960" height="960" rx="200" fill="#0B1F3A"/>
+  <g fill="none" stroke="#5BB8FF" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M620 204H308a48 48 0 0 0-48 48v520a48 48 0 0 0 48 48h408a48 48 0 0 0 48-48V348z"/>
+    <path d="M620 204v144h144"/>
+    <path d="M384 380h110"/>
+    <path d="M388 696V600M512 696V500M636 696V556"/>
+  </g>
+</svg>

@@ -1,10 +1,18 @@
 export const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
-const eur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+import { locale } from "../i18n";
+
+const eur = new Intl.NumberFormat(locale(), { style: "currency", currency: "EUR" });
 export const euro = (n: number) => eur.format(n || 0);
 
-const num = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 3 });
+const num = new Intl.NumberFormat(locale(), { maximumFractionDigits: 3 });
 export const qty = (n: number) => num.format(n || 0);
+
+const eurIt = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+const numIt = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 3 });
+/** Formati italiani per i documenti stampati. */
+export const euroIt = (n: number) => eurIt.format(n || 0);
+export const qtyIt = (n: number) => numIt.format(n || 0);
 
 export const today = () => new Date().toISOString().slice(0, 10);
 

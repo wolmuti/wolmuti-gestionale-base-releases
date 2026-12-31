@@ -1,0 +1,54 @@
+{
+  "0.5.0-beta.1": {
+    "it": [
+      "Fattura elettronica 2027: dal 1° gennaio i documenti citano il nuovo Testo unico IVA; dall'11 gennaio c'è il regime RF21.",
+      "I documenti stampati sono sempre in italiano, qualunque lingua usi nel programma.",
+      "Nuova grafica con tema chiaro e scuro, registro delle operazioni e guida rapida.",
+      "Esporta tutti i dati in un file JSON aperto.",
+      "Più sicurezza in rete: limite ai tentativi di accesso e controlli più severi sui permessi degli operatori.",
+      "Una copia dei dati prima di ogni aggiornamento.",
+      "Nuove condizioni d'uso, con il titolare del programma: vanno accettate di nuovo.",
+      "Se lavori in rete, aggiorna insieme il server e tutte le postazioni."
+    ],
+    "en": [
+      "2027 e-invoicing: from 1 January documents cite the new Italian VAT code; from 11 January the RF21 scheme is available.",
+      "Printed documents are always in Italian, whatever language you use in the program.",
+      "New look with light and dark theme, operations log and quick guide.",
+      "Export all your data to an open JSON file.",
+      "Better network security: a limit on login attempts and stricter checks on operators' permissions.",
+      "A copy of the data before every update.",
+      "New terms of use naming the owner of the program: they must be accepted again.",
+      "If you work over a network, update the server and all workstations together."
+    ],
+    "fr": [
+      "Facture électronique 2027 : dès le 1er janvier, les documents citent le nouveau code italien de la TVA ; dès le 11 janvier, le régime RF21 est disponible.",
+      "Les documents imprimés sont toujours en italien, quelle que soit la langue du programme.",
+      "Nouvelle présentation avec thème clair et sombre, journal des opérations et guide rapide.",
+      "Exporte toutes les données dans un fichier JSON ouvert.",
+      "Réseau plus sûr : limite des tentatives de connexion et contrôles plus stricts des droits des opérateurs.",
+      "Une copie des données avant chaque mise à jour.",
+      "Nouvelles conditions d'utilisation, avec le titulaire du programme : il faut les accepter à nouveau.",
+      "Si tu travailles en réseau, mets à jour ensemble le serveur et tous les postes."
+    ],
+    "pt": [
+      "Fatura eletrónica 2027: a partir de 1 de janeiro os documentos citam o novo código italiano do IVA; a partir de 11 de janeiro há o regime RF21.",
+      "Os documentos impressos estão sempre em italiano, seja qual for o idioma do programa.",
+      "Novo aspeto com tema claro e escuro, registo das operações e guia rápido.",
+      "Exporta todos os dados para um ficheiro JSON aberto.",
+      "Mais segurança em rede: limite de tentativas de acesso e controlos mais rigorosos das permissões dos operadores.",
+      "Uma cópia dos dados antes de cada atualização.",
+      "Novas condições de utilização, com o titular do programa: têm de ser aceites novamente.",
+      "Se trabalhas em rede, atualiza ao mesmo tempo o servidor e todos os postos."
+    ],
+    "es": [
+      "Factura electrónica 2027: desde el 1 de enero los documentos citan el nuevo código italiano del IVA; desde el 11 de enero está el régimen RF21.",
+      "Los documentos impresos están siempre en italiano, sea cual sea el idioma del programa.",
+      "Nuevo aspecto con tema claro y oscuro, registro de operaciones y guía rápida.",
+      "Exporta todos los datos a un archivo JSON abierto.",
+      "Más seguridad en red: límite de intentos de acceso y controles más estrictos de los permisos de los operadores.",
+      "Una copia de los datos antes de cada actualización.",
+      "Nuevas condiciones de uso, con el titular del programa: hay que aceptarlas de nuevo.",
+      "Si trabajas en red, actualiza a la vez el servidor y todos los puestos."
+    ]
+  }
+}

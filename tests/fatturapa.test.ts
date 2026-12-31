@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildFatturaXml, checkInvoice, xmlFileName } from "../src/lib/fatturapa";
+import { notaForfettario } from "../src/lib/codes";
 import { EMPTY_COMPANY, emptyParty, type Company, type Doc } from "../src/lib/types";
 import { newDocument } from "../src/lib/repo";
 
@@ -91,6 +92,27 @@ describe("FatturaPA", () => {
     expect(xpath(xml, "string(//RegimeFiscale)")).toBe("RF19");
     expect(xpath(xml, "string(//DatiBollo/ImportoBollo)")).toBe("2.00");
     expect(xpath(xml, "string(//DatiRiepilogo/Natura)")).toBe("N2.2");
+  });
+
+  it("riferimenti normativi secondo la data del documento (Testo unico IVA dal 2027)", () => {
+    const rif = (data: string, natura: string) => {
+      const lines = [{ ...invoice().lines[0], aliquota_iva: 0, natura }];
+      return xpath(buildFatturaXml({ ...invoice(), data, lines }, company, party, { progressivo: 1 }), "string(//RiferimentoNormativo)");
+    };
+    expect(rif("2026-12-31", "N1")).toBe("Escluse ex art. 15");
+    expect(rif("2027-01-01", "N1")).toBe("Escluse ex art. 29 D.Lgs. 10/2026");
+    expect(rif("2026-12-31", "N2.1")).toBe("Non soggette - artt. da 7 a 7-septies");
+    expect(rif("2027-01-01", "N2.1")).toBe("Non soggette - artt. 2 c. 1, 15, da 17 a 20 e 22 D.Lgs. 10/2026");
+    expect(rif("2027-01-01", "N4")).toBe("Esenti");
+    expect(notaForfettario("RF19", "2026-12-31")).toContain("190/2014");
+    expect(notaForfettario("RF19", "2027-01-01")).toContain("117/2026");
+    expect(notaForfettario("RF01", "2027-01-01")).toBe("");
+  });
+
+  it("RF21 bloccato fino all'11 gennaio 2027", () => {
+    const ets = { ...company, regime_fiscale: "RF21" };
+    expect(checkInvoice(invoice(), ets, party, "2027-01-10")).toHaveLength(1);
+    expect(checkInvoice(invoice(), ets, party, "2027-01-11")).toEqual([]);
   });
 
   it("controlli e nome file", () => {

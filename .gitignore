@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+out
+pack
+out-note.md
+
+# Schermate, PDF e demo generati da manuali/
+manuali/out
