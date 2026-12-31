@@ -3,7 +3,8 @@
 # Usa una cartella utente temporanea: i dati veri non si toccano.
 set -eu
 NUOVA=$(node -p "require('./package.json').version")
-R=https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/main
+# Punto fisso della storia: contiene ancora la 0.4.0-beta.4, tolta da main.
+R=https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/31d04ccb477c6d4367c412a026d14784cc68df3d
 avvia() { HTTPS_PROXY=http://127.0.0.1:9 "$APP/Contents/MacOS/gestionale-base" >/dev/null 2>&1 & P=$!; sleep 20; kill -0 $P; echo "ok: si avvia $1"; kill $P; sleep 2; }
 sql() { python3 -c 'import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(*[r[0] for r in c.execute(sys.argv[2])]); c.commit()' "$DB" "$1"; }
 prova() { # versione precedente, percorso del pacchetto

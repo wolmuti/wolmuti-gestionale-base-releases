@@ -3,7 +3,8 @@
 # Uso: bash scripts/prova-linux.sh   (il pacchetto nuovo è in out/). Usa una cartella utente temporanea: i dati veri non si toccano.
 set -euo pipefail
 NUOVA=$(node -p "require('./package.json').version")
-R=https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/main
+# Punto fisso della storia: contiene ancora la 0.4.0-beta.4, tolta da main.
+R=https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/31d04ccb477c6d4367c412a026d14784cc68df3d
 SUDO=$(command -v sudo || true)
 casa() { export HOME=$(mktemp -d); D="$HOME/.local/share/it.gestionale.base"; C="$HOME/.config/it.gestionale.base"; export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share"; mkdir -p "$C"; }
 avvia() { HTTPS_PROXY=http://127.0.0.1:9 timeout "${1:-15}" xvfb-run -a dbus-run-session -- gestionale-base >/dev/null 2>&1 || test $? -eq 124; }

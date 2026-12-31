@@ -61,7 +61,8 @@ if ($env:SISTEMA -ne "windows_x64") {
   exit 0
 }
 
-$base = "https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/main"
+# Punto fisso della storia: contiene ancora la 0.4.0-beta.4, tolta da main.
+$base = "https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/31d04ccb477c6d4367c412a026d14784cc68df3d"
 $precedenti = @(
   @{ v = "0.4.0-beta.4"; file = "GestionaleBase_0.4.0-beta.4_x64-setup.exe"; exe = $vecchio },
   @{ v = "0.4.0-beta.5"; file = "WolmutiGestionaleBase_0.4.0-beta.5_windows_x64-setup.exe"; exe = $nuovo }
