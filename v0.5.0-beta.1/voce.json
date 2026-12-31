@@ -1,0 +1,167 @@
+{
+ "nome": "Wolmuti Gestionale Base",
+ "nome_en": "Wolmuti Gestionale Base",
+ "versione": "0.5.0-beta.1",
+ "data": "2026-12-31",
+ "repo": "wolmuti/wolmuti-gestionale-base-releases",
+ "tag": "v0.5.0-beta.1",
+ "pagina": "https://wolmuti.com/it/gestionale-base/",
+ "youtube_it": "https://youtu.be/z6w1X27iUWw",
+ "youtube_en": "https://youtu.be/HLsbcnPoquo",
+ "note": "Fattura elettronica 2027, nuova grafica con tema chiaro e scuro, più sicurezza in rete. In rete aggiorna insieme server e postazioni.",
+ "descrizione_it": "Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano, inglese, francese, portoghese e spagnolo.",
+ "descrizione_en": "Free management software for micro and small businesses: customers and suppliers, warehouse, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian, English, French, Portuguese and Spanish.",
+ "file": [
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_windows_x64-setup.exe",
+   "it": "Windows 10/11 (64 bit) - installer .exe",
+   "en": "Windows 10/11 (64-bit) - .exe installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_windows_x64.zip",
+   "it": "Windows - installer compresso .zip con istruzioni",
+   "en": "Windows - compressed .zip installer with instructions"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_windows_arm64-setup.exe",
+   "it": "Windows con processore ARM – installer .exe",
+   "en": "Windows with ARM processor – .exe installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_windows_arm64.zip",
+   "it": "Windows con processore ARM – installer .zip con istruzioni",
+   "en": "Windows with ARM processor – .zip installer with instructions"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_macos_universal.dmg",
+   "it": "macOS (Apple Silicon e Intel) - .dmg",
+   "en": "macOS (Apple Silicon and Intel) - .dmg"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_macos_universal.zip",
+   "it": "macOS - compresso .zip con istruzioni",
+   "en": "macOS - compressed .zip with instructions"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_x64.deb",
+   "it": "Linux - .deb (Ubuntu, Debian, Mint)",
+   "en": "Linux - .deb (Ubuntu, Debian, Mint)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_x64.rpm",
+   "it": "Linux - .rpm (Fedora, openSUSE)",
+   "en": "Linux - .rpm (Fedora, openSUSE)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_x64.AppImage",
+   "it": "Linux - AppImage (tutte le distribuzioni)",
+   "en": "Linux - AppImage (any distribution)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_x64.zip",
+   "it": "Linux - compresso .zip con istruzioni",
+   "en": "Linux - compressed .zip with instructions"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_arm64.deb",
+   "it": "Linux ARM 64 bit – .deb",
+   "en": "Linux ARM 64-bit – .deb"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_arm64.rpm",
+   "it": "Linux ARM 64 bit – .rpm",
+   "en": "Linux ARM 64-bit – .rpm"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_arm64.AppImage",
+   "it": "Linux ARM 64 bit – AppImage",
+   "en": "Linux ARM 64-bit – AppImage"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_linux_arm64.zip",
+   "it": "Linux ARM 64 bit – .zip con istruzioni",
+   "en": "Linux ARM 64-bit – .zip with instructions"
+  },
+  {
+   "os": "manuale",
+   "lingua": "it",
+   "nome": "Manuale-Wolmuti-Gestionale-Base-0.5.0-beta.1-IT.pdf",
+   "it": "Manuale in italiano (PDF)",
+   "en": "Manuale in italiano (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "en",
+   "nome": "User-Guide-Wolmuti-Gestionale-Base-0.5.0-beta.1-EN.pdf",
+   "it": "Manual in English (PDF)",
+   "en": "Manual in English (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "fr",
+   "nome": "Manuel-Wolmuti-Gestionale-Base-0.5.0-beta.1-FR.pdf",
+   "it": "Manuel en français (PDF)",
+   "en": "Manuel en français (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "pt",
+   "nome": "Manual-Wolmuti-Gestionale-Base-0.5.0-beta.1-PT.pdf",
+   "it": "Manual em português (PDF)",
+   "en": "Manual em português (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "es",
+   "nome": "Manual-Wolmuti-Gestionale-Base-0.5.0-beta.1-ES.pdf",
+   "it": "Manual en español (PDF)",
+   "en": "Manual en español (PDF)"
+  },
+  {
+   "os": "updater",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.1_macos_universal.app.tar.gz",
+   "it": "Pacchetto per l'aggiornamento automatico su macOS",
+   "en": "Automatic update package for macOS"
+  }
+ ],
+ "aggiornamento": {
+  "windows-x86_64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.1_windows_x64-setup.exe",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkNrbmJJMUNqTWV2akFPQXp0MmdLQjVYQkN6TzEwOFNTZkk5Q25aaWI5OXJPTnhlZXc4aFFzK1lLYWE5WUY3NkxzcWdMVEpMQkpiN1VQQnZ1Ym1ENmdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAzMjkxCWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuMV93aW5kb3dzX3g2NC1zZXR1cC5leGUKaEN6TmhtQUJTK1B6b21jTGNIWUpKWUdpcEtkNlVHNUR5cUtIK1doRVdzZkl1cjdvYzlEcm5mbFhFVzRIMVhDSE5FVUVuYkFOOHozYWpEbDFKQ0hkQ0E9PQo="
+  },
+  "linux-x86_64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.1_linux_x64.AppImage",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkNFWlkzYmpwcUo0K0srdlN5a1pvTjJNQ1BvUTc5Q09qOEJpd3dWOXdXOVRVMDVHVjlZR1l2M3JvWEZrMWpRelVUR0ZBclFacnMwQ3hJbytublF1QlFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAzMjkyCWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuMV9saW51eF94NjQuQXBwSW1hZ2UKMW5TTlhwUHBNT2V3UVhkTUYzTDNKdEMrUTFObmJuZFBuQmxqY1JTZmxNdWlCWDU4eGVjQm90azdURDUvR003UU1EMStNY3ZuejhmQW9nbmZkalF3Qmc9PQo="
+  },
+  "windows-aarch64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.1_windows_arm64-setup.exe",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkZWODlSM0N2Skd6SnFPaVdqQk9WWnJGWTZoVVR6V1hHQlhtRFBwTi8wVXpwOTUvbXplN0M5OVltU3Rkcit4Q3FESjk4OG9kZ0RiYUdGUDVuL0Y1VUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAzMjkxCWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuMV93aW5kb3dzX2FybTY0LXNldHVwLmV4ZQpGaTg3ektEb3hUdTRHSGFIZndMNTE1bVRvNHU5U1ZSMzZtc25MNUI2REZ5U2xwUWE4R2hrR2p3M3FpdlNqcEpXZXZkK2xaWVR6aWVJeGVPNVhwNmpEUT09Cg=="
+  },
+  "linux-aarch64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.1_linux_arm64.AppImage",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkgzaDRKRW5XaENIcllTTGRxVXQ5VG9XRmRkNEpBZjIyME5OTUNmRi8wQVdXMFVvR0t1eXhGeDVoaG5ENXE1MFlqR1FpTHZaMExoZmpKQmgxWlo1andrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAzMjkyCWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuMV9saW51eF9hcm02NC5BcHBJbWFnZQpyNWdMTGs0Nmk2NnFtSXlTK2RxNXpDSlRDNlBqOXpRN1A1V0dPZGlldjMwdmVNUjBtRXhkc0ROY1RmVEVDeVNwK0FhVmd2cFFBUEVBWWYrVHFmYWhBQT09Cg=="
+  },
+  "darwin-aarch64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.1_macos_universal.app.tar.gz",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkQ5UXhaVjdwei9rTnhTSVAzZTlWVmp1SE0xak1URXpjYmI3aWRCNktvQnRIdExnMnVQc2pqWUxJUSs3TDZnVDhJKythaE1WUlJ1b2lJNm1VMndjOUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAzODE3CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuMV9tYWNvc191bml2ZXJzYWwuYXBwLnRhci5negorS1BWQVR5S21iamQxdlVCdHAxcFI5bFcyeGZyV0dpS0VoQlZwTGNsMVo2bVdwZDlSN0lybjUzTnJhem1ycVF3c09OZHdZbnRTaHBXYUxOZ2ZXOHJCdz09Cg=="
+  },
+  "darwin-x86_64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.1_macos_universal.app.tar.gz",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkQ5UXhaVjdwei9rTnhTSVAzZTlWVmp1SE0xak1URXpjYmI3aWRCNktvQnRIdExnMnVQc2pqWUxJUSs3TDZnVDhJKythaE1WUlJ1b2lJNm1VMndjOUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAzODE3CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuMV9tYWNvc191bml2ZXJzYWwuYXBwLnRhci5negorS1BWQVR5S21iamQxdlVCdHAxcFI5bFcyeGZyV0dpS0VoQlZwTGNsMVo2bVdwZDlSN0lybjUzTnJhem1ycVF3c09OZHdZbnRTaHBXYUxOZ2ZXOHJCdz09Cg=="
+  }
+ }
+}
