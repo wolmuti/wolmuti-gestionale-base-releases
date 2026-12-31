@@ -14,5 +14,3 @@ I file della versione attuale sono nella cartella [`v0.5.0-beta.1`](v0.5.0-beta.
 Assistenza / Support: support@wolmuti.com
 
 Codice sorgente: indicazioni per lo sviluppo in [`SVILUPPO.md`](SVILUPPO.md). / Source code: development notes in [`SVILUPPO.md`](SVILUPPO.md) (Italian).
-
-I sorgenti della 0.5.0-beta.1 sono nel ramo [`claude/project-thread-8qcfrg`](https://github.com/wolmuti/wolmuti-gestionale-base-releases/tree/claude/project-thread-8qcfrg). / The 0.5.0-beta.1 source is in that branch.
