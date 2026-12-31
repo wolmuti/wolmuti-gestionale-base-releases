@@ -231,7 +231,7 @@ Le programme prépare le fichier XML au format FatturaPA (FPR12) de l'administra
 
 ## Cas particuliers
 
-- **Régime forfaitaire :** lignes sans TVA, nature N2.2 et mention légale à l'impression.
+- **Régime forfaitaire :** lignes sans TVA, nature N2.2 et mention légale à l'impression. Dès 2027, au-delà de 85 000 € de recettes, la TVA peut être due : demande à ton comptable et change le taux dans les lignes.
 - **Timbre fiscal de 2 € :** coche la case en bas de la facture. Le programme le conseille quand les opérations sans TVA dépassent 77,47 €.
 - **Clients étrangers :** le programme utilise le code destinataire XXXXXXX.
 - **Particuliers :** code fiscal à la place du numéro de TVA et code destinataire 0000000.

@@ -231,7 +231,7 @@ O programa prepara o ficheiro XML no formato FatturaPA (FPR12) da autoridade fis
 
 ## Casos especiais
 
-- **Regime forfetário:** linhas sem IVA, natureza N2.2 e menção legal na impressão.
+- **Regime forfetário:** linhas sem IVA, natureza N2.2 e menção legal na impressão. A partir de 2027, acima de 85 000 € de receitas, o IVA pode ser devido: pergunta ao contabilista e muda a taxa nas linhas.
 - **Imposto do selo de 2 €:** marca a caixa no fundo da fatura. O programa aconselha-o quando as operações sem IVA ultrapassam 77,47 €.
 - **Clientes estrangeiros:** o programa usa o código de destinatário XXXXXXX.
 - **Particulares:** código fiscal em vez do número de IVA e código de destinatário 0000000.

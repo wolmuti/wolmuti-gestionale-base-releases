@@ -69,7 +69,17 @@ jobs:
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib
 
       - name: Compila
-        run: npx tauri build ${{ matrix.args }}
+        shell: bash
+        # Su Mac la creazione del .dmg a volte fallisce con «Resource busy»: si riprova, il codice è già compilato.
+        run: |
+          npx tauri build ${{ matrix.args }} && exit 0
+          [ "$RUNNER_OS" = macOS ] || exit 1
+          for i in 1 2 3; do
+            sleep 20
+            for d in /dev/disk{4,5,6}; do hdiutil detach "$d" -force || true; done
+            npx tauri build ${{ matrix.args }} && exit 0
+          done
+          exit 1
 
       - name: Prepara installer e zip
         shell: bash
@@ -80,13 +90,13 @@ jobs:
         shell: pwsh
         run: ./scripts/prova-installer.ps1
 
-      - name: Prova installazione e avvio (Linux)
+      - name: Prova aggiornamento e avvio (Linux)
         if: runner.os == 'Linux'
-        run: |
-          sudo apt-get install -y ./out/*.deb
-          HTTPS_PROXY=http://127.0.0.1:9 timeout 20 xvfb-run -a dbus-run-session -- gestionale-base || test $? -eq 124
-          grep "Avvio Wolmuti Gestionale Base" ~/.local/share/it.gestionale.base/logs/gestionale.log
-          sudo apt-get remove -y gestionale-base
+        run: bash scripts/prova-linux.sh
+
+      - name: Prova aggiornamento e avvio (Mac)
+        if: runner.os == 'macOS'
+        run: bash scripts/prova-mac.sh
 
       - name: Allega alla release in bozza
         uses: softprops/action-gh-release@v2

@@ -231,7 +231,7 @@ El programa prepara el archivo XML en el formato FatturaPA (FPR12) de la agencia
 
 ## Casos especiales
 
-- **Régimen a tanto alzado:** líneas sin IVA, naturaleza N2.2 y mención legal en la impresión.
+- **Régimen a tanto alzado:** líneas sin IVA, naturaleza N2.2 y mención legal en la impresión. Desde 2027, por encima de 85 000 € de ingresos puede haber que aplicar IVA: pregunta a tu asesor y cambia el tipo en las líneas.
 - **Impuesto de timbre de 2 €:** marca la casilla al final de la factura. El programa lo aconseja cuando las operaciones sin IVA superan los 77,47 €.
 - **Clientes extranjeros:** el programa usa el código de destinatario XXXXXXX.
 - **Particulares:** código fiscal en lugar del número de IVA y código de destinatario 0000000.

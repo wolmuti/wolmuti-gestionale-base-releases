@@ -63,7 +63,7 @@ h1,h2,h3,.copertina b{font-family:Montserrat,Inter,sans-serif}a{color:#155C96}
 h1{font-size:20pt;font-weight:800;line-height:1.25;margin:0 0 5mm;padding-bottom:2.5mm;border-bottom:2px solid #1C74BD;break-before:page}h1 span{color:#1C74BD;margin-right:3mm}
 h2{font-size:13pt;margin:6mm 0 2mm;break-after:avoid}h3{font-size:11pt;margin:4mm 0 1mm;break-after:avoid}p{margin:0 0 2.5mm;orphans:3;widows:3}
 ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.2mm;break-inside:avoid}
-figure{margin:4mm 0 5mm;break-inside:avoid;text-align:center}figure img{max-width:100%;max-height:90mm;border:1px solid #DCE3EC;border-radius:2mm}figure.piccola img{max-height:92mm;max-width:100mm}figcaption{font-size:9pt;color:#4F5B70;margin-top:1.5mm}
+figure{margin:4mm 0 5mm;break-inside:avoid;text-align:center}figure img{max-width:100%;max-height:76mm;border:1px solid #DCE3EC;border-radius:2mm}figure.piccola img{max-height:80mm;max-width:100mm}figcaption{font-size:9pt;color:#4F5B70;margin-top:1.5mm}
 .nota,.avviso{border-radius:2mm;padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid;background:#E6F2FC;border-left:1.2mm solid #1C74BD}.avviso{background:#FFF4E0;border-color:#B45309}.nota>strong:first-child,.avviso>strong:first-child{display:block;margin-bottom:1mm}
 table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.5pt}th,td{text-align:left;vertical-align:top;padding:1.8mm 2mm;border-bottom:1px solid #DCE3EC}th{background:#F4F7FB}tr{break-inside:avoid}
 .ui{font-weight:600;background:#F4F7FB;border:1px solid #C5CFDC;border-radius:1mm;padding:0 1.2mm;font-size:9.5pt}code{font-size:9.5pt;overflow-wrap:anywhere}

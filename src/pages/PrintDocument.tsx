@@ -22,7 +22,8 @@ export default function PrintDocument() {
   const { d, p } = data;
   const tot = computeTotals(d.lines);
   const isDdt = d.tipo === "ddt";
-  const notaRegime = notaForfettario(c.regime_fiscale, d.data);
+  // Con righe soggette a IVA (forfettari oltre la soglia di franchigia, dal 2027) la frase "senza IVA" sarebbe falsa.
+  const notaRegime = tot.iva ? "" : notaForfettario(c.regime_fiscale, d.data);
   const nomeAzienda = c.denominazione || `${c.nome} ${c.cognome}`;
 
   // Il documento stampato resta in italiano in tutte le lingue dell'interfaccia (documento fiscale italiano).

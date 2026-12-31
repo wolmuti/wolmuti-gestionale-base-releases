@@ -167,8 +167,8 @@ OutFile "${OUTFILE}"
 InstallDir "${PLACEHOLDER_INSTALL_DIR}"
 
 VIProductVersion "${VERSIONWITHBUILD}"
-VIAddVersionKey "ProductName" "${PRODUCTNAME}"
-VIAddVersionKey "FileDescription" "${PRODUCTNAME}"
+VIAddVersionKey "ProductName" "${NOME}"
+VIAddVersionKey "FileDescription" "${NOME}"
 VIAddVersionKey "LegalCopyright" "${COPYRIGHT}"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
@@ -447,6 +447,12 @@ Section Install
   !endif
 
   !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${NOME}"
+  ; wolmuti: fino alla 0.4.0-beta.4 il programma si chiamava gestionale-base.exe; va chiuso anche quello.
+  ReadRegStr $OldMainBinaryName SHCTX "${UNINSTKEY}" "MainBinaryName"
+  ${If} $OldMainBinaryName != ""
+  ${AndIf} $OldMainBinaryName != "${MAINBINARYNAME}.exe"
+    !insertmacro CheckIfAppIsRunning "$INSTDIR\$OldMainBinaryName" "${NOME}"
+  ${EndIf}
 
   ; Copy main executable
   File "${MAINBINARYSRCPATH}"
@@ -505,6 +511,9 @@ Section Install
   ${If} $OldMainBinaryName != ""
   ${AndIf} $OldMainBinaryName != "${MAINBINARYNAME}.exe"
     Delete "$INSTDIR\$OldMainBinaryName"
+    ; wolmuti: le regole del firewall già accettate per il vecchio .exe passano al nuovo, così il server resta raggiungibile.
+    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "Get-NetFirewallApplicationFilter -Program '$INSTDIR\$OldMainBinaryName' -ErrorAction SilentlyContinue | Set-NetFirewallApplicationFilter -Program '$INSTDIR\${MAINBINARYNAME}.exe'"`
+    Pop $R9
   ${EndIf}
 
   ; Save current MAINBINARYNAME for future updates
