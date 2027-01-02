@@ -480,8 +480,8 @@ x11-dl 2.21.0 | MIT | daggerbot <daggerbot@gmail.com>, Erle Pereira <erle@erlepe
 xattr 1.7.0 | MIT OR Apache-2.0 | Steven Allen <steven@stebalien.com> | https://github.com/Stebalien/xattr
 yoke 0.8.4 | Unicode-3.0 | Manish Goregaokar <manishsmail@gmail.com> | https://github.com/unicode-org/icu4x
 yoke-derive 0.8.4 | Unicode-3.0 | Manish Goregaokar <manishsmail@gmail.com> | https://github.com/unicode-org/icu4x
-zbus 5.19.2 | MIT | Zeeshan Ali Khan <zeeshanak@gnome.org> | https://github.com/z-galaxy/zbus/
-zbus_macros 5.19.2 | MIT | Marc-André Lureau <marcandre.lureau@redhat.com>, Zeeshan Ali Khan <zeeshanak@gnome.org> | https://github.com/z-galaxy/zbus/
+zbus 5.19.3 | MIT | Zeeshan Ali Khan <zeeshanak@gnome.org> | https://github.com/z-galaxy/zbus/
+zbus_macros 5.19.3 | MIT | Marc-André Lureau <marcandre.lureau@redhat.com>, Zeeshan Ali Khan <zeeshanak@gnome.org> | https://github.com/z-galaxy/zbus/
 zbus_names 4.3.5 | MIT | Zeeshan Ali Khan <zeeshanak@gnome.org> | https://github.com/z-galaxy/zbus/
 zcheapstr 1.4.0 | MIT | Zeeshan Ali Khan <zeeshanak@gnome.org> | https://github.com/z-galaxy/zcheapstr/
 zerocopy 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy
@@ -14482,7 +14482,7 @@ SOFTWARE.
 
 ==============================================================================
 
-[zbus 5.19.2, zbus_macros 5.19.2, zbus_names 4.3.5, zvariant 5.15.2, zvariant_derive 5.15.1]
+[zbus 5.19.3, zbus_macros 5.19.3, zbus_names 4.3.5, zvariant 5.15.2, zvariant_derive 5.15.1]
 
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
 
