@@ -23,6 +23,11 @@ async function pubblica({ prova, voce, demo, solo }) {
       v = uno(v, "clients et fournisseurs, stock, devis,", "clients et fournisseurs, stock, importation des articles depuis les factures des fournisseurs, devis,");
       v = uno(v, "clientes e fornecedores, armazém, orçamentos,", "clientes e fornecedores, armazém, importação dos artigos das faturas dos fornecedores, orçamentos,");
       v = uno(v, "clientes y proveedores, almacén, presupuestos,", "clientes y proveedores, almacén, importación de artículos desde las facturas de los proveedores, presupuestos,");
+      // Inglese (la chiave, uguale a descrizione_en di voce.mjs), francese, portoghese, spagnolo.
+      const conIva = [" also for flat-rate businesses charging VAT,", " aussi pour le régime forfaitaire avec TVA,", " também para o regime forfetário com IVA,", " también para el régimen a tanto alzado con IVA,"];
+      const parti = v.split("XML (FatturaPA),");
+      if (parti.length !== 5) throw new Error("voce del dizionario inattesa");
+      v = parti.map((x, n) => x + (n < 4 ? "XML (FatturaPA)," + conIva[n] : "")).join("");
       return c.slice(0, i) + v + c.slice(f);
     },
     30: (c) => {
