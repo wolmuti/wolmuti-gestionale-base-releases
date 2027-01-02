@@ -1,0 +1,167 @@
+{
+ "nome": "Wolmuti Gestionale Base",
+ "nome_en": "Wolmuti Gestionale Base",
+ "versione": "0.5.0-beta.3",
+ "data": "2027-01-02",
+ "repo": "wolmuti/wolmuti-gestionale-base-releases",
+ "tag": "v0.5.0-beta.3",
+ "pagina": "https://wolmuti.com/it/gestionale-base/",
+ "youtube_it": "https://youtu.be/z6w1X27iUWw",
+ "youtube_en": "https://youtu.be/HLsbcnPoquo",
+ "note": "Importa articoli, costi e quantità dalle fatture elettroniche dei fornitori; nuova scelta «Forfettario con IVA in fattura» per il 2027. In rete aggiorna insieme server e postazioni.",
+ "descrizione_it": "Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, importazione degli articoli dalle fatture dei fornitori, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), anche per forfettari con IVA, scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano, inglese, francese, portoghese e spagnolo.",
+ "descrizione_en": "Free management software for micro and small businesses: customers and suppliers, warehouse, item import from suppliers' invoices, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), also for flat-rate businesses charging VAT, due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian, English, French, Portuguese and Spanish.",
+ "file": [
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_windows_x64-setup.exe",
+   "it": "Windows 10/11 (64 bit) - installer .exe",
+   "en": "Windows 10/11 (64-bit) - .exe installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_windows_x64.zip",
+   "it": "Windows - installer compresso .zip con istruzioni",
+   "en": "Windows - compressed .zip installer with instructions"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_windows_arm64-setup.exe",
+   "it": "Windows con processore ARM – installer .exe",
+   "en": "Windows with ARM processor – .exe installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_windows_arm64.zip",
+   "it": "Windows con processore ARM – installer .zip con istruzioni",
+   "en": "Windows with ARM processor – .zip installer with instructions"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_macos_universal.dmg",
+   "it": "macOS (Apple Silicon e Intel) - .dmg",
+   "en": "macOS (Apple Silicon and Intel) - .dmg"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_macos_universal.zip",
+   "it": "macOS - compresso .zip con istruzioni",
+   "en": "macOS - compressed .zip with instructions"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_x64.deb",
+   "it": "Linux - .deb (Ubuntu, Debian, Mint)",
+   "en": "Linux - .deb (Ubuntu, Debian, Mint)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_x64.rpm",
+   "it": "Linux - .rpm (Fedora, openSUSE)",
+   "en": "Linux - .rpm (Fedora, openSUSE)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_x64.AppImage",
+   "it": "Linux - AppImage (tutte le distribuzioni)",
+   "en": "Linux - AppImage (any distribution)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_x64.zip",
+   "it": "Linux - compresso .zip con istruzioni",
+   "en": "Linux - compressed .zip with instructions"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_arm64.deb",
+   "it": "Linux ARM 64 bit – .deb",
+   "en": "Linux ARM 64-bit – .deb"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_arm64.rpm",
+   "it": "Linux ARM 64 bit – .rpm",
+   "en": "Linux ARM 64-bit – .rpm"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_arm64.AppImage",
+   "it": "Linux ARM 64 bit – AppImage",
+   "en": "Linux ARM 64-bit – AppImage"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_linux_arm64.zip",
+   "it": "Linux ARM 64 bit – .zip con istruzioni",
+   "en": "Linux ARM 64-bit – .zip with instructions"
+  },
+  {
+   "os": "manuale",
+   "lingua": "it",
+   "nome": "Manuale-Wolmuti-Gestionale-Base-0.5.0-beta.3-IT.pdf",
+   "it": "Manuale in italiano (PDF)",
+   "en": "Manuale in italiano (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "en",
+   "nome": "User-Guide-Wolmuti-Gestionale-Base-0.5.0-beta.3-EN.pdf",
+   "it": "Manual in English (PDF)",
+   "en": "Manual in English (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "fr",
+   "nome": "Manuel-Wolmuti-Gestionale-Base-0.5.0-beta.3-FR.pdf",
+   "it": "Manuel en français (PDF)",
+   "en": "Manuel en français (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "pt",
+   "nome": "Manual-Wolmuti-Gestionale-Base-0.5.0-beta.3-PT.pdf",
+   "it": "Manual em português (PDF)",
+   "en": "Manual em português (PDF)"
+  },
+  {
+   "os": "manuale",
+   "lingua": "es",
+   "nome": "Manual-Wolmuti-Gestionale-Base-0.5.0-beta.3-ES.pdf",
+   "it": "Manual en español (PDF)",
+   "en": "Manual en español (PDF)"
+  },
+  {
+   "os": "updater",
+   "nome": "WolmutiGestionaleBase_0.5.0-beta.3_macos_universal.app.tar.gz",
+   "it": "Pacchetto per l'aggiornamento automatico su macOS",
+   "en": "Automatic update package for macOS"
+  }
+ ],
+ "aggiornamento": {
+  "windows-x86_64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.3_windows_x64-setup.exe",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkw4OEh1MElveVhxbW5RQlZpdjhWMUZBQWlMVmczOVZqY24wd1NRQTRsUW1kREdMOXNuL0FwRkducUlrY3M2RDEwbEVrNHMvWXBHY0hIdlRCRHFlaXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTAwODY3CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuM193aW5kb3dzX3g2NC1zZXR1cC5leGUKNG41NlFpdTRRNEJ6eHhyNEUxemlGaTR4Y2o2OFJJeS8zc0dBd20zRnBlOTZCRUw3d3lRREw3OCsyNURMR3FkT0Ztb3FZWEtka3F6TjNmcEd0akVLQ2c9PQo="
+  },
+  "linux-x86_64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.3_linux_x64.AppImage",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkhzeUR1eVgzZ2FjVW1WcUQyMjNKekFiTHVUaGZRT2ZhUzlRME9IWGh6STFDWGpBUldQd0Zoa0VTbW5vbkZDdVJLbnh6RWhNK0NjTGN2YldtWU5JWHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTAwODY4CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuM19saW51eF94NjQuQXBwSW1hZ2UKcVN1azRkQTZaV0grRUhsNlZCNzBjenpPRlVkZUx6dkl5ZER5MzlXNTRBUnYyK3YrR1JFVEQ5NSthUkphamlURDhPMlJHNVNlV002U0RtMEk4L3U5QWc9PQo="
+  },
+  "windows-aarch64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.3_windows_arm64-setup.exe",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbk1oUW53eVRGTG1FU21LbCtKZjh0Y0o4eG5JSUluRkpUdE9QQ3FhT0RrZmdET1ljcXNiRlArbHVqbURKQm5SQkZjS2pTNVljbXByaEJadEVjRkZEUlFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTAwODY4CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuM193aW5kb3dzX2FybTY0LXNldHVwLmV4ZQpFdlFoNXRWS3FYNkhTQVJnM0RyOXZQOGVqTmMrOUs2NzJkTmlBRVd2VUROQXJpUHdqaU0vSm5jc0E1dWxRTkVQMjk1Y09oYXRVUlh3V2NhWEdmV3dEZz09Cg=="
+  },
+  "linux-aarch64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.3_linux_arm64.AppImage",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkV3enJpWXBpcUtGQ0dZUzUxTE5lVERwOXZxdUU5SnVONFFscmVWNFZPOWdGaDR2MzlxdTMzU0p3K1ROOFhDL3ZsUDhoeWZHRTU3UHU3N09WbjdXeXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTAwODY5CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuM19saW51eF9hcm02NC5BcHBJbWFnZQo0MkVucGN6TWttanI5QXNWb2lkZmJWcnBWdlZNQlhJTkU0dEpYa0ozYkgvRVd2TGZNUmcrVWJCWUxqa09oOS9jbndIeTZ1aThQbWhyUElvZzAzUlhCUT09Cg=="
+  },
+  "darwin-aarch64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.3_macos_universal.app.tar.gz",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkhuV0VsQS9ucjBKTmRiU2FlVUNkYTFJRFlLeEFlUWN6d2pWK213aEg1UGc4aEpYK2JuYnFkTnhaUHRqN2VKVUJxV2lJNmxZYm1PT0t1aTJicTBIZkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTAxMjQ4CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuM19tYWNvc191bml2ZXJzYWwuYXBwLnRhci5nego4OE96WHNtWFhPaThBV0M5QnYwYzJLdFhzSk9iZHd0Tm1lYzBYdktCQ1daTXVjR0lBd01SOVVoTzVjdlFaY2wwaFRrb1ptM2ozS000WGFSSHhjcWtEQT09Cg=="
+  },
+  "darwin-x86_64": {
+   "file": "WolmutiGestionaleBase_0.5.0-beta.3_macos_universal.app.tar.gz",
+   "sig": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUU1UyWlhVbW5pbkhuV0VsQS9ucjBKTmRiU2FlVUNkYTFJRFlLeEFlUWN6d2pWK213aEg1UGc4aEpYK2JuYnFkTnhaUHRqN2VKVUJxV2lJNmxZYm1PT0t1aTJicTBIZkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTAxMjQ4CWZpbGU6V29sbXV0aUdlc3Rpb25hbGVCYXNlXzAuNS4wLWJldGEuM19tYWNvc191bml2ZXJzYWwuYXBwLnRhci5nego4OE96WHNtWFhPaThBV0M5QnYwYzJLdFhzSk9iZHd0Tm1lYzBYdktCQ1daTXVjR0lBd01SOVVoTzVjdlFaY2wwaFRrb1ptM2ozS000WGFSSHhjcWtEQT09Cg=="
+  }
+ }
+}
