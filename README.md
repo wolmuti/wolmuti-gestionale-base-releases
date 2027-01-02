@@ -5,7 +5,7 @@ Installers of **Wolmuti Gestionale Base**, the free management software for micr
 
 **Scarica dal sito / Download from: https://wolmuti.com/it/gestionale-base/**
 
-I file della versione attuale sono nella cartella [`v0.5.0-beta.2`](v0.5.0-beta.2). / The current version's files are in the [`v0.5.0-beta.2`](v0.5.0-beta.2) folder.
+I file della versione attuale sono nella cartella [`v0.5.0-beta.3`](v0.5.0-beta.3). / The current version's files are in the [`v0.5.0-beta.3`](v0.5.0-beta.3) folder.
 
 > **BETA**: versione di prova gratuita, fornita senza garanzie; può contenere errori. Il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale. Licenza e condizioni nei file `LICENZA-…txt` dentro ogni file `.zip` e al primo avvio.
 >

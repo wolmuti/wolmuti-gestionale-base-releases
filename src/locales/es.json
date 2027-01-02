@@ -577,5 +577,8 @@
   "importazione_annullata": "Importación anulada: las entradas se han quitado del almacén.",
   "fattura_fornitore_causale": "Factura {numero} - {fornitore}",
   "guida_importa": "Importa los artículos desde las facturas recibidas",
-  "guida_importa_testo": "En Artículos pulsa «Importar desde facturas» y elige los archivos .xml o .xml.p7m de los proveedores. Revisa las líneas propuestas: el programa crea los artículos, actualiza los costes y carga el almacén."
+  "guida_importa_testo": "En Artículos pulsa «Importar desde facturas» y elige los archivos .xml o .xml.p7m de los proveedores. Revisa las líneas propuestas: el programa crea los artículos, actualiza los costes y carga el almacén.",
+  "forfettario_con_iva": "Régimen a tanto alzado con IVA en las facturas",
+  "forfettario_con_iva_aiuto": "Desde 2027, con ingresos de más de 85 000 € y hasta 100 000 €, puedes seguir en el régimen a tanto alzado para el impuesto sobre la renta, pero debes aplicar el IVA. Con esta opción las líneas nuevas empiezan con IVA y la impresión solo incluye la mención sobre la retención. El XML mantiene el régimen RF19: no hemos encontrado indicaciones oficiales para este caso, consúltalo con tu asesor.",
+  "righe_senza_iva_da_controllare": "Hay líneas sin IVA (N2.2): comprueba si corresponde aplicar un tipo."
 }

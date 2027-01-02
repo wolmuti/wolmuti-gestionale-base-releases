@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildFatturaXml, checkInvoice, xmlFileName } from "../src/lib/fatturapa";
-import { notaForfettario } from "../src/lib/codes";
+import { fatturaSenzaIva, notaForfettario } from "../src/lib/codes";
 import { EMPTY_COMPANY, emptyParty, type Company, type Doc } from "../src/lib/types";
 import { newDocument } from "../src/lib/repo";
 
@@ -107,6 +107,18 @@ describe("FatturaPA", () => {
     expect(notaForfettario("RF19", "2026-12-31")).toContain("190/2014");
     expect(notaForfettario("RF19", "2027-01-01")).toContain("117/2026");
     expect(notaForfettario("RF01", "2027-01-01")).toBe("");
+  });
+
+  it("forfettario oltre il limite IVA: righe con IVA e sola dicitura sulla ritenuta", () => {
+    const rf19 = { ...company, regime_fiscale: "RF19" };
+    expect(fatturaSenzaIva(rf19)).toBe(true);
+    expect(fatturaSenzaIva({ ...rf19, forfettario_con_iva: true })).toBe(false);
+    expect(fatturaSenzaIva({ ...company, regime_fiscale: "RF21", forfettario_con_iva: true })).toBe(true);
+    const nota = notaForfettario("RF19", "2027-01-02", true);
+    expect(nota).toContain("art. 235, comma 4");
+    expect(nota).not.toContain("senza applicazione dell'IVA");
+    expect(notaForfettario("RF19", "2026-12-31", true)).toBe("");
+    expect(notaForfettario("RF01", "2027-01-02", true)).toBe("");
   });
 
   it("RF21 bloccato fino all'11 gennaio 2027", () => {

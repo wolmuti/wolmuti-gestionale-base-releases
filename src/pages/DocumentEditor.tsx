@@ -3,7 +3,7 @@ import { t } from "../i18n";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCompany } from "../company";
 import { ErrorBox, Field, Notice, Select, confirmAsk, errMsg, useLoad } from "../components/ui";
-import { ALIQUOTE_IVA, MODALITA_PAGAMENTO, NATURE, REGIMI_FORFETTARI, STATI_SDI, TIPI_DOCUMENTO, type TipoDocumento } from "../lib/codes";
+import { ALIQUOTE_IVA, MODALITA_PAGAMENTO, NATURE, STATI_SDI, TIPI_DOCUMENTO, fatturaSenzaIva, forfettarioConIva, type TipoDocumento } from "../lib/codes";
 import { exportXml } from "../lib/einvoice";
 import { addDays, euro } from "../lib/format";
 import { saveTextFile } from "../lib/native";
@@ -21,7 +21,7 @@ export default function DocumentEditor() {
   const { tipo, id } = useParams() as { tipo: TipoDocumento; id: string };
   const nav = useNavigate();
   const { company } = useCompany();
-  const forfettario = REGIMI_FORFETTARI.includes(company.regime_fiscale);
+  const forfettario = fatturaSenzaIva(company);
   const [doc, setDoc] = useState<Doc | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -201,6 +201,7 @@ export default function DocumentEditor() {
         <div className="toolbar" style={{ marginTop: 10 }}>
           <button onClick={() => update({ lines: [...doc.lines, emptyLine(...defaultIva)] })}>{t("aggiungi_riga")}</button>
         </div>
+        {forfettarioConIva(company) && totals.groups.some((g) => g.natura === "N2.2") && <p className="badge warn">{t("righe_senza_iva_da_controllare")}</p>}
         <table className="totals">
           <tbody>
             {totals.groups.map((g) => (

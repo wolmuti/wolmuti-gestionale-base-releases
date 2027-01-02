@@ -251,7 +251,7 @@ The program prepares the XML file in the FatturaPA format (FPR12) of the Italian
 
 ## Special cases
 
-- **Flat-rate scheme:** lines without VAT, nature N2.2 and the legal wording on the printout. From 2027, above €85,000 of revenue VAT may be due: ask your accountant and change the rate in the lines.
+- **Flat-rate scheme:** lines without VAT, nature N2.2 and the legal wording on the printout. From 2027, above €85,000 of revenue VAT may be due: ask your accountant and, if needed, turn on {forfettario_con_iva} in {impostazioni}.
 - **Stamp duty of €2:** tick the box at the bottom of the invoice. The program suggests it when transactions without VAT exceed €77.47.
 - **Foreign customers:** the program uses recipient code XXXXXXX.
 - **Private persons:** tax code instead of the VAT number and recipient code 0000000.

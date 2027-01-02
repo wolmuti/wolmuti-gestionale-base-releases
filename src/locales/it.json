@@ -577,5 +577,8 @@
   "importazione_annullata": "Importazione annullata: i carichi sono stati tolti dal magazzino.",
   "fattura_fornitore_causale": "Fattura {numero} - {fornitore}",
   "guida_importa": "Importa gli articoli dalle fatture ricevute",
-  "guida_importa_testo": "In Articoli premi «Importa da fatture» e scegli i file .xml o .xml.p7m dei fornitori. Controlla le righe proposte: il programma crea gli articoli, aggiorna i costi e carica il magazzino."
+  "guida_importa_testo": "In Articoli premi «Importa da fatture» e scegli i file .xml o .xml.p7m dei fornitori. Controlla le righe proposte: il programma crea gli articoli, aggiorna i costi e carica il magazzino.",
+  "forfettario_con_iva": "Forfettario con IVA in fattura",
+  "forfettario_con_iva_aiuto": "Dal 2027 chi supera 85.000 € di ricavi, fino a 100.000 €, può restare forfettario per le imposte sui redditi ma deve applicare l'IVA. Con questa scelta le righe nuove partono con l'IVA e la stampa riporta solo la dicitura sulla ritenuta. Nell'XML il regime resta RF19: per questo caso non abbiamo trovato indicazioni ufficiali, chiedi conferma al commercialista.",
+  "righe_senza_iva_da_controllare": "Ci sono righe senza IVA (N2.2): controlla se va applicata l'aliquota."
 }

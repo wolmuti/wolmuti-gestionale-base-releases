@@ -577,5 +577,8 @@
   "importazione_annullata": "Import undone: its entries have been removed from stock.",
   "fattura_fornitore_causale": "Invoice {numero} - {fornitore}",
   "guida_importa": "Import items from received invoices",
-  "guida_importa_testo": "In Items press “Import from invoices” and choose your suppliers' .xml or .xml.p7m files. Check the suggested lines: the program creates the items, updates the costs and adds the quantities to stock."
+  "guida_importa_testo": "In Items press “Import from invoices” and choose your suppliers' .xml or .xml.p7m files. Check the suggested lines: the program creates the items, updates the costs and adds the quantities to stock.",
+  "forfettario_con_iva": "Flat-rate scheme with VAT on invoices",
+  "forfettario_con_iva_aiuto": "From 2027, with revenue above €85,000 and up to €100,000 you can stay in the flat-rate scheme for income tax but must charge VAT. With this option new lines start with VAT and the printout only carries the wording on withholding tax. The XML keeps scheme RF19: we found no official guidance for this case, so check with your accountant.",
+  "righe_senza_iva_da_controllare": "Some lines have no VAT (N2.2): check whether a rate applies."
 }

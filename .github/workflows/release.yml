@@ -1,5 +1,5 @@
 # Crea gli installer BETA per Windows (x64, arm64), Linux (x64, arm64) e macOS (universal), ognuno anche in zip con istruzioni e licenze.
-# Avvio: tab "Actions" > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.5.0-beta.2).
+# Avvio: tab "Actions" > "Installer" > "Run workflow", oppure push di un tag v* (es. v0.5.0-beta.3).
 # I file vanno in una release in bozza, da pubblicare a mano. Nessuna firma del codice durante la beta.
 name: Installer
 
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag della release da creare in bozza (es. v0.5.0-beta.2); vuoto = v<versione del programma>"
+        description: "Tag della release da creare in bozza (es. v0.5.0-beta.3); vuoto = v<versione del programma>"
         required: false
         default: ""
   push:

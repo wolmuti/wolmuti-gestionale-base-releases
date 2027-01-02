@@ -251,7 +251,7 @@ Il programma prepara il file XML nel formato FatturaPA (FPR12) dell'Agenzia dell
 
 ## Casi particolari
 
-- **Regime forfettario:** righe senza IVA, natura N2.2 e dicitura di legge in stampa. Dal 2027, oltre 85.000 € di ricavi l'IVA può essere dovuta: chiedi al commercialista e cambia l'aliquota nelle righe.
+- **Regime forfettario:** righe senza IVA, natura N2.2 e dicitura di legge in stampa. Dal 2027, oltre 85.000 € di ricavi l'IVA può essere dovuta: chiedi al commercialista e, se serve, attiva {forfettario_con_iva} in {impostazioni}.
 - **Imposta di bollo di 2 €:** spunta la casella in fondo alla fattura. Il programma la consiglia quando le operazioni senza IVA superano 77,47 €.
 - **Clienti esteri:** il programma usa il codice destinatario XXXXXXX.
 - **Privati:** codice fiscale al posto della partita IVA e codice destinatario 0000000.

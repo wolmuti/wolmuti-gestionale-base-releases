@@ -577,5 +577,8 @@
   "importazione_annullata": "Importation annulée : les entrées ont été retirées du stock.",
   "fattura_fornitore_causale": "Facture {numero} - {fornitore}",
   "guida_importa": "Importe les articles depuis les factures reçues",
-  "guida_importa_testo": "Dans Articles, appuie sur « Importer depuis les factures » et choisis les fichiers .xml ou .xml.p7m des fournisseurs. Vérifie les lignes proposées : le programme crée les articles, met à jour les coûts et ajoute les quantités au stock."
+  "guida_importa_testo": "Dans Articles, appuie sur « Importer depuis les factures » et choisis les fichiers .xml ou .xml.p7m des fournisseurs. Vérifie les lignes proposées : le programme crée les articles, met à jour les coûts et ajoute les quantités au stock.",
+  "forfettario_con_iva": "Régime forfaitaire avec TVA sur les factures",
+  "forfettario_con_iva_aiuto": "Dès 2027, avec des recettes de plus de 85 000 € et jusqu'à 100 000 €, tu peux garder le régime forfaitaire pour l'impôt sur le revenu, mais tu dois appliquer la TVA. Avec cette option, les nouvelles lignes ont la TVA et l'impression ne contient que la mention sur la retenue à la source. Le XML garde le régime RF19 : nous n'avons pas trouvé d'indication officielle pour ce cas, demande confirmation à ton comptable.",
+  "righe_senza_iva_da_controllare": "Certaines lignes sont sans TVA (N2.2) : vérifie si un taux s'applique."
 }

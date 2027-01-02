@@ -577,5 +577,8 @@
   "importazione_annullata": "Importação anulada: as entradas foram retiradas do armazém.",
   "fattura_fornitore_causale": "Fatura {numero} - {fornitore}",
   "guida_importa": "Importa os artigos das faturas recebidas",
-  "guida_importa_testo": "Em Artigos prime «Importar de faturas» e escolhe os ficheiros .xml ou .xml.p7m dos fornecedores. Verifica as linhas propostas: o programa cria os artigos, atualiza os custos e carrega o armazém."
+  "guida_importa_testo": "Em Artigos prime «Importar de faturas» e escolhe os ficheiros .xml ou .xml.p7m dos fornecedores. Verifica as linhas propostas: o programa cria os artigos, atualiza os custos e carrega o armazém.",
+  "forfettario_con_iva": "Regime forfetário com IVA nas faturas",
+  "forfettario_con_iva_aiuto": "A partir de 2027, com receitas acima de 85 000 € e até 100 000 €, podes manter o regime forfetário para o imposto sobre o rendimento, mas tens de aplicar o IVA. Com esta opção, as novas linhas começam com IVA e a impressão inclui só a menção sobre a retenção na fonte. O XML mantém o regime RF19: não encontrámos indicações oficiais para este caso, confirma com o contabilista.",
+  "righe_senza_iva_da_controllare": "Há linhas sem IVA (N2.2): verifica se se aplica uma taxa."
 }
