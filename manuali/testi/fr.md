@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manuel d'utilisation
 descrizione: Le logiciel de gestion gratuit pour les petites entreprises italiennes : clients, stock, devis, bons de livraison, factures électroniques, échéances et sauvegardes.
 versione: Version
-data: Décembre 2026
+data: Janvier 2027
 indice: Sommaire
 file: Manuel-Wolmuti-Gestionale-Base
 ---
@@ -113,7 +113,7 @@ Avant de créer des documents, ouvre {impostazioni} et remplis {dati_aziendali}.
 
 1. Saisis la raison sociale ou, pour une entreprise individuelle, le prénom et le nom.
 2. Saisis le numéro de TVA et le code fiscal. S'ils sont faux, le champ devient rouge.
-3. Choisis le régime fiscal. Avec le régime forfaitaire (RF19), les nouvelles lignes sont créées sans TVA, avec la nature N2.2, et la mention légale figure à l'impression.
+3. Choisis le régime fiscal. Avec le régime forfaitaire (RF19), les nouvelles lignes sont créées sans TVA, avec la nature N2.2, et la mention légale figure à l'impression. Si tes recettes sont entre 85 000 et 100 000 € et que tu dois appliquer la TVA, active {forfettario_con_iva}.
 4. Complète l'adresse, l'inscription REA, les contacts, la PEC (e-mail certifié), l'IBAN et la banque. L'IBAN figure sur les factures payées par virement.
 5. Dans les notes de bas de page, tu peux écrire tes conditions de vente.
 6. Clique sur {salva_impostazioni}.
@@ -177,6 +177,26 @@ Choisis l'article, l'opération, la quantité, la date et le motif, puis clique 
 
 [[movimenti]] Les mouvements de stock
 
+## Importer depuis les factures reçues
+
+Si un fournisseur t'envoie une facture électronique, tu n'as pas à retaper les articles. Dans {articoli}, appuie sur {importa_da_fatture}.
+
+1. Appuie sur {scegli_le_fatture} et sélectionne les fichiers, même plusieurs à la fois. Les fichiers .xml et les fichiers signés .xml.p7m conviennent.
+2. Ouvre chaque facture avec {vedi_righe}. Pour chaque ligne, le programme propose un nouvel article ou celui que tu as déjà. Frais, remises et notes sont sur {non_importare}.
+3. Si besoin, change l'article, le code ou la quantité. Par exemple, pour 2 boîtes de 100 pièces écris 200 : le coût est recalculé.
+4. Choisis s'il faut ajouter les quantités au stock et mettre à jour les coûts. Pour les nouveaux articles, tu peux indiquer une marge pour le prix de vente.
+5. Appuie sur le bouton pour importer les factures.
+
+[[importa]] Les lignes d'une facture reçue, avant de les importer
+
+- Le prix de la facture va dans le **coût d'achat**, remises de ligne comprises. Les prix de vente que tu as déjà ne changent pas.
+- La même facture ne s'importe pas deux fois, même depuis un autre poste.
+- Le programme retient les articles que tu choisis et les propose pour la facture suivante du même fournisseur.
+- Avec {annulla_importazione}, tu retires du stock les entrées d'une facture. Les articles et les coûts restent.
+- Les avoirs ne s'importent pas : si tu as rendu la marchandise, enregistre une sortie dans {movimenti}.
+
+! Vérifie avant d'importer | Si tu as déjà ajouté à la main la marchandise d'une facture, décoche {carica_quantita}. Le programme lit les fichiers signés mais ne vérifie pas la signature.
+
 # Devis, bons de livraison, factures et avoirs
 
 Chaque type de document a sa liste. Tu peux choisir l'année, rechercher par client ou numéro et exporter en CSV.
@@ -231,7 +251,7 @@ Le programme prépare le fichier XML au format FatturaPA (FPR12) de l'administra
 
 ## Cas particuliers
 
-- **Régime forfaitaire :** lignes sans TVA, nature N2.2 et mention légale à l'impression. Dès 2027, au-delà de 85 000 € de recettes, la TVA peut être due : demande à ton comptable et change le taux dans les lignes.
+- **Régime forfaitaire :** lignes sans TVA, nature N2.2 et mention légale à l'impression. Dès 2027, au-delà de 85 000 € de recettes, la TVA peut être due : demande à ton comptable et, si besoin, active {forfettario_con_iva} dans {impostazioni}.
 - **Timbre fiscal de 2 € :** coche la case en bas de la facture. Le programme le conseille quand les opérations sans TVA dépassent 77,47 €.
 - **Clients étrangers :** le programme utilise le code destinataire XXXXXXX.
 - **Particuliers :** code fiscal à la place du numéro de TVA et code destinataire 0000000.

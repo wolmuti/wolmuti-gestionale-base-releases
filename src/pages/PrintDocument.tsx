@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { t, tIt } from "../i18n";
 import { useCompany } from "../company";
 import { ErrorBox, useLoad } from "../components/ui";
-import { MODALITA_PAGAMENTO_IT, TIPI_DOCUMENTO_IT, notaForfettario, riferimentoNatura } from "../lib/codes";
+import { MODALITA_PAGAMENTO_IT, TIPI_DOCUMENTO_IT, forfettarioConIva, notaForfettario, riferimentoNatura } from "../lib/codes";
 import { dataIt, euroIt, qtyIt } from "../lib/format";
 import { printWindow } from "../lib/native";
 import { getDocument, getParty } from "../lib/repo";
@@ -22,8 +22,9 @@ export default function PrintDocument() {
   const { d, p } = data;
   const tot = computeTotals(d.lines);
   const isDdt = d.tipo === "ddt";
-  // Con righe soggette a IVA (forfettari oltre la soglia di franchigia, dal 2027) la frase "senza IVA" sarebbe falsa.
-  const notaRegime = tot.iva ? "" : notaForfettario(c.regime_fiscale, d.data);
+  // Con l'IVA in fattura la frase "senza IVA" sarebbe falsa. Conta il documento: quelli già emessi senza IVA (N2.2) restano com'erano.
+  const conIva = tot.groups.some((g) => g.aliquota > 0) || (forfettarioConIva(c) && !tot.groups.some((g) => g.natura === "N2.2"));
+  const notaRegime = notaForfettario(c.regime_fiscale, d.data, conIva);
   const nomeAzienda = c.denominazione || `${c.nome} ${c.cognome}`;
 
   // Il documento stampato resta in italiano in tutte le lingue dell'interfaccia (documento fiscale italiano).

@@ -12,6 +12,8 @@ export interface Company {
   provincia: string;
   nazione: string;
   regime_fiscale: string;
+  /** Solo RF19: dal 2027 chi è tra 85.000 e 100.000 € resta forfettario per le imposte sui redditi, ma applica l'IVA. */
+  forfettario_con_iva: boolean;
   rea_ufficio: string;
   rea_numero: string;
   telefono: string;
@@ -27,7 +29,7 @@ export interface Company {
 
 export const EMPTY_COMPANY: Company = {
   denominazione: "", nome: "", cognome: "", piva: "", cf: "", indirizzo: "", cap: "", comune: "",
-  provincia: "", nazione: "IT", regime_fiscale: "RF01", rea_ufficio: "", rea_numero: "", telefono: "",
+  provincia: "", nazione: "IT", regime_fiscale: "RF01", forfettario_con_iva: false, rea_ufficio: "", rea_numero: "", telefono: "",
   email: "", pec: "", iban: "", banca: "", logo: "", colore: "#1c74bd", note_piede: "", progressivo_invio: 0,
 };
 

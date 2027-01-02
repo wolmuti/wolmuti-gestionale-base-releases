@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manuale d'uso
 descrizione: Il gestionale gratuito per micro e piccole imprese italiane: clienti, magazzino, preventivi, DDT, fatture elettroniche, scadenze e copie di sicurezza.
 versione: Versione
-data: Dicembre 2026
+data: Gennaio 2027
 indice: Indice
 file: Manuale-Wolmuti-Gestionale-Base
 ---
@@ -113,7 +113,7 @@ Prima di creare documenti apri {impostazioni} e compila {dati_aziendali}. Questi
 
 1. Scrivi la ragione sociale oppure, per una ditta individuale, nome e cognome.
 2. Scrivi partita IVA e codice fiscale. Se sono sbagliati il campo diventa rosso.
-3. Scegli il regime fiscale. Con il forfettario (RF19) le nuove righe nascono senza IVA, con natura N2.2, e la stampa riporta la dicitura di legge.
+3. Scegli il regime fiscale. Con il forfettario (RF19) le nuove righe nascono senza IVA, con natura N2.2, e la stampa riporta la dicitura di legge. Se sei tra 85.000 e 100.000 € di ricavi e devi applicare l'IVA, attiva {forfettario_con_iva}.
 4. Completa indirizzo, REA, contatti, PEC, IBAN e banca. L'IBAN compare sulle fatture pagate con bonifico.
 5. Nelle note a piè di pagina puoi scrivere le condizioni di vendita.
 6. Premi {salva_impostazioni}.
@@ -177,6 +177,26 @@ Scegli articolo, operazione, quantità, data e causale, poi premi {registra_movi
 
 [[movimenti]] I movimenti di magazzino
 
+## Importare dalle fatture ricevute
+
+Se un fornitore ti manda la fattura elettronica non devi riscrivere gli articoli. In {articoli} premi {importa_da_fatture}.
+
+1. Premi {scegli_le_fatture} e seleziona i file, anche molti insieme. Vanno bene i file .xml e quelli firmati .xml.p7m.
+2. Apri ogni fattura con {vedi_righe}. Per ogni riga il programma propone un nuovo articolo oppure quello che hai già. Spese, sconti e note sono su {non_importare}.
+3. Se serve cambia l'articolo, il codice o la quantità. Per esempio, per 2 confezioni da 100 pezzi scrivi 200: il costo si ricalcola.
+4. Scegli se caricare le quantità in magazzino e se aggiornare i costi. Per i nuovi articoli puoi indicare un ricarico per il prezzo di vendita.
+5. Premi il pulsante per importare le fatture.
+
+[[importa]] Le righe di una fattura ricevuta, prima di importarle
+
+- Il prezzo in fattura va nel **costo d'acquisto**, sconti di riga compresi. I prezzi di vendita che hai già non cambiano.
+- La stessa fattura non si importa due volte, neanche da un'altra postazione.
+- Il programma ricorda gli articoli che scegli e li propone alla fattura successiva dello stesso fornitore.
+- Con {annulla_importazione} togli i carichi di una fattura. Articoli e costi restano.
+- Le note di credito non si importano: se hai reso la merce registra uno scarico in {movimenti}.
+
+! Controlla prima di importare | Se hai già caricato a mano la merce di una fattura, togli la spunta da {carica_quantita}. Il programma legge i file firmati ma non verifica la firma.
+
 # Preventivi, DDT, fatture e note di credito
 
 Ogni tipo di documento ha il suo elenco. Puoi scegliere l'anno, cercare per cliente o numero ed esportare in CSV.
@@ -231,7 +251,7 @@ Il programma prepara il file XML nel formato FatturaPA (FPR12) dell'Agenzia dell
 
 ## Casi particolari
 
-- **Regime forfettario:** righe senza IVA, natura N2.2 e dicitura di legge in stampa. Dal 2027, oltre 85.000 € di ricavi l'IVA può essere dovuta: chiedi al commercialista e cambia l'aliquota nelle righe.
+- **Regime forfettario:** righe senza IVA, natura N2.2 e dicitura di legge in stampa. Dal 2027, oltre 85.000 € di ricavi l'IVA può essere dovuta: chiedi al commercialista e, se serve, attiva {forfettario_con_iva} in {impostazioni}.
 - **Imposta di bollo di 2 €:** spunta la casella in fondo alla fattura. Il programma la consiglia quando le operazioni senza IVA superano 77,47 €.
 - **Clienti esteri:** il programma usa il codice destinatario XXXXXXX.
 - **Privati:** codice fiscale al posto della partita IVA e codice destinatario 0000000.

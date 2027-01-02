@@ -24,8 +24,16 @@ export const REGIMI_FISCALI: Record<string, string> = {
   RF21: t("regime_forfettario_odv_e_aps_art"),
 };
 
-/** Regimi senza IVA in fattura: le righe nuove partono con natura N2.2. */
-export const REGIMI_FORFETTARI = ["RF02", "RF19", "RF21"];
+/** Regimi che di norma fatturano senza IVA. */
+const REGIMI_FORFETTARI = ["RF02", "RF19", "RF21"];
+
+/** Forfettario oltre il limite IVA di 85.000 € (L. 242/2026, art. 1, comma 30): fattura con IVA, senza ritenuta. */
+export const forfettarioConIva = (c: { regime_fiscale: string; forfettario_con_iva: boolean }) =>
+  c.regime_fiscale === "RF19" && c.forfettario_con_iva;
+
+/** Vero se le righe nuove partono senza IVA, con natura N2.2. */
+export const fatturaSenzaIva = (c: { regime_fiscale: string; forfettario_con_iva: boolean }) =>
+  REGIMI_FORFETTARI.includes(c.regime_fiscale) && !forfettarioConIva(c);
 
 /** Dal 1° gennaio 2027 il Testo unico IVA (D.Lgs. 10/2026) sostituisce il D.P.R. 633/1972. */
 export const DATA_TESTO_UNICO_IVA = "2027-01-01";
@@ -91,8 +99,16 @@ const NATURE_IT_2027: Record<string, string> = {
 export const riferimentoNatura = (natura: string, data: string): string =>
   (data >= DATA_TESTO_UNICO_IVA ? NATURE_IT_2027[natura] : undefined) ?? NATURE_IT[natura] ?? natura;
 
-/** Dicitura di legge stampata sui documenti dei regimi forfettari ("" se non prevista). */
-export function notaForfettario(regime: string, data: string): string {
+/**
+ * Dicitura di legge stampata sui documenti dei regimi forfettari ("" se non prevista).
+ * conIva: il documento applica l'IVA, quindi resta solo la parte sulle imposte sui redditi e sulla ritenuta.
+ */
+export function notaForfettario(regime: string, data: string, conIva = false): string {
+  if (conIva)
+    return regime === "RF19" && data >= DATA_TESTO_UNICO_IVA
+      ? "Operazione effettuata in regime forfetario ai fini delle imposte sui redditi, ai sensi degli artt. da 232 a 243 del D.Lgs. n. 117/2026. " +
+          "Reddito soggetto a imposta sostitutiva: importo non soggetto a ritenuta d'acconto (art. 235, comma 4)."
+      : "";
   if (regime === "RF21")
     return "Operazione effettuata in regime forfetario ai sensi dell'art. 86 del D.Lgs. n. 117/2017, senza applicazione dell'IVA.";
   if (regime !== "RF19") return "";

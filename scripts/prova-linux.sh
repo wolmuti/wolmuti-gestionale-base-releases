@@ -34,6 +34,7 @@ prova() { # versione precedente, percorso del pacchetto
 if [ "$(dpkg --print-architecture)" = amd64 ]; then
   prova 0.4.0-beta.4 v0.4.0-beta.4/GestionaleBase_0.4.0-beta.4_amd64.deb
   prova 0.4.0-beta.5 v0.4.0-beta.5/WolmutiGestionaleBase_0.4.0-beta.5_linux_x64.deb
+  prova 0.5.0-beta.1 v0.5.0-beta.1/WolmutiGestionaleBase_0.5.0-beta.1_linux_x64.deb
 else
   # Per ARM64 non ci sono versioni precedenti: installazione, avvio, disinstallazione.
   casa

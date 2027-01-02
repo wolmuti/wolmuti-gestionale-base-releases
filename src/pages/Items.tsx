@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { t } from "../i18n";
 import { ErrorBox, Field, Select, confirmAsk, errMsg, useLoad } from "../components/ui";
 import { ALIQUOTE_IVA, NATURE } from "../lib/codes";
@@ -9,6 +10,7 @@ import { addStockMove, deleteItem, listItems, listParties, saveItem } from "../l
 import { emptyItem, partyName, type Item } from "../lib/types";
 
 export default function Items() {
+  const nav = useNavigate();
   const [search, setSearch] = useState("");
   const [list, reload, loadErr] = useLoad(() => listItems(search), [search]);
   const [edit, setEdit] = useState<Item | null>(null);
@@ -33,6 +35,7 @@ export default function Items() {
         <input style={{ maxWidth: 320 }} aria-label={t("cerca_per_codice_o_descrizione")} placeholder={t("cerca_per_codice_o_descrizione")} value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="spacer" />
         <button onClick={exportCsv}>{t("esporta_csv")}</button>
+        <button onClick={() => nav("/articoli/importa")}>{t("importa_da_fatture")}</button>
         <button className="primary" onClick={() => setEdit(emptyItem())}>{t("nuovo_articolo")}</button>
       </div>
       <div className="table-wrap">

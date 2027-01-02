@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: User guide
 descrizione: Free management software for small Italian businesses: customers, stock, quotes, delivery notes, electronic invoices, due dates and backups.
 versione: Version
-data: December 2026
+data: January 2027
 indice: Contents
 file: User-Guide-Wolmuti-Gestionale-Base
 ---
@@ -113,7 +113,7 @@ Before creating documents, open {impostazioni} and fill in {dati_aziendali}. The
 
 1. Enter the company name or, for a sole trader, first and last name.
 2. Enter the VAT number and the tax code. If they are wrong, the field turns red.
-3. Choose the tax regime. With the flat-rate scheme (RF19), new lines are created without VAT, with nature N2.2, and the printout carries the wording required by law.
+3. Choose the tax regime. With the flat-rate scheme (RF19), new lines are created without VAT, with nature N2.2, and the printout carries the wording required by law. If your revenue is between €85,000 and €100,000 and you must charge VAT, turn on {forfettario_con_iva}.
 4. Complete the address, REA registration, contacts, PEC (certified email), IBAN and bank. The IBAN appears on invoices paid by bank transfer.
 5. You can write your terms of sale in the footer notes.
 6. Click {salva_impostazioni}.
@@ -177,6 +177,26 @@ Choose the item, operation, quantity, date and reason, then click {registra_movi
 
 [[movimenti]] Stock movements
 
+## Importing from received invoices
+
+If a supplier sends you an e-invoice you don't have to retype the items. In {articoli} press {importa_da_fatture}.
+
+1. Press {scegli_le_fatture} and select the files, as many as you like. Both .xml files and signed .xml.p7m files work.
+2. Open each invoice with {vedi_righe}. For each line the program suggests a new item or the one you already have. Charges, discounts and notes are set to {non_importare}.
+3. If needed, change the item, the code or the quantity. For example, for 2 packs of 100 pieces enter 200: the cost is recalculated.
+4. Choose whether to add the quantities to stock and update the costs. For new items you can set a markup for the sale price.
+5. Press the button to import the invoices.
+
+[[importa]] The lines of a received invoice, before importing them
+
+- The price on the invoice goes into the **purchase cost**, line discounts included. The sale prices you already have do not change.
+- The same invoice cannot be imported twice, not even from another workstation.
+- The program remembers the items you choose and suggests them for the same supplier's next invoice.
+- With {annulla_importazione} you remove an invoice's stock entries. Items and costs stay.
+- Credit notes are not imported: if you returned goods, record a stock removal in {movimenti}.
+
+! Check before importing | If you have already added an invoice's goods by hand, untick {carica_quantita}. The program reads signed files but does not verify the signature.
+
 # Quotes, delivery notes, invoices and credit notes
 
 Each type of document has its own list. You can choose the year, search by customer or number and export to CSV.
@@ -231,7 +251,7 @@ The program prepares the XML file in the FatturaPA format (FPR12) of the Italian
 
 ## Special cases
 
-- **Flat-rate scheme:** lines without VAT, nature N2.2 and the legal wording on the printout. From 2027, above €85,000 of revenue VAT may be due: ask your accountant and change the rate in the lines.
+- **Flat-rate scheme:** lines without VAT, nature N2.2 and the legal wording on the printout. From 2027, above €85,000 of revenue VAT may be due: ask your accountant and, if needed, turn on {forfettario_con_iva} in {impostazioni}.
 - **Stamp duty of €2:** tick the box at the bottom of the invoice. The program suggests it when transactions without VAT exceed €77.47.
 - **Foreign customers:** the program uses recipient code XXXXXXX.
 - **Private persons:** tax code instead of the VAT number and recipient code 0000000.

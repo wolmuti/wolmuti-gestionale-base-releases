@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manual de utilização
 descrizione: O programa de gestão gratuito para pequenas empresas italianas: clientes, stock, orçamentos, guias de transporte, faturas eletrónicas, vencimentos e cópias de segurança.
 versione: Versão
-data: Dezembro de 2026
+data: Janeiro de 2027
 indice: Índice
 file: Manual-Wolmuti-Gestionale-Base
 ---
@@ -113,7 +113,7 @@ Antes de criares documentos, abre {impostazioni} e preenche {dati_aziendali}. Es
 
 1. Escreve a designação social ou, para um empresário em nome individual, o nome e o apelido.
 2. Escreve o número de IVA e o código fiscal. Se estiverem errados, o campo fica vermelho.
-3. Escolhe o regime fiscal. Com o regime forfetário (RF19), as novas linhas são criadas sem IVA, com natureza N2.2, e a impressão inclui a menção legal.
+3. Escolhe o regime fiscal. Com o regime forfetário (RF19), as novas linhas são criadas sem IVA, com natureza N2.2, e a impressão inclui a menção legal. Se tens receitas entre 85 000 e 100 000 € e tens de aplicar o IVA, ativa {forfettario_con_iva}.
 4. Completa a morada, o registo REA, os contactos, a PEC (email certificado), o IBAN e o banco. O IBAN aparece nas faturas pagas por transferência.
 5. Nas notas de rodapé podes escrever as condições de venda.
 6. Clica em {salva_impostazioni}.
@@ -177,6 +177,26 @@ Escolhe o artigo, a operação, a quantidade, a data e o motivo e clica em {regi
 
 [[movimenti]] Os movimentos de stock
 
+## Importar das faturas recebidas
+
+Se um fornecedor te envia a fatura eletrónica, não precisas de reescrever os artigos. Em {articoli} prime {importa_da_fatture}.
+
+1. Prime {scegli_le_fatture} e seleciona os ficheiros, mesmo muitos de uma vez. Servem os ficheiros .xml e os assinados .xml.p7m.
+2. Abre cada fatura com {vedi_righe}. Para cada linha o programa propõe um novo artigo ou o que já tens. Despesas, descontos e notas ficam em {non_importare}.
+3. Se for preciso, muda o artigo, o código ou a quantidade. Por exemplo, para 2 embalagens de 100 peças escreve 200: o custo é recalculado.
+4. Escolhe se queres carregar as quantidades em armazém e atualizar os custos. Para os novos artigos podes indicar uma margem para o preço de venda.
+5. Prime o botão para importar as faturas.
+
+[[importa]] As linhas de uma fatura recebida, antes de as importar
+
+- O preço na fatura vai para o **custo de compra**, com os descontos de linha incluídos. Os preços de venda que já tens não mudam.
+- A mesma fatura não se importa duas vezes, nem a partir de outro posto.
+- O programa lembra-se dos artigos que escolhes e propõe-os na fatura seguinte do mesmo fornecedor.
+- Com {annulla_importazione} retiras as entradas de uma fatura. Artigos e custos ficam.
+- As notas de crédito não se importam: se devolveste a mercadoria, regista uma saída em {movimenti}.
+
+! Verifica antes de importar | Se já carregaste à mão a mercadoria de uma fatura, desmarca {carica_quantita}. O programa lê os ficheiros assinados, mas não verifica a assinatura.
+
 # Orçamentos, guias de transporte, faturas e notas de crédito
 
 Cada tipo de documento tem a sua lista. Podes escolher o ano, pesquisar por cliente ou número e exportar em CSV.
@@ -231,7 +251,7 @@ O programa prepara o ficheiro XML no formato FatturaPA (FPR12) da autoridade fis
 
 ## Casos especiais
 
-- **Regime forfetário:** linhas sem IVA, natureza N2.2 e menção legal na impressão. A partir de 2027, acima de 85 000 € de receitas, o IVA pode ser devido: pergunta ao contabilista e muda a taxa nas linhas.
+- **Regime forfetário:** linhas sem IVA, natureza N2.2 e menção legal na impressão. A partir de 2027, acima de 85 000 € de receitas, o IVA pode ser devido: pergunta ao contabilista e, se for preciso, ativa {forfettario_con_iva} em {impostazioni}.
 - **Imposto do selo de 2 €:** marca a caixa no fundo da fatura. O programa aconselha-o quando as operações sem IVA ultrapassam 77,47 €.
 - **Clientes estrangeiros:** o programa usa o código de destinatário XXXXXXX.
 - **Particulares:** código fiscal em vez do número de IVA e código de destinatário 0000000.

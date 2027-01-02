@@ -79,6 +79,15 @@ export default function Settings() {
           <Field label={t("codice_fiscale")} value={c.cf} onChange={set("cf")} invalid={!!c.cf && !isValidCodiceFiscale(c.cf)} />
           <Select className="span2" label={t("regime_fiscale")} value={c.regime_fiscale} onChange={set("regime_fiscale")}
             options={Object.fromEntries(Object.entries(REGIMI_FISCALI).map(([k, v]) => [k, `${k} - ${v}`]))} />
+          {c.regime_fiscale === "RF19" && (
+            <div className="span4">
+              <label className="check">
+                <input type="checkbox" checked={c.forfettario_con_iva} onChange={(e) => setC({ ...c, forfettario_con_iva: e.target.checked })} />
+                {t("forfettario_con_iva")}
+              </label>
+              <p className="muted" style={{ margin: "4px 0 0", fontSize: 12 }}>{t("forfettario_con_iva_aiuto")}</p>
+            </div>
+          )}
           <Field className="span2" label={t("indirizzo")} value={c.indirizzo} onChange={set("indirizzo")} />
           <Field label={t("cap")} value={c.cap} onChange={set("cap")} maxLength={5} />
           <Field label={t("comune")} value={c.comune} onChange={set("comune")} />

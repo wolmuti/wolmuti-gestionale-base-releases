@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manual de uso
 descrizione: El programa de gestión gratuito para pequeñas empresas italianas: clientes, almacén, presupuestos, albaranes, facturas electrónicas, vencimientos y copias de seguridad.
 versione: Versión
-data: Diciembre de 2026
+data: Enero de 2027
 indice: Índice
 file: Manual-Wolmuti-Gestionale-Base
 ---
@@ -113,7 +113,7 @@ Antes de crear documentos, abre {impostazioni} y rellena {dati_aziendali}. Estos
 
 1. Escribe la razón social o, si eres autónomo, el nombre y los apellidos.
 2. Escribe el número de IVA y el código fiscal. Si son incorrectos, el campo se pone rojo.
-3. Elige el régimen fiscal. Con el régimen a tanto alzado (RF19), las líneas nuevas se crean sin IVA, con naturaleza N2.2, y la impresión incluye la mención legal.
+3. Elige el régimen fiscal. Con el régimen a tanto alzado (RF19), las líneas nuevas se crean sin IVA, con naturaleza N2.2, y la impresión incluye la mención legal. Si tus ingresos están entre 85 000 y 100 000 € y debes aplicar el IVA, activa {forfettario_con_iva}.
 4. Completa la dirección, el registro REA, los contactos, la PEC (correo certificado), el IBAN y el banco. El IBAN aparece en las facturas pagadas por transferencia.
 5. En las notas a pie de página puedes escribir las condiciones de venta.
 6. Pulsa {salva_impostazioni}.
@@ -177,6 +177,26 @@ Elige el artículo, la operación, la cantidad, la fecha y el motivo, y pulsa {r
 
 [[movimenti]] Los movimientos de almacén
 
+## Importar desde las facturas recibidas
+
+Si un proveedor te envía la factura electrónica no tienes que volver a escribir los artículos. En {articoli} pulsa {importa_da_fatture}.
+
+1. Pulsa {scegli_le_fatture} y selecciona los archivos, incluso muchos a la vez. Sirven los archivos .xml y los firmados .xml.p7m.
+2. Abre cada factura con {vedi_righe}. Para cada línea el programa propone un artículo nuevo o el que ya tienes. Gastos, descuentos y notas quedan en {non_importare}.
+3. Si hace falta, cambia el artículo, el código o la cantidad. Por ejemplo, para 2 cajas de 100 piezas escribe 200: el coste se recalcula.
+4. Elige si quieres cargar las cantidades en el almacén y actualizar los costes. Para los artículos nuevos puedes indicar un recargo para el precio de venta.
+5. Pulsa el botón para importar las facturas.
+
+[[importa]] Las líneas de una factura recibida, antes de importarlas
+
+- El precio de la factura va al **coste de compra**, con los descuentos de línea incluidos. Los precios de venta que ya tienes no cambian.
+- La misma factura no se importa dos veces, ni siquiera desde otro puesto.
+- El programa recuerda los artículos que eliges y los propone en la siguiente factura del mismo proveedor.
+- Con {annulla_importazione} quitas las entradas de una factura. Los artículos y los costes se quedan.
+- Las notas de crédito no se importan: si has devuelto la mercancía registra una salida en {movimenti}.
+
+! Comprueba antes de importar | Si ya has cargado a mano la mercancía de una factura, desmarca {carica_quantita}. El programa lee los archivos firmados, pero no verifica la firma.
+
 # Presupuestos, albaranes, facturas y notas de crédito
 
 Cada tipo de documento tiene su lista. Puedes elegir el año, buscar por cliente o número y exportar en CSV.
@@ -231,7 +251,7 @@ El programa prepara el archivo XML en el formato FatturaPA (FPR12) de la agencia
 
 ## Casos especiales
 
-- **Régimen a tanto alzado:** líneas sin IVA, naturaleza N2.2 y mención legal en la impresión. Desde 2027, por encima de 85 000 € de ingresos puede haber que aplicar IVA: pregunta a tu asesor y cambia el tipo en las líneas.
+- **Régimen a tanto alzado:** líneas sin IVA, naturaleza N2.2 y mención legal en la impresión. Desde 2027, por encima de 85 000 € de ingresos puede haber que aplicar IVA: pregunta a tu asesor y, si hace falta, activa {forfettario_con_iva} en {impostazioni}.
 - **Impuesto de timbre de 2 €:** marca la casilla al final de la factura. El programa lo aconseja cuando las operaciones sin IVA superan los 77,47 €.
 - **Clientes extranjeros:** el programa usa el código de destinatario XXXXXXX.
 - **Particulares:** código fiscal en lugar del número de IVA y código de destinatario 0000000.

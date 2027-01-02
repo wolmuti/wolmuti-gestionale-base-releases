@@ -1,4 +1,36 @@
 {
+  "0.5.0-beta.3": {
+    "it": [
+      "Importa articoli, costi e quantità dalle fatture elettroniche dei fornitori (.xml e .p7m), anche molte insieme: Articoli › Importa da fatture.",
+      "La stessa fattura non carica il magazzino due volte e un'importazione si può annullare.",
+      "Nuova scelta «Forfettario con IVA in fattura» in Impostazioni › Dati aziendali, per chi è tra 85.000 e 100.000 € di ricavi: righe nuove con IVA e dicitura corretta in stampa.",
+      "Se lavori in rete, aggiorna insieme il server e tutte le postazioni."
+    ],
+    "en": [
+      "Import items, costs and quantities from your suppliers' e-invoices (.xml and .p7m), many at once: Items › Import from invoices.",
+      "The same invoice never adds stock twice, and an import can be undone.",
+      "New option \"Flat-rate scheme with VAT on invoices\" in Settings › Company details, for revenue between €85,000 and €100,000: new lines with VAT and the right wording on the printout.",
+      "If you work over a network, update the server and all workstations together."
+    ],
+    "fr": [
+      "Importe articles, coûts et quantités depuis les factures électroniques des fournisseurs (.xml et .p7m), même plusieurs à la fois : Articles › Importer depuis les factures.",
+      "La même facture n'ajoute jamais le stock deux fois et une importation peut être annulée.",
+      "Nouvelle option « Régime forfaitaire avec TVA sur les factures » dans Paramètres › Données de l'entreprise, pour des recettes entre 85 000 et 100 000 € : nouvelles lignes avec TVA et mention correcte à l'impression.",
+      "Si tu travailles en réseau, mets à jour ensemble le serveur et tous les postes."
+    ],
+    "pt": [
+      "Importa artigos, custos e quantidades das faturas eletrónicas dos fornecedores (.xml e .p7m), mesmo muitas de uma vez: Artigos › Importar de faturas.",
+      "A mesma fatura não carrega o armazém duas vezes e uma importação pode ser anulada.",
+      "Nova opção «Regime forfetário com IVA nas faturas» em Definições › Dados da empresa, para receitas entre 85 000 e 100 000 €: novas linhas com IVA e menção correta na impressão.",
+      "Se trabalhas em rede, atualiza ao mesmo tempo o servidor e todos os postos."
+    ],
+    "es": [
+      "Importa artículos, costes y cantidades desde las facturas electrónicas de los proveedores (.xml y .p7m), incluso muchas a la vez: Artículos › Importar desde facturas.",
+      "La misma factura no carga el almacén dos veces y una importación se puede anular.",
+      "Nueva opción «Régimen a tanto alzado con IVA en las facturas» en Ajustes › Datos de la empresa, para ingresos entre 85 000 y 100 000 €: líneas nuevas con IVA y mención correcta en la impresión.",
+      "Si trabajas en red, actualiza a la vez el servidor y todos los puestos."
+    ]
+  },
   "0.5.0-beta.1": {
     "it": [
       "Fattura elettronica 2027: dal 1° gennaio i documenti citano il nuovo Testo unico IVA; dall'11 gennaio c'è il regime RF21.",
