@@ -30,6 +30,7 @@ prova() { # versione precedente, percorso del pacchetto
 }
 prova 0.4.0-beta.4 v0.4.0-beta.4/GestionaleBase_0.4.0-beta.4_universal.app.tar.gz
 prova 0.4.0-beta.5 v0.4.0-beta.5/WolmutiGestionaleBase_0.4.0-beta.5_macos_universal.app.tar.gz
+prova 0.5.0-beta.1 v0.5.0-beta.1/WolmutiGestionaleBase_0.5.0-beta.1_macos_universal.app.tar.gz
 # Il .dmg mostra la licenza prima di aprirsi: qui si risponde sì.
 yes | PAGER=cat hdiutil attach out/*.dmg -nobrowse -readonly -mountpoint "$T/dmg" >/dev/null
 [ -d "$T/dmg/Wolmuti Gestionale Base.app" ]

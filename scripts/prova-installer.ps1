@@ -65,7 +65,8 @@ if ($env:SISTEMA -ne "windows_x64") {
 $base = "https://raw.githubusercontent.com/wolmuti/wolmuti-gestionale-base-releases/31d04ccb477c6d4367c412a026d14784cc68df3d"
 $precedenti = @(
   @{ v = "0.4.0-beta.4"; file = "GestionaleBase_0.4.0-beta.4_x64-setup.exe"; exe = $vecchio },
-  @{ v = "0.4.0-beta.5"; file = "WolmutiGestionaleBase_0.4.0-beta.5_windows_x64-setup.exe"; exe = $nuovo }
+  @{ v = "0.4.0-beta.5"; file = "WolmutiGestionaleBase_0.4.0-beta.5_windows_x64-setup.exe"; exe = $nuovo },
+  @{ v = "0.5.0-beta.1"; file = "WolmutiGestionaleBase_0.5.0-beta.1_windows_x64-setup.exe"; exe = $nuovo }
 )
 foreach ($p in $precedenti) { Invoke-WebRequest "$base/v$($p.v)/$($p.file)" -OutFile "vecchio-$($p.v).exe" }
 $env:HTTPS_PROXY = "http://127.0.0.1:9"
@@ -76,7 +77,7 @@ foreach ($p in $precedenti) {
   $prima = (Resolve-Path "vecchio-$($p.v).exe").Path
   $cliente = "Cliente della $($p.v)"
   # Ogni giro parte da un archivio vuoto: quello del giro prima si mette da parte.
-  if (Test-Path "$dati\gestionale.db") { Rename-Item $dati "Gestionale Base - prova precedente" }
+  if (Test-Path "$dati\gestionale.db") { Rename-Item $dati "Gestionale Base - prima della prova $($p.v)" }
   Installa $prima
   New-NetFirewallRule -DisplayName "Prova gestionale" -Direction Inbound -Action Allow -Program $p.exe | Out-Null
   [IO.File]::WriteAllText("$conf\config.json", '{"mode":"locale","port":8765,"telemetry":false,"eula_version":1,"last_version":"' + $p.v + '","install_stats":false,"lang":"en"}')
