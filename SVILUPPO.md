@@ -10,6 +10,7 @@ Gestionale desktop per micro imprese italiane, in versione **BETA** gratuita. Fu
 
 - **Anagrafiche** clienti e fornitori con controllo di partita IVA e codice fiscale, codice destinatario SDI e PEC.
 - **Articoli e magazzino**: prodotti e servizi, listino, aliquote IVA e nature, giacenze, scorta minima, carichi, scarichi e rettifiche d'inventario.
+- **Importazione dalle fatture ricevute** (`.xml` e `.xml.p7m`): articoli, costi e carichi di magazzino, con revisione prima di importare. Lettura in `src/lib/fatturaRicevuta.ts` e `src/lib/p7m.ts` (la firma non viene verificata), abbinamento e salvataggio in `src/lib/acquisti.ts`. La stessa fattura non entra due volte.
 - **Documenti**: preventivi, DDT, fatture e note di credito. Conversione preventivo → DDT → fattura e fattura → nota di credito; il magazzino viene aggiornato automaticamente (una sola volta).
 - **Fattura elettronica**: generazione dell'XML FatturaPA (formato FPR12) con controlli dei dati obbligatori, nome file conforme allo SDI, bollo virtuale, regime forfettario, clienti esteri, PEC. Stato dell'invio tracciato su ogni fattura.
 - **Stampa / PDF** dei documenti con logo, colori e dati aziendali (copia di cortesia).

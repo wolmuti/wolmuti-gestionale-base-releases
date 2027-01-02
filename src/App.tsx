@@ -10,6 +10,7 @@ import { LangSelect, Logo, SessionGate, useSession } from "./session";
 import Dashboard from "./pages/Dashboard";
 import Parties from "./pages/Parties";
 import Items from "./pages/Items";
+import ImportInvoices from "./pages/ImportInvoices";
 import Stock from "./pages/Stock";
 import Documents from "./pages/Documents";
 import DocumentEditor from "./pages/DocumentEditor";
@@ -136,6 +137,7 @@ function Main() {
                 <Route path="/clienti" element={<Parties tipo="cliente" />} />
                 <Route path="/fornitori" element={<Parties tipo="fornitore" />} />
                 <Route path="/articoli" element={<Items />} />
+                <Route path="/articoli/importa" element={<ImportInvoices />} />
                 <Route path="/movimenti" element={<Stock />} />
                 <Route path="/documenti/:tipo" element={<Documents />} />
                 <Route path="/documento/:tipo/:id" element={<DocumentEditor />} />

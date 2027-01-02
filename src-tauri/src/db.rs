@@ -15,6 +15,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_init.sql"),
     include_str!("../migrations/002_utenti.sql"),
     include_str!("../migrations/003_stati.sql"),
+    include_str!("../migrations/004_fatture_acquisto.sql"),
 ];
 
 #[derive(Serialize, Clone, Debug)]
@@ -272,17 +273,53 @@ mod tests {
         execute(&pool, "INSERT INTO items (codice, descrizione) VALUES ('A', 'Art')", &[]).await.unwrap();
         // Un passo che fallisce a metà non lascia tracce.
         let broken = "ALTER TABLE items ADD COLUMN prova TEXT; SELECT * FROM non_esiste;";
-        assert!(apply(&pool, 3, &["", "", "", broken]).await.is_err());
+        let last = MIGRATIONS.len();
+        let mut steps = MIGRATIONS.to_vec();
+        steps.push(broken);
+        assert!(apply(&pool, last, &steps).await.is_err());
         let v = select(&pool, "PRAGMA user_version", &[]).await.unwrap();
-        assert_eq!(v[0]["user_version"], 3);
+        assert_eq!(v[0]["user_version"], last);
         assert!(select(&pool, "SELECT prova FROM items", &[]).await.is_err());
-        // Archivio di una versione precedente: prima la copia, poi la nuova struttura.
-        execute(&pool, "PRAGMA user_version = 2", &[]).await.unwrap();
-        migrate(&pool, Some(&dir)).await.unwrap();
-        let copy = SqlitePool::connect(&format!("sqlite://{}", dir.join("backup/prima-della-struttura-3.db").display())).await.unwrap();
+    }
+
+    /// Archivio della 0.5.0-beta.1 (struttura 3): prima la copia, poi la nuova struttura, con i dati al loro posto.
+    #[tokio::test]
+    async fn upgrade_from_previous_version() {
+        let dir = std::env::temp_dir().join(format!("gb-agg-{}", rand::random::<u32>()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join(DB_FILE);
+        let old = SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect_with(SqliteConnectOptions::new().filename(&file).create_if_missing(true).foreign_keys(true))
+            .await
+            .unwrap();
+        apply(&old, 0, &MIGRATIONS[..3]).await.unwrap();
+        execute(&old, "INSERT INTO items (codice, descrizione) VALUES ('A', 'Art')", &[]).await.unwrap();
+        execute(&old, "INSERT INTO stock_moves (item_id, data, quantita) VALUES (1, '2026-01-01', 5)", &[]).await.unwrap();
+        old.close().await;
+        let pool = open(&file).await.unwrap();
+        let last = MIGRATIONS.len();
+        let copy = SqlitePool::connect(&format!("sqlite://{}", dir.join(format!("backup/prima-della-struttura-{last}.db")).display())).await.unwrap();
         assert_eq!(select(&copy, "SELECT codice FROM items", &[]).await.unwrap()[0]["codice"], "A");
-        assert_eq!(select(&copy, "PRAGMA user_version", &[]).await.unwrap()[0]["user_version"], 2);
-        assert_eq!(select(&pool, "PRAGMA user_version", &[]).await.unwrap()[0]["user_version"], 3);
+        assert_eq!(select(&copy, "PRAGMA user_version", &[]).await.unwrap()[0]["user_version"], 3);
+        assert_eq!(select(&pool, "PRAGMA user_version", &[]).await.unwrap()[0]["user_version"], last);
+        assert_eq!(select(&pool, "SELECT SUM(quantita) AS q FROM stock_moves", &[]).await.unwrap()[0]["q"], 5.0);
+
+        // Fattura ricevuta: un'istruzione crea fattura e carichi; ripeterla non carica due volte; eliminarla li toglie.
+        let add = "INSERT INTO fatture_acquisto (chiave, numero, data, causale, righe) VALUES (?, ?, ?, ?, ?) ON CONFLICT(chiave) DO NOTHING";
+        guard_sql(add, Access::Write, false).unwrap();
+        let righe = r#"[{"item_id":1,"quantita":10,"costo":2,"carica":1},{"item_id":1,"quantita":3,"costo":2,"carica":0}]"#;
+        let args = ["IT1|7|2026-12-01", "7", "2026-12-01", "Fattura 7", righe].map(Value::from);
+        assert_eq!(execute(&pool, add, &args).await.unwrap().rows_affected, 1);
+        assert_eq!(execute(&pool, add, &args).await.unwrap().rows_affected, 0);
+        let q = "SELECT SUM(quantita) AS q FROM stock_moves";
+        assert_eq!(select(&pool, q, &[]).await.unwrap()[0]["q"], 15.0);
+        // Una riga sbagliata annulla tutto: niente fattura senza carichi.
+        let bad = ["IT1|8|2026-12-01", "8", "2026-12-01", "", r#"[{"item_id":1,"quantita":1,"carica":1},{"item_id":99,"quantita":1,"carica":1}]"#].map(Value::from);
+        assert!(execute(&pool, add, &bad).await.is_err());
+        assert_eq!(select(&pool, q, &[]).await.unwrap()[0]["q"], 15.0);
+        execute(&pool, "DELETE FROM fatture_acquisto WHERE numero = '7'", &[]).await.unwrap();
+        assert_eq!(select(&pool, q, &[]).await.unwrap()[0]["q"], 5.0);
     }
 
     #[tokio::test]
@@ -301,6 +338,6 @@ mod tests {
         assert_eq!(rows[0]["fornitore_id"], Value::Null);
         assert_eq!(rows[0]["n"], 1);
         let v = select(&pool, "PRAGMA user_version", &[]).await.unwrap();
-        assert_eq!(v[0]["user_version"], 3);
+        assert_eq!(v[0]["user_version"], MIGRATIONS.len());
     }
 }

@@ -4,7 +4,7 @@ import { getDb } from "./db";
 import { today } from "./format";
 import { saveTextFile } from "./native";
 
-export const TABELLE = ["settings", "parties", "items", "documents", "document_lines", "stock_moves", "payments"] as const;
+export const TABELLE = ["settings", "parties", "items", "documents", "document_lines", "stock_moves", "payments", "fatture_acquisto", "articoli_fornitore"] as const;
 
 export async function collectAll(): Promise<Record<string, unknown[]>> {
   const db = await getDb();

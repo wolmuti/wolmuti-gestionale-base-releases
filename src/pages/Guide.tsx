@@ -7,6 +7,7 @@ import { paginaProgramma, t, type Key } from "../i18n";
 const PASSI: [Key, Key][] = [
   ["guida_azienda", "guida_azienda_testo"],
   ["guida_anagrafiche", "guida_anagrafiche_testo"],
+  ["guida_importa", "guida_importa_testo"],
   ["guida_documenti", "guida_documenti_testo"],
   ["guida_xml", "guida_xml_testo"],
   ["guida_scadenze", "guida_scadenze_testo"],

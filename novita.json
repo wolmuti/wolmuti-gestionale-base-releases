@@ -1,4 +1,31 @@
 {
+  "0.5.0-beta.2": {
+    "it": [
+      "Importa articoli, costi e quantità dalle fatture elettroniche dei fornitori (.xml e .p7m), anche molte insieme: Articoli › Importa da fatture.",
+      "La stessa fattura non carica il magazzino due volte e un'importazione si può annullare.",
+      "Se lavori in rete, aggiorna insieme il server e tutte le postazioni."
+    ],
+    "en": [
+      "Import items, costs and quantities from your suppliers' e-invoices (.xml and .p7m), many at once: Items › Import from invoices.",
+      "The same invoice never adds stock twice, and an import can be undone.",
+      "If you work over a network, update the server and all workstations together."
+    ],
+    "fr": [
+      "Importe articles, coûts et quantités depuis les factures électroniques des fournisseurs (.xml et .p7m), même plusieurs à la fois : Articles › Importer depuis les factures.",
+      "La même facture n'ajoute jamais le stock deux fois et une importation peut être annulée.",
+      "Si tu travailles en réseau, mets à jour ensemble le serveur et tous les postes."
+    ],
+    "pt": [
+      "Importa artigos, custos e quantidades das faturas eletrónicas dos fornecedores (.xml e .p7m), mesmo muitas de uma vez: Artigos › Importar de faturas.",
+      "A mesma fatura não carrega o armazém duas vezes e uma importação pode ser anulada.",
+      "Se trabalhas em rede, atualiza ao mesmo tempo o servidor e todos os postos."
+    ],
+    "es": [
+      "Importa artículos, costes y cantidades desde las facturas electrónicas de los proveedores (.xml y .p7m), incluso muchas a la vez: Artículos › Importar desde facturas.",
+      "La misma factura no carga el almacén dos veces y una importación se puede anular.",
+      "Si trabajas en red, actualiza a la vez el servidor y todos los puestos."
+    ]
+  },
   "0.5.0-beta.1": {
     "it": [
       "Fattura elettronica 2027: dal 1° gennaio i documenti citano il nuovo Testo unico IVA; dall'11 gennaio c'è il regime RF21.",

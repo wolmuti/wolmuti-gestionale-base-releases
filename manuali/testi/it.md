@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manuale d'uso
 descrizione: Il gestionale gratuito per micro e piccole imprese italiane: clienti, magazzino, preventivi, DDT, fatture elettroniche, scadenze e copie di sicurezza.
 versione: Versione
-data: Dicembre 2026
+data: Gennaio 2027
 indice: Indice
 file: Manuale-Wolmuti-Gestionale-Base
 ---
@@ -176,6 +176,26 @@ DDT e fatture scaricano il magazzino da soli. In {movimenti} registri tutto il r
 Scegli articolo, operazione, quantità, data e causale, poi premi {registra_movimento}. I movimenti creati da un documento cambiano solo modificando o eliminando il documento.
 
 [[movimenti]] I movimenti di magazzino
+
+## Importare dalle fatture ricevute
+
+Se un fornitore ti manda la fattura elettronica non devi riscrivere gli articoli. In {articoli} premi {importa_da_fatture}.
+
+1. Premi {scegli_le_fatture} e seleziona i file, anche molti insieme. Vanno bene i file .xml e quelli firmati .xml.p7m.
+2. Apri ogni fattura con {vedi_righe}. Per ogni riga il programma propone un nuovo articolo oppure quello che hai già. Spese, sconti e note sono su {non_importare}.
+3. Se serve cambia l'articolo, il codice o la quantità. Per esempio, per 2 confezioni da 100 pezzi scrivi 200: il costo si ricalcola.
+4. Scegli se caricare le quantità in magazzino e se aggiornare i costi. Per i nuovi articoli puoi indicare un ricarico per il prezzo di vendita.
+5. Premi il pulsante per importare le fatture.
+
+[[importa]] Le righe di una fattura ricevuta, prima di importarle
+
+- Il prezzo in fattura va nel **costo d'acquisto**, sconti di riga compresi. I prezzi di vendita che hai già non cambiano.
+- La stessa fattura non si importa due volte, neanche da un'altra postazione.
+- Il programma ricorda gli articoli che scegli e li propone alla fattura successiva dello stesso fornitore.
+- Con {annulla_importazione} togli i carichi di una fattura. Articoli e costi restano.
+- Le note di credito non si importano: se hai reso la merce registra uno scarico in {movimenti}.
+
+! Controlla prima di importare | Se hai già caricato a mano la merce di una fattura, togli la spunta da {carica_quantita}. Il programma legge i file firmati ma non verifica la firma.
 
 # Preventivi, DDT, fatture e note di credito
 

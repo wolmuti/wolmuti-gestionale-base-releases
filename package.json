@@ -1,7 +1,7 @@
 {
   "name": "gestionale-base",
   "private": true,
-  "version": "0.5.0-beta.1",
+  "version": "0.5.0-beta.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,6 +29,7 @@
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^6.0.2",
+    "@xmldom/xmldom": "^0.9.12",
     "better-sqlite3": "^13.2.0",
     "typescript": "~6.0.3",
     "vite": "^8.0.16",

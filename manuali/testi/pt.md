@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manual de utilização
 descrizione: O programa de gestão gratuito para pequenas empresas italianas: clientes, stock, orçamentos, guias de transporte, faturas eletrónicas, vencimentos e cópias de segurança.
 versione: Versão
-data: Dezembro de 2026
+data: Janeiro de 2027
 indice: Índice
 file: Manual-Wolmuti-Gestionale-Base
 ---
@@ -176,6 +176,26 @@ As guias de transporte e as faturas reduzem o stock automaticamente. Em {movimen
 Escolhe o artigo, a operação, a quantidade, a data e o motivo e clica em {registra_movimento}. Os movimentos criados por um documento só mudam se alterares ou eliminares o documento.
 
 [[movimenti]] Os movimentos de stock
+
+## Importar das faturas recebidas
+
+Se um fornecedor te envia a fatura eletrónica, não precisas de reescrever os artigos. Em {articoli} prime {importa_da_fatture}.
+
+1. Prime {scegli_le_fatture} e seleciona os ficheiros, mesmo muitos de uma vez. Servem os ficheiros .xml e os assinados .xml.p7m.
+2. Abre cada fatura com {vedi_righe}. Para cada linha o programa propõe um novo artigo ou o que já tens. Despesas, descontos e notas ficam em {non_importare}.
+3. Se for preciso, muda o artigo, o código ou a quantidade. Por exemplo, para 2 embalagens de 100 peças escreve 200: o custo é recalculado.
+4. Escolhe se queres carregar as quantidades em armazém e atualizar os custos. Para os novos artigos podes indicar uma margem para o preço de venda.
+5. Prime o botão para importar as faturas.
+
+[[importa]] As linhas de uma fatura recebida, antes de as importar
+
+- O preço na fatura vai para o **custo de compra**, com os descontos de linha incluídos. Os preços de venda que já tens não mudam.
+- A mesma fatura não se importa duas vezes, nem a partir de outro posto.
+- O programa lembra-se dos artigos que escolhes e propõe-os na fatura seguinte do mesmo fornecedor.
+- Com {annulla_importazione} retiras as entradas de uma fatura. Artigos e custos ficam.
+- As notas de crédito não se importam: se devolveste a mercadoria, regista uma saída em {movimenti}.
+
+! Verifica antes de importar | Se já carregaste à mão a mercadoria de uma fatura, desmarca {carica_quantita}. O programa lê os ficheiros assinados, mas não verifica a assinatura.
 
 # Orçamentos, guias de transporte, faturas e notas de crédito
 

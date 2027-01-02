@@ -41,6 +41,7 @@ async function avvia(db, stato) {
   };
   const browser = await chromium.launch({ args: [`--lang=${LOCALE}`], env: { ...process.env, LANGUAGE: LOCALE.replace("-", "_") } });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 802 }, deviceScaleFactor: 1.5, locale: LOCALE, timezoneId: "Europe/Rome", colorScheme: "light" });
+  await ctx.clock.setFixedTime(new Date("2026-12-30T09:00:00Z")); // i dati di esempio sono del 2026
   await ctx.exposeFunction("__ponte", async (cmd, json) => {
     try { return JSON.stringify({ ok: (await comandi[cmd]?.(JSON.parse(json))) ?? null }); } catch (e) { return JSON.stringify({ err: String(e) }); }
   });
@@ -106,6 +107,21 @@ await p.locator(riga("Studio Bianchi")).click(); await attesa(p); await scatta("
 await vai("/articoli"); await scatta("articoli", "items", { [riga("Tavolo in rovere")]: "item" });
 await p.locator(riga("Tavolo in rovere")).click(); await attesa(p); await scatta("articolo", "item", { [bottone("salva")]: "items" });
 await vai("/movimenti"); await scatta("movimenti", "stock");
+// Importazione: due fatture inventate dei fornitori di esempio.
+const ricevuta = (piva, nome, numero, data, righe) => ({ name: `IT${piva}_${numero.replace(/\W/g, "")}.xml`, mimeType: "text/xml", buffer: Buffer.from(
+  `<?xml version="1.0" encoding="UTF-8"?><p:FatturaElettronica versione="FPR12" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2"><FatturaElettronicaHeader><CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>${piva}</IdCodice></IdFiscaleIVA><Anagrafica><Denominazione>${nome}</Denominazione></Anagrafica></DatiAnagrafici><Sede><Comune>Trento</Comune><Nazione>IT</Nazione></Sede></CedentePrestatore><CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>${JSON.parse(sq.prepare("SELECT value FROM settings WHERE key='company'").get().value).piva}</IdCodice></IdFiscaleIVA></DatiAnagrafici></CessionarioCommittente></FatturaElettronicaHeader><FatturaElettronicaBody><DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>${data}</Data><Numero>${numero}</Numero></DatiGeneraliDocumento></DatiGenerali><DatiBeniServizi>${righe.map(([c, d, q, um, tot]) => `<DettaglioLinee>${c && `<CodiceArticolo><CodiceTipo>INTERNO</CodiceTipo><CodiceValore>${c}</CodiceValore></CodiceArticolo>`}<Descrizione>${d}</Descrizione>${q && `<Quantita>${q}</Quantita><UnitaMisura>${um}</UnitaMisura>`}<PrezzoUnitario>${tot}</PrezzoUnitario><PrezzoTotale>${tot}</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>`).join("")}</DatiBeniServizi></FatturaElettronicaBody></p:FatturaElettronica>`) });
+const fornitore = (nome) => sq.prepare("SELECT piva, denominazione FROM parties WHERE denominazione LIKE ?").get(`${nome}%`);
+const [legnami, ferramenta] = [fornitore("Legnami"), fornitore("Ferramenta")];
+await vai("/articoli/importa");
+await p.locator('[data-prova="fatture"]').setInputFiles([
+  ricevuta(legnami.piva, legnami.denominazione, "131/2026", "2026-12-14", [["", "Tavolo in rovere 180x90", "4.00", "PZ", "2120.00"], ["PAN-ROV", "Panca in rovere 160 cm", "6.00", "PZ", "1260.00"], ["", "Trasporto", "", "", "60.00"]]),
+  ricevuta(ferramenta.piva, ferramenta.denominazione, "842", "2026-12-18", [["V6-100", "Viti M6 in scatola da 100", "10.00", "CF", "95.00"]]),
+]);
+await attesa(p); await scatta("importa");
+await p.getByRole("button", { name: t("importa_fatture").replace("{n}", "2"), exact: true }).click(); await attesa(p);
+if (sq.prepare("SELECT COUNT(*) n FROM stock_moves WHERE fattura_acquisto_id IS NOT NULL").get().n !== 3) throw new Error("importazione non riuscita");
+if (process.env.PROVA) await p.screenshot({ path: `${OUT}/importa-fatto.png` });
+sq.prepare("DELETE FROM fatture_acquisto").run(); // le altre schermate restano come prima
 const documento = (tipo, extra) => sq.prepare(`SELECT id FROM documents WHERE tipo=? ${extra}`).get(tipo).id;
 const fattura = documento("fattura", "AND numero=19");
 await vai(`/documento/preventivo/${documento("preventivo", "ORDER BY id LIMIT 1")}`); await scatta("preventivo", "quote", { [bottone("crea_fattura")]: "invoice" });

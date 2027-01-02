@@ -4,7 +4,7 @@ titolo: Wolmuti Gestionale Base
 sottotitolo: Manual de uso
 descrizione: El programa de gestión gratuito para pequeñas empresas italianas: clientes, almacén, presupuestos, albaranes, facturas electrónicas, vencimientos y copias de seguridad.
 versione: Versión
-data: Diciembre de 2026
+data: Enero de 2027
 indice: Índice
 file: Manual-Wolmuti-Gestionale-Base
 ---
@@ -176,6 +176,26 @@ Los albaranes y las facturas descuentan las existencias automáticamente. En {mo
 Elige el artículo, la operación, la cantidad, la fecha y el motivo, y pulsa {registra_movimento}. Los movimientos creados por un documento solo cambian si modificas o eliminas el documento.
 
 [[movimenti]] Los movimientos de almacén
+
+## Importar desde las facturas recibidas
+
+Si un proveedor te envía la factura electrónica no tienes que volver a escribir los artículos. En {articoli} pulsa {importa_da_fatture}.
+
+1. Pulsa {scegli_le_fatture} y selecciona los archivos, incluso muchos a la vez. Sirven los archivos .xml y los firmados .xml.p7m.
+2. Abre cada factura con {vedi_righe}. Para cada línea el programa propone un artículo nuevo o el que ya tienes. Gastos, descuentos y notas quedan en {non_importare}.
+3. Si hace falta, cambia el artículo, el código o la cantidad. Por ejemplo, para 2 cajas de 100 piezas escribe 200: el coste se recalcula.
+4. Elige si quieres cargar las cantidades en el almacén y actualizar los costes. Para los artículos nuevos puedes indicar un recargo para el precio de venta.
+5. Pulsa el botón para importar las facturas.
+
+[[importa]] Las líneas de una factura recibida, antes de importarlas
+
+- El precio de la factura va al **coste de compra**, con los descuentos de línea incluidos. Los precios de venta que ya tienes no cambian.
+- La misma factura no se importa dos veces, ni siquiera desde otro puesto.
+- El programa recuerda los artículos que eliges y los propone en la siguiente factura del mismo proveedor.
+- Con {annulla_importazione} quitas las entradas de una factura. Los artículos y los costes se quedan.
+- Las notas de crédito no se importan: si has devuelto la mercancía registra una salida en {movimenti}.
+
+! Comprueba antes de importar | Si ya has cargado a mano la mercancía de una factura, desmarca {carica_quantita}. El programa lee los archivos firmados, pero no verifica la firma.
 
 # Presupuestos, albaranes, facturas y notas de crédito
 
