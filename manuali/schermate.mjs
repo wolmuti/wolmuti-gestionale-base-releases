@@ -104,7 +104,7 @@ const bottone = (k) => `main button:has-text("${t(k)}")`;
 await scatta("inizio", "dash");
 await vai("/clienti"); await scatta("clienti", "cust", { [riga("Studio Bianchi")]: "card" });
 await p.locator(riga("Studio Bianchi")).click(); await attesa(p); await scatta("cliente", "card", { [bottone("salva")]: "cust" });
-await vai("/articoli"); await scatta("articoli", "items", { [riga("Tavolo in rovere")]: "item" });
+await vai("/articoli"); await scatta("articoli", "items", { [riga("Tavolo in rovere")]: "item", [bottone("importa_da_fatture")]: "imp" });
 await p.locator(riga("Tavolo in rovere")).click(); await attesa(p); await scatta("articolo", "item", { [bottone("salva")]: "items" });
 await vai("/movimenti"); await scatta("movimenti", "stock");
 // Importazione: due fatture inventate dei fornitori di esempio.
@@ -117,7 +117,7 @@ await p.locator('[data-prova="fatture"]').setInputFiles([
   ricevuta(legnami.piva, legnami.denominazione, "131/2026", "2026-12-14", [["", "Tavolo in rovere 180x90", "4.00", "PZ", "2120.00"], ["PAN-ROV", "Panca in rovere 160 cm", "6.00", "PZ", "1260.00"], ["", "Trasporto", "", "", "60.00"]]),
   ricevuta(ferramenta.piva, ferramenta.denominazione, "842", "2026-12-18", [["V6-100", "Viti M6 in scatola da 100", "10.00", "CF", "95.00"]]),
 ]);
-await attesa(p); await scatta("importa");
+await attesa(p); await scatta("importa", "imp", { [bottone("articoli")]: "items" });
 await p.getByRole("button", { name: t("importa_fatture").replace("{n}", "2"), exact: true }).click(); await attesa(p);
 if (sq.prepare("SELECT COUNT(*) n FROM stock_moves WHERE fattura_acquisto_id IS NOT NULL").get().n !== 3) throw new Error("importazione non riuscita");
 if (process.env.PROVA) await p.screenshot({ path: `${OUT}/importa-fatto.png` });
@@ -142,7 +142,7 @@ await p.setViewportSize({ width: 1280, height: 1900 });
 await vai(`/stampa/${fattura}`);
 await p.locator(".print-page").screenshot({ path: `${OUT}/stampa.png` });
 const b = await p.locator(".print-page").boundingBox();
-demo.splice(9, 0, { k: "pdf", file: "stampa", w: 1191, h: Math.round((1191 * b.height) / b.width), s: [[1.7, 1.2, 96.6, 97, "invoice"]] });
+demo.splice(10, 0, { k: "pdf", file: "stampa", w: 1191, h: Math.round((1191 * b.height) / b.width), s: [[1.7, 1.2, 96.6, 97, "invoice"]] });
 writeFileSync(`${OUT}/demo.json`, JSON.stringify(demo));
 await browser.close();
 console.log(LINGUA, "schermate pronte:", demo.length, "nella demo");

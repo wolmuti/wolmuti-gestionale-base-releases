@@ -76,6 +76,10 @@
    "guide": [
     "Guida e video",
     "Una guida rapida che funziona anche senza Internet."
+   ],
+   "imp": [
+    "Importa dalle fatture",
+    "Scegli le fatture elettroniche dei fornitori: articoli, quantità e costi arrivano già compilati."
    ]
   }
  },
@@ -156,6 +160,10 @@
    "guide": [
     "Guide and videos",
     "A quick guide that works even without the Internet."
+   ],
+   "imp": [
+    "Import from invoices",
+    "Choose your suppliers’ e-invoices: items, quantities and costs arrive already filled in."
    ]
   }
  },
@@ -236,6 +244,10 @@
    "guide": [
     "Guide et vidéos",
     "Un guide rapide qui fonctionne même sans Internet."
+   ],
+   "imp": [
+    "Importer depuis les factures",
+    "Choisis les factures électroniques des fournisseurs : articles, quantités et coûts sont déjà remplis."
    ]
   }
  },
@@ -316,6 +328,10 @@
    "guide": [
     "Guia e vídeos",
     "Um guia rápido que funciona mesmo sem Internet."
+   ],
+   "imp": [
+    "Importar de faturas",
+    "Escolhe as faturas eletrónicas dos fornecedores: artigos, quantidades e custos já vêm preenchidos."
    ]
   }
  },
@@ -396,6 +412,10 @@
    "guide": [
     "Guía y vídeos",
     "Una guía rápida que funciona incluso sin Internet."
+   ],
+   "imp": [
+    "Importar desde facturas",
+    "Elige las facturas electrónicas de los proveedores: artículos, cantidades y costes llegan ya rellenados."
    ]
   }
  }
