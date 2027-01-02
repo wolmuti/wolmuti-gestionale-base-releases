@@ -113,7 +113,7 @@ Antes de criares documentos, abre {impostazioni} e preenche {dati_aziendali}. Es
 
 1. Escreve a designação social ou, para um empresário em nome individual, o nome e o apelido.
 2. Escreve o número de IVA e o código fiscal. Se estiverem errados, o campo fica vermelho.
-3. Escolhe o regime fiscal. Com o regime forfetário (RF19), as novas linhas são criadas sem IVA, com natureza N2.2, e a impressão inclui a menção legal.
+3. Escolhe o regime fiscal. Com o regime forfetário (RF19), as novas linhas são criadas sem IVA, com natureza N2.2, e a impressão inclui a menção legal. Se tens receitas entre 85 000 e 100 000 € e tens de aplicar o IVA, ativa {forfettario_con_iva}.
 4. Completa a morada, o registo REA, os contactos, a PEC (email certificado), o IBAN e o banco. O IBAN aparece nas faturas pagas por transferência.
 5. Nas notas de rodapé podes escrever as condições de venda.
 6. Clica em {salva_impostazioni}.

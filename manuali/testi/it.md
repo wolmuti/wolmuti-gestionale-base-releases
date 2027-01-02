@@ -113,7 +113,7 @@ Prima di creare documenti apri {impostazioni} e compila {dati_aziendali}. Questi
 
 1. Scrivi la ragione sociale oppure, per una ditta individuale, nome e cognome.
 2. Scrivi partita IVA e codice fiscale. Se sono sbagliati il campo diventa rosso.
-3. Scegli il regime fiscale. Con il forfettario (RF19) le nuove righe nascono senza IVA, con natura N2.2, e la stampa riporta la dicitura di legge.
+3. Scegli il regime fiscale. Con il forfettario (RF19) le nuove righe nascono senza IVA, con natura N2.2, e la stampa riporta la dicitura di legge. Se sei tra 85.000 e 100.000 € di ricavi e devi applicare l'IVA, attiva {forfettario_con_iva}.
 4. Completa indirizzo, REA, contatti, PEC, IBAN e banca. L'IBAN compare sulle fatture pagate con bonifico.
 5. Nelle note a piè di pagina puoi scrivere le condizioni di vendita.
 6. Premi {salva_impostazioni}.

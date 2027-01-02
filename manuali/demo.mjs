@@ -12,10 +12,10 @@ const dati = {};
 for (const g of Object.keys(NOMI)) {
   const schermate = JSON.parse(readFileSync(`manuali/out/${g}/demo.json`, "utf8"));
   dati[g] = {
-    u: "demo-gb-0.5.2-", g, l: testi[g].l,
+    u: "demo-gb-0.5.3-", g, l: testi[g].l,
     s: schermate.map(({ k, file, w, h, s }) => {
       if (!testi[g].s[k]) throw new Error(`manca il testo ${g}/${k}`);
-      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", `manuali/out/${g}/${file}.png`, "-vf", `scale=${w}:${h}:flags=lanczos`, "-c:v", "libwebp", "-quality", "82", `${OUT}/demo-gb-0.5.2-${k}-${g}.webp`]);
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", `manuali/out/${g}/${file}.png`, "-vf", `scale=${w}:${h}:flags=lanczos`, "-c:v", "libwebp", "-quality", "82", `${OUT}/demo-gb-0.5.3-${k}-${g}.webp`]);
       return { k, t: testi[g].s[k][0], c: testi[g].s[k][1], w, h, s };
     }),
   };

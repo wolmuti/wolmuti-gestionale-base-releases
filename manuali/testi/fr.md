@@ -113,7 +113,7 @@ Avant de créer des documents, ouvre {impostazioni} et remplis {dati_aziendali}.
 
 1. Saisis la raison sociale ou, pour une entreprise individuelle, le prénom et le nom.
 2. Saisis le numéro de TVA et le code fiscal. S'ils sont faux, le champ devient rouge.
-3. Choisis le régime fiscal. Avec le régime forfaitaire (RF19), les nouvelles lignes sont créées sans TVA, avec la nature N2.2, et la mention légale figure à l'impression.
+3. Choisis le régime fiscal. Avec le régime forfaitaire (RF19), les nouvelles lignes sont créées sans TVA, avec la nature N2.2, et la mention légale figure à l'impression. Si tes recettes sont entre 85 000 et 100 000 € et que tu dois appliquer la TVA, active {forfettario_con_iva}.
 4. Complète l'adresse, l'inscription REA, les contacts, la PEC (e-mail certifié), l'IBAN et la banque. L'IBAN figure sur les factures payées par virement.
 5. Dans les notes de bas de page, tu peux écrire tes conditions de vente.
 6. Clique sur {salva_impostazioni}.

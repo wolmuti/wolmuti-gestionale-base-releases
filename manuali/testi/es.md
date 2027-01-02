@@ -113,7 +113,7 @@ Antes de crear documentos, abre {impostazioni} y rellena {dati_aziendali}. Estos
 
 1. Escribe la razón social o, si eres autónomo, el nombre y los apellidos.
 2. Escribe el número de IVA y el código fiscal. Si son incorrectos, el campo se pone rojo.
-3. Elige el régimen fiscal. Con el régimen a tanto alzado (RF19), las líneas nuevas se crean sin IVA, con naturaleza N2.2, y la impresión incluye la mención legal.
+3. Elige el régimen fiscal. Con el régimen a tanto alzado (RF19), las líneas nuevas se crean sin IVA, con naturaleza N2.2, y la impresión incluye la mención legal. Si tus ingresos están entre 85 000 y 100 000 € y debes aplicar el IVA, activa {forfettario_con_iva}.
 4. Completa la dirección, el registro REA, los contactos, la PEC (correo certificado), el IBAN y el banco. El IBAN aparece en las facturas pagadas por transferencia.
 5. En las notas a pie de página puedes escribir las condiciones de venta.
 6. Pulsa {salva_impostazioni}.

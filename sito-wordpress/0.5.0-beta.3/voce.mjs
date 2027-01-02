@@ -2,7 +2,7 @@
 // Uso: node voce.mjs <cartella con installer, .sig e manuali> <data> [senza-firma] > voce.json
 // Con "senza-firma" il sito pubblica i file ma non propone l'aggiornamento automatico.
 import { readdirSync, readFileSync } from "node:fs";
-const V = "0.5.0-beta.2", P = `WolmutiGestionaleBase_${V}_`, dir = process.argv[2];
+const V = "0.5.0-beta.3", P = `WolmutiGestionaleBase_${V}_`, dir = process.argv[2];
 const presenti = new Set(readdirSync(dir));
 const f = (os, nome, it, en, extra = {}) => {
   if (!presenti.has(nome)) throw new Error("manca " + nome);
@@ -12,8 +12,8 @@ const m = (lingua, nome, testo) => f("manuale", nome, testo, testo, { lingua });
 const M = `Wolmuti-Gestionale-Base-${V}-`;
 const agg = (nome) => process.argv[4] === "senza-firma" ? null : ({ file: nome, sig: readFileSync(`${dir}/${nome}.sig`, "utf8").trim() });
 const corpo = {
-  it: "Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, importazione degli articoli dalle fatture dei fornitori, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano, inglese, francese, portoghese e spagnolo.",
-  en: "Free management software for micro and small businesses: customers and suppliers, warehouse, item import from suppliers' invoices, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian, English, French, Portuguese and Spanish.",
+  it: "Gestionale gratuito per micro e piccole imprese: clienti e fornitori, magazzino, importazione degli articoli dalle fatture dei fornitori, preventivi, DDT, fatture e fattura elettronica XML (FatturaPA), anche per forfettari con IVA, scadenzario, backup automatico, uso su un PC o in rete (anche misto: server Windows con postazioni Mac o Linux, e viceversa). In italiano, inglese, francese, portoghese e spagnolo.",
+  en: "Free management software for micro and small businesses: customers and suppliers, warehouse, item import from suppliers' invoices, quotes, delivery notes, invoices and Italian e-invoice XML (FatturaPA), also for flat-rate businesses charging VAT, due dates, automatic backup, single PC or network use (also mixed: a Windows server with Mac or Linux workstations, and vice versa). In Italian, English, French, Portuguese and Spanish.",
 };
 const voce = {
   nome: "Wolmuti Gestionale Base",
@@ -25,7 +25,7 @@ const voce = {
   pagina: "https://wolmuti.com/it/gestionale-base/",
   youtube_it: "https://youtu.be/z6w1X27iUWw",
   youtube_en: "https://youtu.be/HLsbcnPoquo",
-  note: "Importa articoli, costi e quantità dalle fatture elettroniche dei fornitori. In rete aggiorna insieme server e postazioni.",
+  note: "Importa articoli, costi e quantità dalle fatture elettroniche dei fornitori; nuova scelta «Forfettario con IVA in fattura» per il 2027. In rete aggiorna insieme server e postazioni.",
   descrizione_it: corpo.it,
   descrizione_en: corpo.en,
   file: [

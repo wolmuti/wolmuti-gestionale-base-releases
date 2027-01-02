@@ -59,7 +59,7 @@
    ],
    "set": [
     "Impostazioni",
-    "Dati dell’azienda, logo e colori che compaiono sui documenti."
+    "Dati dell’azienda, regime fiscale (anche forfettario con IVA in fattura), logo e colori dei documenti."
    ],
    "bak": [
     "Copie di sicurezza",
@@ -143,7 +143,7 @@
    ],
    "set": [
     "Settings",
-    "Company details, logo and colours shown on documents."
+    "Company details, tax regime (also flat-rate with VAT on invoices), logo and colours of documents."
    ],
    "bak": [
     "Backups",
@@ -227,7 +227,7 @@
    ],
    "set": [
     "Paramètres",
-    "Données de l’entreprise, logo et couleurs des documents."
+    "Données de l’entreprise, régime fiscal (aussi forfaitaire avec TVA sur les factures), logo et couleurs des documents."
    ],
    "bak": [
     "Sauvegardes",
@@ -311,7 +311,7 @@
    ],
    "set": [
     "Definições",
-    "Dados da empresa, logótipo e cores dos documentos."
+    "Dados da empresa, regime fiscal (também forfetário com IVA nas faturas), logótipo e cores dos documentos."
    ],
    "bak": [
     "Cópias de segurança",
@@ -395,7 +395,7 @@
    ],
    "set": [
     "Ajustes",
-    "Datos de la empresa, logo y colores de los documentos."
+    "Datos de la empresa, régimen fiscal (también a tanto alzado con IVA en las facturas), logo y colores de los documentos."
    ],
    "bak": [
     "Copias de seguridad",

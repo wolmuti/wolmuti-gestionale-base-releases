@@ -31,7 +31,7 @@ async function pubblica({ prova, voce, demo, solo }) {
       c = c.slice(0, i) + '"gb":' + JSON.stringify(demo) + c.slice(f);
       // Le immagini caricate nel 2027 stanno in un'altra cartella; quelle degli altri programmi restano dove sono.
       c = uno(c, "'/wp-content/uploads/2026/12/demo-' . ( 'uns' === $app", "'/wp-content/uploads/' . ( 'gb' === $app ? '2027/01' : '2026/12' ) . '/demo-' . ( 'uns' === $app");
-      return uno(c, "'gb-0.5'", "'gb-0.5.2'");
+      return uno(c, "'gb-0.5'", "'gb-0.5.3'");
     },
   };
   const esito = [];
@@ -40,7 +40,7 @@ async function pubblica({ prova, voce, demo, solo }) {
     const s = await api("code-snippets/v1/snippets/" + id);
     const nuovo = giro[id](s.code);
     if (!prova) {
-      await copia("COPIA 02-01-2027 prima di Wolmuti Gestionale Base 0.5.0-beta.2 – " + s.name, s.code);
+      await copia("COPIA 02-01-2027 prima di Wolmuti Gestionale Base 0.5.0-beta.3 – " + s.name, s.code);
       const r = await api("code-snippets/v1/snippets/" + id, { method: "PUT", body: JSON.stringify({ code: nuovo }) });
       if (r.code !== nuovo || !r.active) throw new Error("snippet " + id + " non salvato come previsto (attivo: " + r.active + ")");
     }
@@ -55,7 +55,7 @@ async function pubblica({ prova, voce, demo, solo }) {
     const altri = JSON.stringify({ ...cfg, "gestionale-base": 0 });
     cfg["gestionale-base"] = voce;
     if (!prova) {
-      await copia("COPIA 02-01-2027 prima di Wolmuti Gestionale Base 0.5.0-beta.2 – configurazione di Software wolmuti (solo testo)", "$copia = <<<'DATI'\n" + testo + "\nDATI;\n");
+      await copia("COPIA 02-01-2027 prima di Wolmuti Gestionale Base 0.5.0-beta.3 – configurazione di Software wolmuti (solo testo)", "$copia = <<<'DATI'\n" + testo + "\nDATI;\n");
       const b = new URLSearchParams({ wolmuti_config: JSON.stringify(cfg), _wpnonce: doc.querySelector("#_wpnonce").value });
       const dopo = new DOMParser().parseFromString(await fetch(url, { method: "POST", body: b }).then((r) => r.text()), "text/html");
       const letto = JSON.parse(dopo.querySelector("textarea[name=wolmuti_config]").value);

@@ -113,7 +113,7 @@ Before creating documents, open {impostazioni} and fill in {dati_aziendali}. The
 
 1. Enter the company name or, for a sole trader, first and last name.
 2. Enter the VAT number and the tax code. If they are wrong, the field turns red.
-3. Choose the tax regime. With the flat-rate scheme (RF19), new lines are created without VAT, with nature N2.2, and the printout carries the wording required by law.
+3. Choose the tax regime. With the flat-rate scheme (RF19), new lines are created without VAT, with nature N2.2, and the printout carries the wording required by law. If your revenue is between €85,000 and €100,000 and you must charge VAT, turn on {forfettario_con_iva}.
 4. Complete the address, REA registration, contacts, PEC (certified email), IBAN and bank. The IBAN appears on invoices paid by bank transfer.
 5. You can write your terms of sale in the footer notes.
 6. Click {salva_impostazioni}.
